@@ -764,6 +764,7 @@ footer h2{color:var(--green-700)}
     <div class="glass callout"><h3>The good news</h3><p>In older adults who trained regularly, muscle NAD+ was closer to that of young adults<a class="cite" href="#refs">3</a>. Twelve weeks of aerobic or strength training rebuilt the NAD+-making machinery in muscle, more so in people over 55<a class="cite" href="#refs">7</a>.</p><span class="rate">Habits move it. That's where we start.</span></div>
   </div>
   <h3 class="tag-note" style="margin-top:40px">What NAD+ does in every cell · tap a job to zoom in</h3>
+  <div id="cx3d" hidden></div>
   <div class="cxz" id="cxz">
     <div class="cxz-stage glass" id="cxzStage">
       <div class="cxz-cam" id="cxzCam"><svg class="cx-ov" viewBox="0 0 640 520" aria-hidden="true">
@@ -1190,6 +1191,22 @@ footer h2{color:var(--green-700)}
   out.addEventListener('click',reset);
 })();
 
+/* 3D cell explorer (React Three Fiber, apps/cell-explorer). Loads only near the section, on devices with WebGL;
+   the SVG explorer above stays as the fallback (no WebGL, reduced motion, data saver, or a failed load). */
+(function(){
+  var root=document.getElementById('cx3d'), svg=document.getElementById('cxz'), sec=document.getElementById('what'); if(!root||!svg||!sec) return;
+  var calm=matchMedia('(prefers-reduced-motion: reduce)').matches, save=navigator.connection&&navigator.connection.saveData;
+  function gl(){ try{ var c=document.createElement('canvas'); return !!(c.getContext('webgl2')||c.getContext('webgl')); }catch(e){ return false; } }
+  if(calm||save||!gl()||!('IntersectionObserver' in window)) return;
+  var started=false;
+  function load(){ if(started) return; started=true;
+    var l=document.createElement('link'); l.rel='stylesheet'; l.href=CX3D_CSS; document.head.appendChild(l);
+    import(CX3D_JS).then(function(m){ root.hidden=false; m.mount(root); svg.hidden=true; svg.style.display='none'; })
+      .catch(function(){ root.hidden=true; });
+  }
+  var CX3D_JS='./explorer/cell-explorer.js', CX3D_CSS='./explorer/cell-explorer.css';
+  var o=new IntersectionObserver(function(e){ if(e[0].isIntersecting){ o.disconnect(); load(); } },{rootMargin:'800px 0px'}); o.observe(sec);
+})();
 /* salvage pathway steps */
 (function(){
   var sv=document.getElementById('sv'); if(!sv) return; var bs=[].slice.call(sv.querySelectorAll('.sv-steps button')), n=1, t=null;

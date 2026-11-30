@@ -117,6 +117,13 @@
   ETC/ATP synthase, PARP1 + PAR chains, SIRT1 deacetylation, mitophagy + lysosome, senescent SASP -> CD38, NAD+/NADH
   shuttle + ratio, CLOCK:BMAL1 -> NAMPT -> NAD+ -> SIRT1 loop (ref 9 Ramsey 2009), macrophage CD38. SVG placeholders;
   RunPod prompts for overview + 8 scenes (still + Wan loop) are in reference/nad-image-plan.md.
+- v1.3: 3D cell explorer = apps/cell-explorer (Vite 8 + React 19 + R3F 9 + drei 10 + postprocessing Bloom, Tailwind v4
+  with tw: prefix and NO preflight so it can't restyle the page; reuses page classes .cx-tabs/.cx-card/.glass/.cxz-hud).
+  `npm run build` writes landing-pages/lp-nad/explorer/cell-explorer.{js,css} (~366 KB gz JS, mostly three.js).
+  Page loads it only when #what is within 800px, and only with WebGL, no reduced-motion, no data-saver; otherwise the
+  SVG explorer (#cxz) stays. Scene: rim-lit membrane, distort-material nucleus, instanced glowing mitochondria, fibres,
+  NAD+ particles, senescent + immune neighbours, hotspots (Html), gentle auto-rotate/drag; tap -> camera flies to the
+  spot, scene (lifted 0.6 in front, dark lens behind) plays cycle x2 -> flies home. Preview inlines the bundle as data URLs.
   Awaiting: channel (Google/Meta), ALIV's pre-NAD+ blood panel, Prerna consent/quote.
 
 ## Brand facts (from alivtherapy.in, Nov 2026)
