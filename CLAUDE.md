@@ -19,7 +19,8 @@
   hormone checks; Labhdy: thyroid and neck; Naik: joints and safe movement). Hidden proof slot (p.proof) above press,
   waiting for a real number or patient quote. Readiness form folded into one line ("Want a doctor to review your
   score? Book a review"). Main form lists what you walk away with from the first visit (body comp, bloods explained,
-  written plan); Rish to confirm all three are given at visit 1. v0.12 code kept in git (commit 2156b0a) if needed.
+  written plan); Rish to confirm all three are given at visit 1. "What we check" is a dark band (.ck-band): 4 white
+  numbered cards with icon + "Tells us" line, dashed connector on wide screens; "Where the checks lead" as glass cards. v0.12 code kept in git (commit 2156b0a) if needed.
   v0.11 (review round 1): hero eyebrow in caps; "Why the weight stalls" as one readable scroll (no accordion);
   pyramid reordered to ALIV's 4 pillars (01 Protect = lifestyle, 02 Predict = diagnostics, 03 Prevent = IV &
   nutrients, 04 Pilot = prescription); base = Sleep | Nutrition | Mobility; doctors = Dr Sunita (Medical

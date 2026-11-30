@@ -1022,6 +1022,31 @@ h1,h2,h3,.eyebrow,.btn,.tier,strong,b{font-kerning:normal;font-feature-settings:
 .lead-fold[open] > summary b{display:none}
 .lead-fold > .lead-sub,.lead-fold > form{padding:0 22px}
 .lead-fold > form{padding-bottom:18px}
+/* What we check: stand-out band */
+.ck-band{position:relative;margin-top:40px;background:var(--teal-900);border-radius:18px;padding:30px 20px 24px;color:var(--white)}
+.ck-band h2{color:var(--white)}
+.ck-band .eyebrow{color:#8FBDB5}.ck-band .eyebrow::before{background:var(--yellow-500)}
+.ck-lead{color:#C7E0DB;max-width:640px;font-size:.95rem}
+.ck-band .checks{counter-reset:none;display:grid;gap:12px;margin-top:22px;position:relative}
+.ck-band .checks li{display:block;position:relative;background:var(--white);border:none;border-radius:14px;padding:20px 18px 18px 18px}
+.ck-band .checks li:last-child{border:none}
+.ck-band .checks li > b{position:absolute;top:16px;right:16px;font-size:1.9rem;line-height:1;color:var(--teal-200);padding:0}
+.ck-ico{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;background:var(--teal-100);margin-bottom:12px}
+.ck-ico svg{width:24px;height:24px;fill:none;stroke:var(--teal-700);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ck-band .checks h3{font-size:1.1rem;margin-bottom:8px}
+.ck-tell{margin:0 0 10px !important;padding:8px 12px;background:var(--aqua);border-left:3px solid var(--teal-500);border-radius:6px;font-size:.86rem !important;color:var(--green-700) !important;line-height:1.45}
+.ck-tell b{display:block;font-family:var(--display);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--teal-600);margin-bottom:2px}
+.ck-band .checks p{font-size:.88rem}
+.ck-band .paths{margin-top:22px}
+.ck-band .paths .pcard-k{color:#8FBDB5;font-family:var(--display);font-weight:700;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase}
+.ck-band .path{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14)}
+.ck-band .path b{color:var(--white)}
+.ck-band .path span{color:#C7E0DB}
+.ck-band .path b::after{content:' \2192';color:var(--teal-300)}
+@media(min-width:760px){.ck-band{padding:40px 36px 32px}.ck-band .checks{grid-template-columns:repeat(2,1fr);gap:16px}}
+@media(min-width:1100px){.ck-band .checks{grid-template-columns:repeat(4,1fr)}
+  .ck-band .checks::before{content:'';position:absolute;left:6%;right:6%;top:42px;height:2px;background:repeating-linear-gradient(90deg,var(--teal-300) 0 8px,transparent 8px 14px);z-index:0}
+  .ck-band .checks li{z-index:1}}
 </style>
 <noscript><style>
   .rv{opacity:1 !important;transform:none !important}
@@ -1488,13 +1513,15 @@ h1,h2,h3,.eyebrow,.btn,.tier,strong,b{font-kerning:normal;font-feature-settings:
     </ol>
     <p class="loop"><span aria-hidden="true">&#8635;</span> Plan and review repeat until it's working.</p>
 
-    <h3 id="checks" style="margin-top:40px">What we check, in order</h3>
-    <p class="note" style="max-width:640px">The listening step includes four checks. They decide which plan is right for you, and whether you're ready to start at all.</p>
+    <div class="ck-band">
+    <span class="eyebrow">Before any plan</span>
+    <h2 id="checks">What we check, in order</h2>
+    <p class="ck-lead">The listening step includes four checks. They decide which plan is right for you, and whether you're ready to start at all.</p>
     <ol class="checks">
-      <li><b>01</b><div><h3>Body composition</h3><p>BMI first, then how much of your weight is fat and how much is muscle and bone. Then which kind of fat: around the organs (the stubborn kind) or under the skin. More fat around the organs means a longer walking routine.</p></div></li>
-      <li><b>02</b><div><h3>Thyroid</h3><p>If your thyroid is off, nothing else works until it's treated. You fix the base and sort your thyroid medicine for 1 to 2 months, repeat the tests after about 6 weeks, and only then start. With a family history, check it every 6 to 9 months.</p></div></li>
-      <li><b>03</b><div><h3>Insulin resistance</h3><p>Often the missed test. If you lose weight on a diet and it comes straight back the moment you stop, insulin resistance is a common reason. It decides whether medical support has a role.</p></div></li>
-      <li><b>04</b><div><h3>Safety screening</h3><p>Before any prescription support: your family history and screening tests, so the doctor knows it's safe for you.</p></div></li>
+      <li><b>01</b><div><span class="ck-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><path d="M12 8v7M8 10l4 1.5 4-1.5M9.5 22l2.5-7 2.5 7"/></svg></span><h3>Body composition</h3><p class="ck-tell"><b>Tells us</b>Fat vs muscle, and how much fat sits around the organs</p><p>BMI first, then how much of your weight is fat and how much is muscle and bone. Then which kind of fat: around the organs (the stubborn kind) or under the skin. More fat around the organs means a longer walking routine.</p></div></li>
+      <li><b>02</b><div><span class="ck-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6v12M12 9c-2-3-7-3-7 2s3 7 7 4M12 9c2-3 7-3 7 2s-3 7-7 4"/></svg></span><h3>Thyroid</h3><p class="ck-tell"><b>Tells us</b>Whether your metabolism is being held back</p><p>If your thyroid is off, nothing else works until it's treated. You fix the base and sort your thyroid medicine for 1 to 2 months, repeat the tests after about 6 weeks, and only then start. With a family history, check it every 6 to 9 months.</p></div></li>
+      <li><b>03</b><div><span class="ck-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3c3.5 4.5 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 2.5-6.5 6-11z"/><path d="M9 14h6"/></svg></span><h3>Insulin resistance</h3><p class="ck-tell"><b>Tells us</b>Why weight comes back, and whether medical support has a role</p><p>Often the missed test. If you lose weight on a diet and it comes straight back the moment you stop, insulin resistance is a common reason. It decides whether medical support has a role.</p></div></li>
+      <li><b>04</b><div><span class="ck-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><h3>Safety screening</h3><p class="ck-tell"><b>Tells us</b>Whether prescription support is safe for you</p><p>Before any prescription support: your family history and screening tests, so the doctor knows it's safe for you.</p></div></li>
     </ol>
     <div class="paths">
       <p class="pcard-k">Where the checks usually lead</p>
@@ -1502,6 +1529,7 @@ h1,h2,h3,.eyebrow,.btn,.tier,strong,b{font-kerning:normal;font-feature-settings:
       <div class="path"><b>Thyroid and insulin normal</b><span>The basics plus IV support.</span></div>
       <div class="path"><b>Insulin resistance, or appetite hard to control</b><span>The basics plus doctor-led medical support, at the lowest effective dose.</span></div>
       <div class="path"><b>Established metabolic disease</b><span>Advanced Metabolic Reset.</span></div>
+    </div>
     </div>
     <div class="lead-box" id="lead-checks">
       <h3>Book your checks.</h3>
