@@ -232,6 +232,9 @@
   nothing answered on 8188 (ComfyUI not started or port not exposed). RunPod API keys saved for rest.runpod.io (502
   upstream from here) and api.runpod.io (401: key likely needs Read/Write). SSH not usable from cloud. Next: start
   ComfyUI on 8188 (expose HTTP port 8188), then run the run sheet via its API.
+  Pod 5ue9thvd9zmkpo is a `runpod-slim` template with NO ComfyUI: don't reuse it. Next time: new pod, L40S/RTX 6000
+  Ada 48 GB, a ComfyUI template with FLUX preinstalled, 150 GB+ network volume, HTTP 8188 exposed; allow the new
+  <podid>-8188.proxy.runpod.net host, check /system_stats + /object_info for models, then run A-E.
 - Rish's knowledge base is in Obsidian on his Mac. Not reachable yet (Remote Control from cloud showed no folders,
   Nov 30). Options: run session on the Mac in ~/ALIV, or copy vault to Google Drive / GitHub (Obsidian Git).
 - Forms post to the page itself: works only when hosted on alivtherapy.in beside the /lp-nad-plus/ form handler.
