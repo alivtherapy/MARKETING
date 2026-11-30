@@ -23,7 +23,7 @@
   numbered cards with icon + "Tells us" line, dashed connector on wide screens; "Where the checks lead" as glass cards. v0.12 code kept in git (commit 2156b0a) if needed.
   v0.11 (review round 1): hero eyebrow in caps; "Why the weight stalls" as one readable scroll (no accordion);
   pyramid reordered to ALIV's 4 pillars (01 Protect = lifestyle, 02 Predict = diagnostics, 03 Prevent = IV &
-  nutrients, 04 Pilot = prescription); base = Sleep | Nutrition | Mobility; doctors = Dr Sunita (Medical
+  nutrients, 04 Pilot = Maintenance (renamed from "Prescription" Nov 30; prescription support sits inside it, doctor decides)); base = Sleep | Nutrition | Mobility; doctors = Dr Sunita (Medical
   Director & Founder), Dr Rajesh (Medical Director), Rishi (Founder & CEO), Dr Samta, Dr Labhdy, Dr Sattyasheel
   Naik; "How it works" = Listen. Plan. Review. + what we check + Book your checks form; Programmes separate.
   v0.10: 4 lead forms, all class "lead-form" with shared validation and a hidden form_position
@@ -172,6 +172,7 @@
 - Mumbai: 7th Floor, K L Regalia, Linking Rd, above Helios Luxe Showroom, Khar West, Mumbai 400052.
 
 ## Open items
+- Forms post to the page itself: works only when hosted on alivtherapy.in beside the /lp-nad-plus/ form handler.
 - Weight LP proof line: real count of weight plans or one patient quote (experience only). Confirm Dr Labhdy = thyroid.
 - WhatsApp number for chat hand-off: Rish to confirm (single constant WA_NUMBER in the chat script).
 - Form backend must accept hidden fields `chat_summary`, `form_position`, `readiness` (and `interest` on mini forms).
