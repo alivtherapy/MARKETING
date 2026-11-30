@@ -56,6 +56,13 @@
   explanations right), structured programme cards (type, level, best for), "Listen. Plan. Review." illustrated
   story (doctor nods), and a guided weight-management chat assistant (rule-based; AI backend hook in code).
 
+## Break the Loop campaign (Nov 2026, Drive: ALIV Content DB + November content calendar)
+- Hooks: "Same problem. Same quick fix. Same result." / "Your reports say normal..." / Rishi "Pause. Be honest." reel.
+- Loops (carousels by Niket): crash diet, caffeine, antacid, weekend detox, serum, bloating, energy (spike-crash),
+  immunity (Rishi case study). LP wireframe: preview/wireframe-break-the-loop.html (7 sections: hero loop -> loop
+  picker with ?loop= deep links -> evidence -> 4 pillars + Listen. Plan. Review. -> Rishi reel -> About/gallery/
+  doctors reused -> form with "Your loop" field + FAQ). Awaiting Rish's feedback.
+
 ## Brand facts (from alivtherapy.in, Nov 2026)
 - Homepage: "Pioneering Regenerative Medicine & Longevity Since 2016" (therapy pages say "since 2015": unresolved).
 - Panel (about-us): Rishi Tandulwadkar (Founder & CEO), Dr Rajesh Tandulwadkar (Gastro Surgeon & Liver Expert),
