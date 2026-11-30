@@ -81,7 +81,7 @@
   Film slot: set FILM_SRC/FILM_POSTER (Rishi brand film). Immunity sits under Energy. WhatsApp +91 77199 88811.
   First load ~79 KB over the network on phones.
 
-## NAD+ LP (planned, Nov 30)
+## NAD+ LP (BUILT v1.0, Nov 30)
 - Wireframe: preview/wireframe-nad.html. Weight-page system + live /lp-nad-plus/ content (evidence-by-use cards,
   routes oral NMN vs injectable, salvage-pathway answer, safety, FAQ kept). Changes: hero problem-only (drop Book
   button + "Koregaon Park"), 8 NAD+ jobs as icon cards, research charts, routes merged into 4-pillar pyramid
@@ -94,7 +94,15 @@
   Design v1 built: landing-pages/lp-nad/design-v1.html (preview/nad-design-v1.html): midnight teal + cyan glow,
   hero cell ring drains to 38% then recharges with scroll (nav meter mirrors it), drag-your-age slider (illustrative
   curve, direction only; studies give correlations not %), animated salvage pathway (light section), oral vs
-  injectable glass cards with bars. Awaiting Rish's verdict on the look.
+  injectable glass cards with bars. Rish liked the direction -> full page built.
+- v1.0: landing-pages/lp-nad/index.html (builder: lp-nad/build.py, lifts components from the weight page; preview:
+  preview/lp-nad-preview.html). Sections: hero cell (recharges by the drain section) -> What is NAD+ (rate + good
+  news on exercise, 8 job icon cards) -> drag your age -> where explored (6 evidence cards, read more) -> salvage
+  pathway -> oral vs injectable -> Stop the drain (3 cited habits + 8-tick drain check meter + folded "Book a review",
+  form_position drain) -> safety -> About ALIV (creds, gallery, team: Sunita, Rajesh, Rishi, Ramesh Bhonde, Samta,
+  Sonali, each tied to an NAD+ use; hidden proof slot for Prerna) -> What we check (inflammation, metabolic,
+  vitamins/iron, safety; panel to be confirmed) -> Listen. Plan. Review. + checks form -> FAQ + main form + clinics
+  -> refs (7, PubMed-verified incl. de Guia 2019 exercise) -> footer. No chat assistant on this page.
   Awaiting: channel (Google/Meta), ALIV's pre-NAD+ blood panel, Prerna consent/quote.
 
 ## Brand facts (from alivtherapy.in, Nov 2026)
