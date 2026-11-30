@@ -876,6 +876,44 @@ h1,h2,h3,.eyebrow,.btn,.tier,strong,b{font-kerning:normal;font-feature-settings:
 .base-tag i{font-style:normal;color:var(--teal-300);margin:0 8px}
 .band b{letter-spacing:.06em;text-transform:uppercase}
 
+
+/* ---------- gallery: slideshow + thumbnail strip ---------- */
+.gx{margin:28px 0 8px}
+.gx-top{display:flex;justify-content:flex-end;margin-bottom:10px}
+.gx-top .gal-tabs{margin:0;max-width:280px;width:100%}
+.gx-stage{position:relative;border-radius:14px;overflow:hidden;background:#0b1f1c;aspect-ratio:3/2;box-shadow:0 18px 40px rgba(4,48,28,.18)}
+.gx-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:opacity .35s ease}
+.gx-img.fade{opacity:0}
+.gx-cap{position:absolute;left:14px;top:14px;display:flex;gap:10px;align-items:center;background:rgba(4,48,28,.78);color:var(--white);
+  border-radius:20px;padding:6px 12px;font-size:.78rem}
+.gx-cap b{font-family:var(--display);font-weight:700}
+.gx-cap span{opacity:.75}
+.gx-nav{position:absolute;top:42%;width:46px;height:46px;margin-top:-23px;border:none;border-radius:50%;background:rgba(255,255,255,.9);
+  cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.gx-nav::after{content:'';position:absolute;left:50%;top:50%;width:10px;height:10px;border-top:2.5px solid var(--green-700);border-right:2.5px solid var(--green-700)}
+.gx-prev{left:12px}.gx-prev::after{transform:translate(-30%,-50%) rotate(-135deg)}
+.gx-next{right:12px}.gx-next::after{transform:translate(-70%,-50%) rotate(45deg)}
+.gx-nav:hover{background:var(--white)}
+.gx-strip{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);display:flex;gap:6px;padding:6px;max-width:calc(100% - 24px);
+  overflow-x:auto;scrollbar-width:none;background:rgba(10,20,18,.72);border-radius:8px}
+.gx-strip::-webkit-scrollbar{display:none}
+.gx-th{flex:none;width:72px;height:48px;padding:0;border:2px solid transparent;border-radius:4px;overflow:hidden;cursor:pointer;background:none;opacity:.7;transition:opacity .2s,border-color .2s}
+.gx-th img{width:100%;height:100%;object-fit:cover;display:block}
+.gx-th:hover{opacity:1}
+.gx-th.on{opacity:1;border-color:var(--yellow-500)}
+.gx-empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#C7E0DB;font-family:var(--display);font-weight:700;background:#0C544D}
+.gx.empty .gx-nav,.gx.empty .gx-strip,.gx.empty .gx-cap{display:none}
+.gx-empty[hidden],.gx-img[hidden]{display:none}
+@media(max-width:620px){
+  .gx-stage{aspect-ratio:4/3;overflow:visible;border-radius:12px 12px 0 0;margin-bottom:58px}
+  .gx-img{border-radius:12px 12px 0 0}
+  .gx-strip{top:100%;bottom:auto;left:0;right:0;transform:none;max-width:none;border-radius:0 0 12px 12px;background:#0b1f1c;padding:8px}
+  .gx-th{width:60px;height:40px}
+  .gx-nav{width:40px;height:40px;top:50%;margin-top:-20px}
+  .gx-top .gal-tabs{max-width:none}
+}
+@media(min-width:960px){ .gx-th{width:88px;height:58px} }
+
 .ver{font-size:.7rem;color:var(--neutral-300);margin-top:12px}
 
 @media (prefers-reduced-motion:reduce){ .nod{animation:none} }
@@ -1355,19 +1393,24 @@ h1,h2,h3,.eyebrow,.btn,.tier,strong,b{font-kerning:normal;font-feature-settings:
       <h2>ALIV Regenerative Wellness.</h2>
       <p>A doctor-led regenerative medicine and longevity practice founded by Dr. Tandulwadkar, with clinics in Pune and Mumbai. Weight management here starts with tests, not a diet sheet.</p>
     </div>
-    <!-- GALLERY. Pune photos: Ambiance Shoot (Praveen) + ALIV Ambiance, Google Drive "Ambiance Images".
-         Mumbai: SWAP each .slot for <figure class="g"><img ...><figcaption>...</figcaption></figure> (800x600 WebP, q~74). -->
-    <div class="gallery">
-      <figure class="g g-lead"><img src="img/clinic/lounge-hero.webp" alt="A recliner, IV stand and meditation artwork in the ALIV IV lounge" width="1000" height="1250" loading="lazy" decoding="async"><figcaption>IV lounge, Pune</figcaption></figure>
-      <div>
+    <!-- GALLERY: slideshow with thumbnail strip. Photos live in img/gallery (1400x933 + 240x160 thumbs, WebP).
+         Add or reorder photos in GALLERY_DATA in the script (Mumbai set is filled from the Drive "Mumbai" folders). -->
+    <div class="gx" id="gx" aria-roledescription="carousel" aria-label="ALIV clinic photos">
+      <div class="gx-top">
         <div class="gal-tabs" role="tablist" aria-label="Choose a clinic">
-          <button type="button" role="tab" aria-selected="true" aria-controls="gal-pune" data-city="pune">Pune · Koregaon Park</button>
-          <button type="button" role="tab" aria-selected="false" aria-controls="gal-mumbai" data-city="mumbai">Mumbai · Linking Road</button>
+          <button type="button" role="tab" aria-selected="true" data-city="pune">Pune</button>
+          <button type="button" role="tab" aria-selected="false" data-city="mumbai">Mumbai</button>
         </div>
-        <div class="gal-grid" id="gal-pune" role="tabpanel" aria-label="Pune clinic"><figure class="g"><img src="img/clinic/pune-reception.webp" alt="ALIV reception desk with the ALIV Regenerative Wellness panel" width="800" height="600" loading="lazy" decoding="async"><figcaption>Reception</figcaption></figure><figure class="g"><img src="img/clinic/pune-lounge.webp" alt="Two recliners by the windows in the IV lounge" width="800" height="600" loading="lazy" decoding="async"><figcaption>IV lounge</figcaption></figure><figure class="g"><img src="img/clinic/pune-consultation.webp" alt="Consultation room with fluted glass walls" width="800" height="600" loading="lazy" decoding="async"><figcaption>Consultation room</figcaption></figure><figure class="g"><img src="img/clinic/pune-waiting.webp" alt="Waiting area seating" width="800" height="600" loading="lazy" decoding="async"><figcaption>Waiting area</figcaption></figure><figure class="g"><img src="img/clinic/pune-checks.webp" alt="A nurse taking a blood pressure reading" width="800" height="600" loading="lazy" decoding="async"><figcaption>Checks before every session</figcaption></figure><figure class="g"><img src="img/clinic/pune-brand.webp" alt="ALIV Regenerative Wellness wall logo" width="800" height="600" loading="lazy" decoding="async"><figcaption>ALIV, Pune</figcaption></figure></div>
-        <div class="gal-grid" id="gal-mumbai" role="tabpanel" aria-label="Mumbai clinic" hidden><figure class="g slot"><span>Photo to add<b>Reception</b></span></figure><figure class="g slot"><span>Photo to add<b>IV lounge</b></span></figure><figure class="g slot"><span>Photo to add<b>Consultation room</b></span></figure><figure class="g slot"><span>Photo to add<b>Clinic exterior</b></span></figure></div>
-        <p class="gal-addr"><a href="https://www.google.com/maps/search/?api=1&query=ALIV+Regenerative+Wellness+Koregaon+Park+Pune" target="_blank" rel="noopener">Pune on Maps</a> · <a href="https://www.google.com/maps/search/?api=1&query=ALIV+Regenerative+Wellness+Linking+Road+Mumbai" target="_blank" rel="noopener">Mumbai on Maps</a></p>
       </div>
+      <div class="gx-stage">
+        <img class="gx-img" id="gxImg" src="img/gallery/pune-2.webp" alt="ALIV reception with the ALIV Regenerative Wellness panel" width="1400" height="933" decoding="async">
+        <div class="gx-cap"><b id="gxCap">Reception</b><span id="gxNum">1 / 8</span></div>
+        <button class="gx-nav gx-prev" type="button" aria-label="Previous photo"></button>
+        <button class="gx-nav gx-next" type="button" aria-label="Next photo"></button>
+        <div class="gx-empty" id="gxEmpty" hidden>Mumbai photos coming soon</div>
+        <div class="gx-strip" id="gxStrip"><button type="button" class="gx-th on" data-i="0" aria-label="Photo 1: Reception"><img src="img/gallery/pune-2-t.webp" alt="" width="240" height="160" loading="lazy" decoding="async"></button><button type="button" class="gx-th" data-i="1" aria-label="Photo 2: IV lounge"><img src="img/gallery/pune-3-t.webp" alt="" width="240" height="160" loading="lazy" decoding="async"></button><button type="button" class="gx-th" data-i="2" aria-label="Photo 3: Private lounge corner"><img src="img/gallery/pune-1-t.webp" alt="" width="240" height="160" loading="lazy" decoding="async"></button><button type="button" class="gx-th" data-i="3" aria-label="Photo 4: IV lounge"><img src="img/gallery/pune-4-t.webp" alt="" width="240" height="160" loading="lazy" decoding="async"></button><button type="button" class="gx-th" data-i="4" aria-label="Photo 5: Consultation room"><img src="img/gallery/pune-5-t.webp" alt="" width="240" height="160" loading="lazy" decoding="async"></button><button type="button" class="gx-th" data-i="5" aria-label="Photo 6: Waiting area"><img src="img/gallery/pune-6-t.webp" alt="" width="240" height="160" loading="lazy" decoding="async"></button><button type="button" class="gx-th" data-i="6" aria-label="Photo 7: Checks before every session"><img src="img/gallery/pune-7-t.webp" alt="" width="240" height="160" loading="lazy" decoding="async"></button><button type="button" class="gx-th" data-i="7" aria-label="Photo 8: ALIV, Pune"><img src="img/gallery/pune-8-t.webp" alt="" width="240" height="160" loading="lazy" decoding="async"></button></div>
+      </div>
+      <p class="gal-addr"><a href="https://www.google.com/maps/search/?api=1&query=ALIV+Regenerative+Wellness+Koregaon+Park+Pune" target="_blank" rel="noopener">Pune on Maps</a> · <a href="https://www.google.com/maps/search/?api=1&query=ALIV+Regenerative+Wellness+Linking+Road+Mumbai" target="_blank" rel="noopener">Mumbai on Maps</a></p>
     </div>
   <div class="creds rv" aria-label="About ALIV">
     <div class="cred"><b>2016</b><span>Pioneering regenerative medicine and longevity since</span></div>
@@ -1820,14 +1863,34 @@ if('IntersectionObserver' in window){
   buddy.setAttribute('class','buddy g-m mood-1');
 })();
 
-/* --- clinic gallery tabs --- */
+/* --- clinic gallery: slideshow with thumbnails, Pune / Mumbai --- */
 (function(){
-  var tabs=[].slice.call(document.querySelectorAll('.gallery .gal-tabs [role="tab"]'));
-  tabs.forEach(function(t){ t.addEventListener('click',function(){
-    tabs.forEach(function(o){ var on=o===t; o.setAttribute('aria-selected',on?'true':'false');
-      document.getElementById('gal-'+o.dataset.city).hidden=!on; });
-  });});
+  var GALLERY_DATA={"pune": [{"src": "img/gallery/pune-2.webp", "thumb": "img/gallery/pune-2-t.webp", "alt": "ALIV reception with the ALIV Regenerative Wellness panel", "cap": "Reception"}, {"src": "img/gallery/pune-3.webp", "thumb": "img/gallery/pune-3-t.webp", "alt": "Recliners by the window in the IV lounge", "cap": "IV lounge"}, {"src": "img/gallery/pune-1.webp", "thumb": "img/gallery/pune-1-t.webp", "alt": "A recliner and IV stand in a private lounge corner", "cap": "Private lounge corner"}, {"src": "img/gallery/pune-4.webp", "thumb": "img/gallery/pune-4-t.webp", "alt": "Two recliners in the IV lounge", "cap": "IV lounge"}, {"src": "img/gallery/pune-5.webp", "thumb": "img/gallery/pune-5-t.webp", "alt": "Consultation room with fluted glass walls", "cap": "Consultation room"}, {"src": "img/gallery/pune-6.webp", "thumb": "img/gallery/pune-6-t.webp", "alt": "Waiting area seating", "cap": "Waiting area"}, {"src": "img/gallery/pune-7.webp", "thumb": "img/gallery/pune-7-t.webp", "alt": "A nurse taking a blood pressure reading", "cap": "Checks before every session"}, {"src": "img/gallery/pune-8.webp", "thumb": "img/gallery/pune-8-t.webp", "alt": "ALIV Regenerative Wellness wall logo", "cap": "ALIV, Pune"}], "mumbai": []};
+  var gx=document.getElementById('gx'); if(!gx) return;
+  var img=document.getElementById('gxImg'),cap=document.getElementById('gxCap'),num=document.getElementById('gxNum'),
+      strip=document.getElementById('gxStrip'),empty=document.getElementById('gxEmpty'),city='pune',i=0;
+  function thumbs(){ var set=GALLERY_DATA[city];
+    strip.innerHTML=set.map(function(d,k){return '<button type="button" class="gx-th'+(k===i?' on':'')+'" data-i="'+k+'" aria-label="Photo '+(k+1)+': '+d.cap+'"><img src="'+d.thumb+'" alt="" width="240" height="160" loading="lazy" decoding="async"></button>'}).join(''); }
+  function show(k,noFade){ var set=GALLERY_DATA[city]; if(!set.length) return; i=(k+set.length)%set.length; var d=set[i];
+    var go=function(){ img.src=d.src; img.alt=d.alt; cap.textContent=d.cap; num.textContent=(i+1)+' / '+set.length; img.classList.remove('fade'); };
+    if(noFade) go(); else { img.classList.add('fade'); setTimeout(go,180); }
+    [].slice.call(strip.children).forEach(function(b,n){ b.classList.toggle('on',n===i); if(n===i) strip.scrollTo({left:b.offsetLeft-strip.clientWidth/2+b.offsetWidth/2,behavior:'smooth'}); });
+    var nx=set[(i+1)%set.length]; if(nx){ var pre=new Image(); pre.src=nx.src; } }
+  function setCity(c){ city=c; i=0; var set=GALLERY_DATA[c];
+    gx.querySelectorAll('.gal-tabs [role=tab]').forEach(function(t){t.setAttribute('aria-selected',t.dataset.city===c?'true':'false')});
+    gx.classList.toggle('empty',!set.length); empty.hidden=!!set.length; img.hidden=!set.length;
+    if(set.length){ thumbs(); show(0); } }
+  strip.addEventListener('click',function(e){ var b=e.target.closest('.gx-th'); if(b) show(+b.dataset.i); });
+  gx.querySelector('.gx-prev').addEventListener('click',function(){show(i-1)});
+  gx.querySelector('.gx-next').addEventListener('click',function(){show(i+1)});
+  gx.querySelectorAll('.gal-tabs [role=tab]').forEach(function(t){ t.addEventListener('click',function(){ setCity(t.dataset.city); }); });
+  gx.addEventListener('keydown',function(e){ if(e.key==='ArrowLeft') show(i-1); if(e.key==='ArrowRight') show(i+1); });
+  var x0=null; var st=gx.querySelector('.gx-stage');
+  st.addEventListener('touchstart',function(e){ x0=e.touches[0].clientX; },{passive:true});
+  st.addEventListener('touchend',function(e){ if(x0===null) return; var dx=e.changedTouches[0].clientX-x0; if(Math.abs(dx)>40) show(i+(dx<0?1:-1)); x0=null; });
+  if(!GALLERY_DATA.mumbai.length) gx.querySelector('[data-city=mumbai]').title='Photos coming soon';
 })();
+
 
 /* --- research charts: bars grow from 0, numbers count up, the line flows down from 0% --- */
 (function(){
