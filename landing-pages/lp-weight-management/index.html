@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="en" data-motion="off" data-version="v0.10">
+<html lang="en" data-motion="off" data-version="v0.11">
 <head>
 <meta charset="utf-8">
-<meta name="aliv-lp-version" content="weight-management v0.10">
+<meta name="aliv-lp-version" content="weight-management v0.11">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Weight Management | ALIV Regenerative Wellness, Pune &amp; Mumbai</title>
 <meta name="description" content="Doctor-led weight management in Pune and Mumbai. Bloodwork and body composition first, a plan built on the results, and every claim labelled by the strength of its evidence.">
@@ -53,7 +53,7 @@
 
 <style>
 /* ==========================================================================
-   ALIV — Weight management landing page · v0.6 (static infographics; research charts animate; conversational guided chat; no menu; base + checks sections; animated basics cards; habit guide; Pune gallery photos; 4 lead forms, map, merged sections). Same system as /lp-nad-plus/.
+   ALIV — Weight management landing page · v0.6 (static infographics; research charts animate; conversational guided chat; no menu; base + checks sections; animated basics cards; habit guide; Pune gallery photos; 4 lead forms, map, merged sections; review round 1). Same system as /lp-nad-plus/.
    Mobile first (single column), then a desktop layer from 960px:
    wider container, sticky side headings, multi-column steps and grids.
    ========================================================================== */
@@ -859,6 +859,23 @@ body.cta-on .chat-fab{bottom:calc(16px + env(safe-area-inset-bottom))}
 .lead-modal{margin:auto;max-height:calc(100dvh - 24px);overflow:auto}
 @media(max-width:520px){ .lead-modal{padding:20px 18px 18px} .mini.stack label{margin-top:8px} .lead-modal h2{font-size:1.25rem} }
 
+
+/* Gordita's kerning table squeezes the space after a full stop (10.4px -> 4.9px), so sentences
+   look glued together ("one.Each"). Turn kerning off for body text; headings keep it. */
+body{font-kerning:none;font-feature-settings:"kern" 0}
+h1,h2,h3,.eyebrow,.btn,.tier,strong,b{font-kerning:normal;font-feature-settings:normal}
+.eyebrow-caps{text-transform:uppercase;letter-spacing:.12em}
+.drivers li{align-items:baseline}
+.drivers li::before{font-size:.9rem;font-family:var(--body);font-weight:400;color:var(--yellow-500)}
+.drv-list{margin-top:18px;border-top:1px solid var(--border)}
+.drv{padding:16px 0;border-bottom:1px solid var(--border)}
+.drv h3{display:flex;align-items:center;gap:12px;margin-bottom:6px;font-size:1rem}
+.drv h3 .ac-ico{flex:none}
+.drv p{margin:0 0 0 36px;font-size:.94rem;color:var(--text-longform);line-height:1.6}
+.base-tag{font-family:var(--display);font-weight:700;font-size:1.05rem;color:var(--teal-600);letter-spacing:.04em;margin:-6px 0 12px}
+.base-tag i{font-style:normal;color:var(--teal-300);margin:0 8px}
+.band b{letter-spacing:.06em;text-transform:uppercase}
+
 .ver{font-size:.7rem;color:var(--neutral-300);margin-top:12px}
 
 @media (prefers-reduced-motion:reduce){ .nod{animation:none} }
@@ -913,7 +930,7 @@ body.cta-on .chat-fab{bottom:calc(16px + env(safe-area-inset-bottom))}
   .fig-band img{height:380px}
   .creds{grid-template-columns:repeat(4,1fr)}
   .charts{grid-template-columns:1fr 1fr}
-  .team{grid-template-columns:repeat(2,1fr)}
+  .team{grid-template-columns:repeat(3,1fr)}
   .chat{left:auto;right:20px;bottom:20px;width:380px;height:min(78vh,600px);border-radius:18px}
 }
 
@@ -1009,17 +1026,17 @@ body.cta-on .chat-fab{bottom:calc(16px + env(safe-area-inset-bottom))}
     <div class="hero-media" aria-hidden="true"><video id="heroVid" muted loop playsinline preload="none"></video></div>
     <div class="hero-grid">
       <div>
-        <span class="eyebrow">Weight management</span>
+        <span class="eyebrow eyebrow-caps">Weight management</span>
         <h1>Doing everything right, and the weight still won't shift? <em>It's rarely about willpower.</em></h1>
-        <p class="lead">Eating less and moving more works for a while, then stops. Or the weight comes back. Usually something underneath hasn't been looked at yet.</p>
+        <p class="lead">Eating less and moving more works for a while, then stops, or the weight comes back. Usually something underneath hasn't been looked at yet.</p>
         <a class="btn" href="#why-stalls">See why it stalls &nbsp;&darr;</a>
       </div>
-      <aside class="panel" aria-label="What can quietly stall weight loss">
-        <div class="panel-h"><h3>What can quietly stall weight loss</h3></div>
+      <aside class="panel" aria-label="What can quietly stall your progress">
+        <div class="panel-h"><h3>What can quietly stall your progress</h3></div>
         <ol class="drivers">
           <li>Insulin resistance and blood sugar</li>
           <li>An underactive thyroid</li>
-          <li>Hormones: PCOS, menopause, low testosterone</li>
+          <li>Hormones: PMOS, menopause, low testosterone</li>
           <li>Short sleep and long-term stress</li>
           <li>Losing muscle while dieting</li>
           <li>Fat in the liver</li>
@@ -1030,17 +1047,17 @@ body.cta-on .chat-fab{bottom:calc(16px + env(safe-area-inset-bottom))}
     </div>
   </header>
 
-  <!-- ======================= 1. WHY WEIGHT LOSS STALLS ======================= -->
+  <!-- ======================= 1. WHY THE WEIGHT STALLS ======================= -->
   <section class="rv" id="why-stalls">
     <div class="split">
       <div class="side">
         <span class="eyebrow">The body you're working with</span>
-        <h2>Why weight loss stalls.</h2>
+        <h2>Why the weight stalls.</h2>
         <div class="pull">The scale can look normal while the metabolic risk is already there.</div>
       </div>
       <div>
         <p>Body fat isn't only stored energy. It's run by hormones, sleep, muscle and blood sugar. When one of those is off, eating less and moving more works for a while, then stops.</p>
-        <p><strong>South Asian bodies carry risk earlier.</strong> At the same BMI, South Asians tend to carry more body fat, and more of it around the organs. The WHO recommends lower BMI action points for Asian populations<a class="cite" href="#references">1</a>, and one well-known comparison found more than double the body fat in an Indian man of the same BMI as a European man<a class="cite" href="#references">2</a>.</p>
+        <p><strong>Indian bodies carry risk earlier.</strong> At the same BMI, Indians tend to carry more body fat, and more of it around the organs. The WHO recommends lower BMI action points for Asian populations<a class="cite" href="#references">1</a>, and one well-known comparison found more than double the body fat in an Indian man of the same BMI as a European man<a class="cite" href="#references">2</a>.</p>
         <div class="bmi rv" role="img" aria-label="BMI risk cut-offs. Global: increased risk from 25, high risk from 30. Asian populations: increased risk from 23, high risk from 27.5. A BMI of 24 is normal on the global scale but already increased risk on the Asian scale.">
           <h3>Same number, different risk</h3>
           <div class="bmi-tracks">
@@ -1055,24 +1072,12 @@ body.cta-on .chat-fab{bottom:calc(16px + env(safe-area-inset-bottom))}
         <h3 style="margin-top:34px">What actually drives fat storage</h3>
         <p class="note">Established physiology. What is proven about each <em>treatment</em> is labelled in the next section.</p>
 
-        <div class="ac-list">
+        <div class="drv-list">
           <!-- ICON SLOTS: 24px inline SVG placeholders. Swap for the ALIV icon set when ready. -->
-          <details class="ac">
-            <summary><span class="ac-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3c3 4 5 6.5 5 9.5a5 5 0 0 1-10 0C7 9.5 9 7 12 3z"/></svg></span><span class="ac-t">Blood sugar and insulin resistance</span><span class="ac-chev" aria-hidden="true"></span></summary>
-            <div class="ac-b"><p>When cells stop responding well to insulin, the body produces more of it. High insulin makes stored fat harder to release, especially around the waist. It often shows up in bloodwork years before diabetes does.</p></div>
-          </details>
-          <details class="ac">
-            <summary><span class="ac-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 4c-2 3-2 5 0 8s2 5 0 8M16 4c2 3 2 5 0 8s-2 5 0 8"/></svg></span><span class="ac-t">Thyroid</span><span class="ac-chev" aria-hidden="true"></span></summary>
-            <div class="ac-b"><p>An underactive thyroid slows energy use and is common, particularly in women. It's a simple blood test, and it's worth ruling out before blaming effort.</p></div>
-          </details>
-          <details class="ac">
-            <summary><span class="ac-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="9" r="5"/><path d="M12 14v7M9 18h6"/></svg></span><span class="ac-t">Hormones: PCOS, menopause, testosterone</span><span class="ac-chev" aria-hidden="true"></span></summary>
-            <div class="ac-b"><p>PCOS is tightly linked to insulin resistance. Menopause shifts where fat is stored. Low testosterone in men makes muscle harder to keep. Each changes what a sensible plan looks like.</p></div>
-          </details>
-          <details class="ac">
-            <summary><span class="ac-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 4h12v6a6 6 0 0 1-12 0z"/><path d="M12 16v5"/></svg></span><span class="ac-t">Fatty liver and inflammation</span><span class="ac-chev" aria-hidden="true"></span></summary>
-            <div class="ac-b"><p>Fat in the liver is common in Indian adults, including slim ones, and it worsens insulin resistance. It's usually silent and often reverses with the right changes.</p></div>
-          </details>
+          <div class="drv"><h3><span class="ac-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3c3 4 5 6.5 5 9.5a5 5 0 0 1-10 0C7 9.5 9 7 12 3z"/></svg></span><span>Blood sugar and insulin resistance</span></h3><p>When cells stop responding well to insulin, the body produces more of it. High insulin makes stored fat harder to release, especially around the waist. It often shows up in bloodwork years before diabetes does.</p></div>
+          <div class="drv"><h3><span class="ac-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 4c-2 3-2 5 0 8s2 5 0 8M16 4c2 3 2 5 0 8s-2 5 0 8"/></svg></span><span>Thyroid</span></h3><p>An underactive thyroid slows energy use and is common (more so in women). It's a simple blood test, and it's worth ruling out before blaming effort.</p></div>
+          <div class="drv"><h3><span class="ac-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="9" r="5"/><path d="M12 14v7M9 18h6"/></svg></span><span>Hormones: PMOS, menopause, testosterone</span></h3><p>PMOS (formerly called PCOS) is tightly linked to insulin resistance. Menopause shifts where fat is stored. Low testosterone in men makes muscle harder to keep. Each changes what a sensible plan looks like.</p></div>
+          <div class="drv"><h3><span class="ac-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 4h12v6a6 6 0 0 1-12 0z"/><path d="M12 16v5"/></svg></span><span>Fatty liver and inflammation</span></h3><p>Fat in the liver is common in Indian adults, including people who are not overweight, and it worsens insulin resistance. It's usually silent and often reverses with the right changes.</p></div>
         </div>
       </div>
     </div>
@@ -1116,7 +1121,7 @@ body.cta-on .chat-fab{bottom:calc(16px + env(safe-area-inset-bottom))}
           <text class="v" x="128" y="142">−17.3%</text><text class="v" x="262" y="80">−5.6%</text>
           <text x="22" y="168">Wk 0</text><text x="170" y="168">Wk 68</text><text x="282" y="168">Wk 120</text>
         </svg>
-        <p class="src">A year after stopping a weight-loss medicine, people regained about two-thirds of what they'd lost.<a class="cite" href="#references">7</a></p>
+        <p class="src">A year after stopping a prescription medicine, people regained about two-thirds of what they'd lost.<a class="cite" href="#references">7</a></p>
       </div>
     </div>
   </section>
@@ -1128,10 +1133,10 @@ body.cta-on .chat-fab{bottom:calc(16px + env(safe-area-inset-bottom))}
     <p style="margin-bottom:20px;max-width:640px">Not competing options. Different starting points, set by your results. Each layer is labelled by how strong the human evidence is.</p>
 
     <div class="pyr" role="group" aria-label="The approach, built in four layers from the bottom up">
-      <div class="pyr-shape" aria-hidden="true"><div class="band" style="--c:var(--teal-500);clip-path:polygon(38.0% 0,62.0% 0,71.5% 100%,28.5% 100%)"><span><b>04</b>Prescription</span></div><div class="band" style="--c:var(--teal-600);clip-path:polygon(28.5% 0,71.5% 0,81.0% 100%,19.0% 100%)"><span><b>03</b>IV &amp; nutrients</span></div><div class="band" style="--c:var(--teal-700);clip-path:polygon(19.0% 0,81.0% 0,90.5% 100%,9.5% 100%)"><span><b>02</b>Lifestyle</span></div><div class="band" style="--c:var(--green-700);clip-path:polygon(9.5% 0,90.5% 0,100.0% 100%,0.0% 100%)"><span><b>01</b>Diagnostics</span></div></div>
-      <ol class="pyr-text"><li style="--c:var(--teal-500)"><span class="pn">04</span><div><span class="tier t-strong">Strong evidence</span><em class="inline">Your doctor decides</em><h3>Prescription support</h3><p>Only where clinically appropriate. In large trials, newer medicines produced average losses of roughly 15–20%<a class="cite" href="#references">5</a><a class="cite" href="#references">6</a>, but most people regained much of it within a year of stopping<a class="cite" href="#references">7</a>. So it comes with closer monitoring and an exit plan.</p></div></li><li style="--c:var(--teal-600)"><span class="pn">03</span><div><span class="tier t-early">Early evidence</span><h3>Targeted IV and nutrient support</h3><p>Corrects deficiencies and supports energy and training. It supports the plan; it doesn't replace it. Most products sold for weight loss have little good human evidence.</p></div></li><li style="--c:var(--teal-700)"><span class="pn">02</span><div><span class="tier t-strong">Strong evidence</span><h3>Lifestyle foundation</h3><p>A steady calorie deficit, enough protein and strength training to protect muscle<a class="cite" href="#references">4</a>, and enough sleep<a class="cite" href="#references">3</a>. This is what keeps the weight off.</p></div></li><li style="--c:var(--green-700)"><span class="pn">01</span><div><h3>Diagnostics</h3><p>Bloodwork, body composition, and FibroScan where indicated. Every plan starts here.</p></div></li></ol>
+      <div class="pyr-shape" aria-hidden="true"><div class="band" style="--c:var(--teal-500);clip-path:polygon(38.0% 0,62.0% 0,71.5% 100%,28.5% 100%)"><span><b>04 · Pilot</b>Prescription</span></div><div class="band" style="--c:var(--teal-600);clip-path:polygon(28.5% 0,71.5% 0,81.0% 100%,19.0% 100%)"><span><b>03 · Prevent</b>IV &amp; nutrients</span></div><div class="band" style="--c:var(--teal-700);clip-path:polygon(19.0% 0,81.0% 0,90.5% 100%,9.5% 100%)"><span><b>02 · Predict</b>Diagnostics</span></div><div class="band" style="--c:var(--green-700);clip-path:polygon(9.5% 0,90.5% 0,100.0% 100%,0.0% 100%)"><span><b>01 · Protect</b>Lifestyle</span></div></div>
+      <ol class="pyr-text"><li style="--c:var(--teal-500)"><span class="pn">04</span><div><span class="tier t-strong">Strong evidence</span><em class="inline">Your doctor decides</em><h3>Pilot: prescription support</h3><p>Carefully, and last. Only where clinically appropriate. In large trials, newer medicines produced average losses of roughly 15–20%<a class="cite" href="#references">5</a><a class="cite" href="#references">6</a>, but most people regained much of it within a year of stopping<a class="cite" href="#references">7</a>. So it comes with closer monitoring and an exit plan.</p></div></li><li style="--c:var(--teal-600)"><span class="pn">03</span><div><span class="tier t-early">Early evidence</span><h3>Prevent: targeted IV and nutrient support</h3><p>Correct what's actually low. It supports energy and training; it doesn't replace the base. Most products sold for weight management have little good human evidence.</p></div></li><li style="--c:var(--teal-700)"><span class="pn">02</span><div><h3>Predict: diagnostics</h3><p>Measure before you add. Bloodwork, body composition, and FibroScan where indicated, to find what is underneath.</p></div></li><li style="--c:var(--green-700)"><span class="pn">01</span><div><span class="tier t-strong">Strong evidence</span><h3>Protect: lifestyle</h3><p>The base for everyone. Sleep, nutrition and mobility: a steady calorie deficit, enough protein and strength training to protect muscle<a class="cite" href="#references">4</a>, and enough sleep<a class="cite" href="#references">3</a>.</p></div></li></ol>
     </div>
-    <p class="layers-cap">Built from the bottom up. Everyone starts at 01. Not everyone needs the top two layers.</p>
+    <p class="layers-cap">ALIV's four pillars, built from the bottom up: Protect, Predict, Prevent, Pilot. Everyone starts with lifestyle. Not everyone needs the top two.</p>
 
     <div class="pull">Medication can start it. Muscle and habits keep it.</div>
 
@@ -1142,6 +1147,7 @@ body.cta-on .chat-fab{bottom:calc(16px + env(safe-area-inset-bottom))}
   <section class="rv wash" id="base">
     <span class="eyebrow">The base of the pyramid</span>
     <h2>Get the base right first.</h2>
+    <p class="base-tag">Sleep <i>|</i> Nutrition <i>|</i> Mobility</p>
     <p style="max-width:640px">Most people hope a treatment will do the work. It can't on its own. These three basics come first for everyone, and everything else is built on them.</p>
     <!-- PRE-CONSULTATION VIDEO: set VIDEO_SRC in the script (e.g. 'assets/wm-preconsult.mp4') and VIDEO_POSTER when the AI video is ready -->
     <figure class="vid" id="preVid">
@@ -1214,7 +1220,7 @@ body.cta-on .chat-fab{bottom:calc(16px + env(safe-area-inset-bottom))}
   <circle class="fd-drop" cx="250" cy="10" r="3"/>
   <text x="250" y="166" text-anchor="middle" class="fd-goal">3–4 L a day</text>
 </svg></figure>
-        <h3>2 · Food and water</h3>
+        <h3>2 · Nutrition</h3>
         <ul>
           <li>3 to 4 litres of water a day.</li>
           <li>Protein: 1 g per kg of your goal weight (75 kg goal = 75 g).</li>
@@ -1241,7 +1247,7 @@ body.cta-on .chat-fab{bottom:calc(16px + env(safe-area-inset-bottom))}
   <g class="mv-chip mv-chip2"><rect x="230" y="100" width="82" height="24" rx="12"/><text x="271" y="116" text-anchor="middle">+ Dead bugs ✓</text></g>
   <g class="mv-chip mv-chip3"><rect x="10" y="100" width="80" height="24" rx="12"/><text x="50" y="116" text-anchor="middle">In one go</text></g>
 </svg></figure>
-        <h3>3 · Movement</h3>
+        <h3>3 · Mobility</h3>
         <ul>
           <li>Brisk incline walk: build from 45 to 75 minutes, in one go.</li>
           <li>Add core work, like dead bugs.</li>
@@ -1380,8 +1386,8 @@ body.cta-on .chat-fab{bottom:calc(16px + env(safe-area-inset-bottom))}
   <section class="rv wash" id="team">
     <div class="why-grid">
       <div>
-        <div class="team"><figure class="member"><div class="ph"><img src="img/team/Dr-Rajesh.webp" alt="Dr. Rajesh Tandulwadkar" width="480" height="360" loading="lazy" decoding="async"></div><b>Dr. Rajesh Tandulwadkar</b><span>Gastro Surgeon &amp; Liver Expert</span></figure><figure class="member"><div class="ph"><img src="img/team/Dr-Sunita.webp" alt="Dr. Sunita Tandulwadkar" width="480" height="360" loading="lazy" decoding="async"></div><b>Dr. Sunita Tandulwadkar</b><span>ObGyn &amp; Infertility Expert</span></figure><figure class="member"><div class="ph"><img src="img/team/Dr-Ramesh.webp" alt="Dr. Ramesh Bhonde" width="480" height="360" loading="lazy" decoding="async"></div><b>Dr. Ramesh Bhonde</b><span>Scientific Expert</span></figure><figure class="member"><div class="ph"><img src="img/team/Dr-Samta.webp" alt="Dr. Samta Singhania" width="480" height="360" loading="lazy" decoding="async"></div><b>Dr. Samta Singhania</b><span>Obstetrician &amp; Gynecologist</span></figure></div>
-        <p class="team-more">Plus orthopaedic, surgical and counselling specialists on the wider ALIV panel.</p>
+        <div class="team"><figure class="member"><div class="ph"><img src="img/team/Dr-Sunita.webp" alt="Dr. Sunita Tandulwadkar" width="480" height="360" loading="lazy" decoding="async"></div><b>Dr. Sunita Tandulwadkar</b><span>Medical Director &amp; Founder</span></figure><figure class="member"><div class="ph"><img src="img/team/Dr-Rajesh.webp" alt="Dr. Rajesh Tandulwadkar" width="480" height="360" loading="lazy" decoding="async"></div><b>Dr. Rajesh Tandulwadkar</b><span>Medical Director</span></figure><figure class="member"><div class="ph"><img src="img/team/rishi.webp" alt="Rishi Tandulwadkar" width="480" height="360" loading="lazy" decoding="async"></div><b>Rishi Tandulwadkar</b><span>Founder &amp; CEO</span></figure><figure class="member"><div class="ph"><img src="img/team/Dr-Samta.webp" alt="Dr. Samta Singhania" width="480" height="360" loading="lazy" decoding="async"></div><b>Dr. Samta Singhania</b><span>Obstetrician &amp; Gynecologist</span></figure><figure class="member"><div class="ph"><img src="img/team/Dr-Labdhy.webp" alt="Dr. Labhdy Nirmal" width="480" height="360" loading="lazy" decoding="async"></div><b>Dr. Labhdy Nirmal</b><span>Head &amp; Neck Cancer Surgeon</span></figure><figure class="member"><div class="ph"><img src="img/team/Dr-Sattyasheel-Naik.webp" alt="Dr. Sattyasheel Naik" width="480" height="360" loading="lazy" decoding="async"></div><b>Dr. Sattyasheel Naik</b><span>Orthopaedic Surgeon</span></figure></div>
+        <p class="team-more">Plus surgical, scientific and counselling specialists on the wider ALIV panel.</p>
       </div>
       <div>
         <span class="eyebrow">Our doctors</span>
@@ -1393,65 +1399,8 @@ body.cta-on .chat-fab{bottom:calc(16px + env(safe-area-inset-bottom))}
     </div>
   </section>
 
-  <!-- ======================= 7b. WHAT WE CHECK, IN ORDER ======================= -->
-  <section class="rv" id="checks">
-    <span class="eyebrow">What we check</span>
-    <h2>What we check, in order.</h2>
-    <p style="max-width:640px">Before anything starts, these four checks decide which plan is right for you, and whether you're ready to start at all.</p>
-    <ol class="checks">
-      <li><b>01</b><div><h3>Body composition</h3><p>BMI first, then how much of your weight is fat and how much is muscle and bone. Then which kind of fat: around the organs (the stubborn kind) or under the skin. More fat around the organs means a longer walking routine.</p></div></li>
-      <li><b>02</b><div><h3>Thyroid</h3><p>If your thyroid is off, nothing else works until it's treated. You fix the base and sort your thyroid medicine for 1 to 2 months, repeat the tests after about 6 weeks, and only then start. With a family history, check it every 6 to 9 months.</p></div></li>
-      <li><b>03</b><div><h3>Insulin resistance</h3><p>Often the missed test. If you lose weight on a diet and it comes straight back the moment you stop, insulin resistance is a common reason. It decides whether medical support has a role.</p></div></li>
-      <li><b>04</b><div><h3>Safety screening</h3><p>Before any prescription support: your family history and screening tests, so the doctor knows it's safe for you.</p></div></li>
-    </ol>
-    <div class="paths">
-      <p class="pcard-k">Where the checks usually lead</p>
-      <div class="path"><b>Thyroid off</b><span>Fix the thyroid and the base first. Re-test, then start.</span></div>
-      <div class="path"><b>Thyroid and insulin normal</b><span>The basics plus IV support.</span></div>
-      <div class="path"><b>Insulin resistance, or appetite hard to control</b><span>The basics plus doctor-led medical support, at the lowest effective dose.</span></div>
-      <div class="path"><b>Established metabolic disease</b><span>Advanced Metabolic Reset.</span></div>
-    </div>
-    <h3 style="margin-top:34px">Programmes your doctor may recommend</h3>
-    <p class="note" style="margin-bottom:0">Eligibility is decided after assessment.</p>
-    <div class="pscale" aria-hidden="true"><span>Supportive</span><i></i><span>Intensive</span><i></i><span>Clinical</span></div>
-    <div class="progs">
-      <article class="pcard">
-        <div class="pcard-top" style="--c:var(--teal-500)"><span class="pcard-type">IV nutrient therapy</span><span class="pcard-lvl" title="Supportive"><i class="on"></i><i class=""></i><i class=""></i><small>Supportive</small></span></div>
-        <div class="pcard-body"><h3>Trim &amp; Tone Elixir</h3><p>Supports fat metabolism, energy and training alongside your plan.</p><p class="pcard-k">Best for</p><ul><li>Stuck at a plateau</li><li>Postpartum weight</li><li>Active people and fitness beginners</li></ul></div>
-        <a class="pcard-cta" href="https://www.alivtherapy.in/therapy/targeted-iv-drip-therapy/trim-tone-elixir" target="_blank" rel="noopener">View programme <span aria-hidden="true">&rarr;</span></a>
-      </article>
-      <article class="pcard">
-        <div class="pcard-top" style="--c:var(--teal-700)"><span class="pcard-type">Medically guided protocol</span><span class="pcard-lvl" title="Intensive"><i class="on"></i><i class="on"></i><i class=""></i><small>Intensive</small></span></div>
-        <div class="pcard-body"><h3>FatLoss Max</h3><p>ALIV's most intensive protocol for significant weight loss and breaking plateaus.</p><p class="pcard-k">Best for</p><ul><li>Significant weight to lose</li><li>Repeated plateaus</li><li>Eligible after doctor assessment</li></ul></div>
-        <a class="pcard-cta" href="https://www.alivtherapy.in/therapy/targeted-iv-drip-therapy/fatloss-max" target="_blank" rel="noopener">View programme <span aria-hidden="true">&rarr;</span></a>
-      </article>
-      <article class="pcard">
-        <div class="pcard-top" style="--c:var(--green-700)"><span class="pcard-type">Speciality protocol</span><span class="pcard-lvl" title="Clinical"><i class="on"></i><i class="on"></i><i class="on"></i><small>Clinical</small></span></div>
-        <div class="pcard-body"><h3>Advanced Metabolic Reset</h3><p>For established metabolic disease, beyond weight loss.</p><p class="pcard-k">Best for</p><ul><li>Insulin resistance or pre-diabetes</li><li>Fatty liver (NAFLD)</li><li>"Normal" BMI with poor markers</li></ul></div>
-        <a class="pcard-cta" href="https://www.alivtherapy.in/therapy/speciality-protocols/advanced-metabolic-reset" target="_blank" rel="noopener">View programme <span aria-hidden="true">&rarr;</span></a>
-      </article>
-    </div>
-    <div class="lead-box" id="lead-checks">
-      <h3>Book your checks.</h3>
-      <p class="lead-sub">Body composition, thyroid and insulin resistance, reviewed by a doctor, before any plan.</p>
-      <form class="lead-form mini" method="post" novalidate>
-        <input type="hidden" name="source" value="lp-weight-management">
-        <input type="hidden" name="form_position" value="checks">
-        <input type="hidden" name="interest" value="Booking the checks">
-        <div class="mini-row">
-          <label><span class="sr">Name</span><input name="name" type="text" autocomplete="name" placeholder="Your name" required maxlength="80"></label>
-          <label><span class="sr">Phone</span><input name="phone" type="tel" autocomplete="tel" inputmode="numeric" placeholder="10-digit phone" required maxlength="10"></label>
-          <label><span class="sr">City</span><select name="city"><option>Pune</option><option>Mumbai</option><option>Other</option></select></label>
-          <button class="btn" type="submit">Book a consultation</button>
-        </div>
-        <div class="alert" hidden></div>
-        <p class="fine-sm">Reviewed by a doctor first. A reply within one working day.</p>
-      </form>
-    </div>
-  </section>
-
-  <!-- ======================= 9. HOW IT WORKS: Listen. Plan. Review. ======================= -->
-  <section class="rv wash" id="steps">
+  <!-- ======================= 8. HOW IT WORKS: Listen. Plan. Review. + what we check ======================= -->
+  <section class="rv wash" id="how">
     <span class="eyebrow">How it works</span>
     <h2>Listen. Plan. Review.</h2>
     <p class="story-lead">Three words to remember. The last two repeat until the plan is working.</p>
@@ -1509,7 +1458,64 @@ body.cta-on .chat-fab{bottom:calc(16px + env(safe-area-inset-bottom))}
       </li>
     </ol>
     <p class="loop"><span aria-hidden="true">&#8635;</span> Plan and review repeat until it's working.</p>
-    <a class="btn" href="#book" style="margin-top:22px">Book a Consultation</a>
+
+    <h3 id="checks" style="margin-top:40px">What we check, in order</h3>
+    <p class="note" style="max-width:640px">The listening step includes four checks. They decide which plan is right for you, and whether you're ready to start at all.</p>
+    <ol class="checks">
+      <li><b>01</b><div><h3>Body composition</h3><p>BMI first, then how much of your weight is fat and how much is muscle and bone. Then which kind of fat: around the organs (the stubborn kind) or under the skin. More fat around the organs means a longer walking routine.</p></div></li>
+      <li><b>02</b><div><h3>Thyroid</h3><p>If your thyroid is off, nothing else works until it's treated. You fix the base and sort your thyroid medicine for 1 to 2 months, repeat the tests after about 6 weeks, and only then start. With a family history, check it every 6 to 9 months.</p></div></li>
+      <li><b>03</b><div><h3>Insulin resistance</h3><p>Often the missed test. If you lose weight on a diet and it comes straight back the moment you stop, insulin resistance is a common reason. It decides whether medical support has a role.</p></div></li>
+      <li><b>04</b><div><h3>Safety screening</h3><p>Before any prescription support: your family history and screening tests, so the doctor knows it's safe for you.</p></div></li>
+    </ol>
+    <div class="paths">
+      <p class="pcard-k">Where the checks usually lead</p>
+      <div class="path"><b>Thyroid off</b><span>Fix the thyroid and the base first. Re-test, then start.</span></div>
+      <div class="path"><b>Thyroid and insulin normal</b><span>The basics plus IV support.</span></div>
+      <div class="path"><b>Insulin resistance, or appetite hard to control</b><span>The basics plus doctor-led medical support, at the lowest effective dose.</span></div>
+      <div class="path"><b>Established metabolic disease</b><span>Advanced Metabolic Reset.</span></div>
+    </div>
+    <div class="lead-box" id="lead-checks">
+      <h3>Book your checks.</h3>
+      <p class="lead-sub">Body composition, thyroid and insulin resistance, reviewed by a doctor, before any plan.</p>
+      <form class="lead-form mini" method="post" novalidate>
+        <input type="hidden" name="source" value="lp-weight-management">
+        <input type="hidden" name="form_position" value="checks">
+        <input type="hidden" name="interest" value="Booking the checks">
+        <div class="mini-row">
+          <label><span class="sr">Name</span><input name="name" type="text" autocomplete="name" placeholder="Your name" required maxlength="80"></label>
+          <label><span class="sr">Phone</span><input name="phone" type="tel" autocomplete="tel" inputmode="numeric" placeholder="10-digit phone" required maxlength="10"></label>
+          <label><span class="sr">City</span><select name="city"><option>Pune</option><option>Mumbai</option><option>Other</option></select></label>
+          <button class="btn" type="submit">Book a consultation</button>
+        </div>
+        <div class="alert" hidden></div>
+        <p class="fine-sm">Reviewed by a doctor first. A reply within one working day.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ======================= 9. PROGRAMMES ======================= -->
+  <section class="rv" id="programmes">
+    <span class="eyebrow">Programmes</span>
+    <h2>Where your plan can lead.</h2>
+    <p class="note" style="margin-bottom:0">Eligibility is decided after assessment.</p>
+    <div class="pscale" aria-hidden="true"><span>Supportive</span><i></i><span>Intensive</span><i></i><span>Clinical</span></div>
+    <div class="progs">
+      <article class="pcard">
+        <div class="pcard-top" style="--c:var(--teal-500)"><span class="pcard-type">IV nutrient therapy</span><span class="pcard-lvl" title="Supportive"><i class="on"></i><i class=""></i><i class=""></i><small>Supportive</small></span></div>
+        <div class="pcard-body"><h3>Trim &amp; Tone Elixir</h3><p>Supports fat metabolism, energy and training alongside your plan.</p><p class="pcard-k">Best for</p><ul><li>Stuck at a plateau</li><li>Postpartum weight</li><li>Active people and fitness beginners</li></ul></div>
+        <a class="pcard-cta" href="https://www.alivtherapy.in/therapy/targeted-iv-drip-therapy/trim-tone-elixir" target="_blank" rel="noopener">View programme <span aria-hidden="true">&rarr;</span></a>
+      </article>
+      <article class="pcard">
+        <div class="pcard-top" style="--c:var(--teal-700)"><span class="pcard-type">Medically guided protocol</span><span class="pcard-lvl" title="Intensive"><i class="on"></i><i class="on"></i><i class=""></i><small>Intensive</small></span></div>
+        <div class="pcard-body"><h3>FatLoss Max</h3><p>ALIV's most intensive protocol for larger goals and breaking plateaus.</p><p class="pcard-k">Best for</p><ul><li>Significant weight to lose</li><li>Repeated plateaus</li><li>Eligible after doctor assessment</li></ul></div>
+        <a class="pcard-cta" href="https://www.alivtherapy.in/therapy/targeted-iv-drip-therapy/fatloss-max" target="_blank" rel="noopener">View programme <span aria-hidden="true">&rarr;</span></a>
+      </article>
+      <article class="pcard">
+        <div class="pcard-top" style="--c:var(--green-700)"><span class="pcard-type">Speciality protocol</span><span class="pcard-lvl" title="Clinical"><i class="on"></i><i class="on"></i><i class="on"></i><small>Clinical</small></span></div>
+        <div class="pcard-body"><h3>Advanced Metabolic Reset</h3><p>For established metabolic disease, beyond the scale.</p><p class="pcard-k">Best for</p><ul><li>Insulin resistance or pre-diabetes</li><li>Fatty liver (NAFLD)</li><li>"Normal" BMI with poor markers</li></ul></div>
+        <a class="pcard-cta" href="https://www.alivtherapy.in/therapy/speciality-protocols/advanced-metabolic-reset" target="_blank" rel="noopener">View programme <span aria-hidden="true">&rarr;</span></a>
+      </article>
+    </div>
   </section>
 
   <!-- ============================== 10. FAQ ============================== -->
@@ -1521,11 +1527,11 @@ body.cta-on .chat-fab{bottom:calc(16px + env(safe-area-inset-bottom))}
       </div>
       <div>
         <details class="q"><summary>Is this a diet plan?</summary><div class="body"><p>No. A diet plan starts with food. We start with your bloodwork, body composition and history, then build nutrition, training and sleep around what they show.</p></div></details>
-        <details class="q"><summary>Can I just get the weight-loss injection?</summary><div class="body"><p>Not on its own. Prescription medication is a clinical decision made after assessment, only for people who qualify, and only inside a plan that protects muscle and prepares you for coming off it.</p></div></details>
+        <details class="q"><summary>Can I just get the injection?</summary><div class="body"><p>Not on its own. Prescription medication is a clinical decision made after assessment, only for people who qualify, and only inside a plan that protects muscle and prepares you for coming off it.</p></div></details>
         <details class="q"><summary>Will the weight come back?</summary><div class="body"><p>It can, which is why the plan is built for maintenance from the start. Keeping muscle, sleep and eating habits in place is what holds the result. Stopping medication without that plan usually means regain<a class="cite" href="#references">7</a>.</p></div></details>
         <details class="q"><summary>How fast will I lose weight?</summary><div class="body"><p>It depends on where you start. We aim for a steady pace that protects muscle, and judge progress on body composition and bloodwork as well as the scale.</p></div></details>
-        <details class="q"><summary>I'm not overweight, but my waist and blood sugar are creeping up. Is this for me?</summary><div class="body"><p>Often, yes. This is common in South Asians at a "normal" BMI<a class="cite" href="#references">1</a>. Your assessment will show whether it's fat around the organs, blood sugar, or something else.</p></div></details>
-        <details class="q"><summary>Why do you focus on inches, not kilos?</summary><div class="body"><p>Because the scale can't tell fat from muscle. Someone can lose 5 inches in a week with no change in weight, and that's a great result: fat is going and muscle is staying. If weight drops but inches don't, something is wrong, usually too little protein. We aim for at least as much inch loss as weight loss.</p></div></details>
+        <details class="q"><summary>I'm not overweight, but my waist and blood sugar are creeping up. Is this for me?</summary><div class="body"><p>Often, yes. This is common in Indians at a "normal" BMI<a class="cite" href="#references">1</a>. Your assessment will show whether it's fat around the organs, blood sugar, or something else.</p></div></details>
+        <details class="q"><summary>Why do you focus on inches, not kilos?</summary><div class="body"><p>Because the scale can't tell fat from muscle. Someone can lose 5 inches in a week with no change in weight, and that's a great result: fat is going and muscle is staying. If weight drops but inches don't, something is wrong, usually too little protein. We aim for inches to drop at least as much as the scale does.</p></div></details>
         <details class="q"><summary>What happens after I reach my goal?</summary><div class="body"><p>The aim is to get about 70 to 80% of the way with our support. By then your body has reset, and the basics carry you the rest of the way. If there are times in the year when the routine slips, a few top-up sessions help you stay on track rather than drifting back.</p></div></details>
         <details class="q"><summary>What does it cost?</summary><div class="body"><p>It depends on your plan, which depends on your results. You'll get a clear quote after your assessment, before anything starts.</p></div></details>
         <details class="q"><summary>Is it safe?</summary><div class="body"><p>Under medical supervision, for most people, yes. Some approaches aren't suitable for everyone. Pregnancy, breastfeeding and some medical histories are exclusions, and your assessment decides what's safe for you.</p></div></details>
@@ -1573,7 +1579,7 @@ body.cta-on .chat-fab{bottom:calc(16px + env(safe-area-inset-bottom))}
             <select id="ai" name="interest" required>
               <option value="Weight that won't shift despite effort">Weight that won't shift despite effort</option>
               <option value="Weight that keeps coming back">Weight that keeps coming back</option>
-              <option value="PCOS or hormones">PCOS or hormones</option>
+              <option value="PMOS or hormones">PMOS or hormones</option>
               <option value="Blood sugar or insulin resistance">Blood sugar or insulin resistance</option>
               <option value="Weight after pregnancy or menopause">Weight after pregnancy or menopause</option>
               <option value="Losing fat, keeping muscle">Losing fat, keeping muscle</option>
@@ -1652,14 +1658,14 @@ body.cta-on .chat-fab{bottom:calc(16px + env(safe-area-inset-bottom))}
         <a class="btn" href="#book" style="margin-top:18px">Book a Consultation</a>
       </div>
       <div class="cols">
-        <div><h4>Explore</h4><a href="#why-stalls">Why weight loss stalls</a><a href="#routes">The approach</a><a href="#aliv">About ALIV</a><a href="#book">Book a consultation</a></div>
+        <div><h4>Explore</h4><a href="#why-stalls">Why the weight stalls</a><a href="#routes">The approach</a><a href="#aliv">About ALIV</a><a href="#book">Book a consultation</a></div>
         <div><h4>Contact</h4><a href="tel:+917719988811">+91 77199 88811</a><a href="https://wa.me/917719988811" target="_blank" rel="noopener">WhatsApp</a></div>
         <div><h4>Clinics</h4><a href="https://www.google.com/maps/search/?api=1&query=ALIV+Regenerative+Wellness+Koregaon+Park+Pune" target="_blank" rel="noopener">Koregaon Park, Pune</a><a href="https://www.google.com/maps/search/?api=1&query=ALIV+Regenerative+Wellness+Linking+Road+Mumbai" target="_blank" rel="noopener">Linking Road, Mumbai</a></div>
       </div>
     </div>
     <p style="font-size:.84rem;color:var(--neutral-700);margin-top:30px">A doctor-led regenerative wellness and longevity practice offering doctor-led weight management at Koregaon Park, Pune and Linking Road, Mumbai.</p>
     <div class="legal"><strong>Disclaimer.</strong> The information on this page is for educational purposes only and is not a substitute for medical advice, diagnosis or treatment. Prescription medicines are only considered after a medical assessment and are not available on request. Individual results vary and no outcome is guaranteed.</div>
-    <p class="ver">Weight management page · v0.10</p>
+    <p class="ver">Weight management page · v0.11</p>
   </div>
 </footer>
 
@@ -1696,7 +1702,7 @@ body.cta-on .chat-fab{bottom:calc(16px + env(safe-area-inset-bottom))}
     <label>Phone<input name="phone" type="tel" autocomplete="tel" inputmode="numeric" required maxlength="10" placeholder="10-digit phone"></label>
     <label>City<select name="city"><option>Pune</option><option>Mumbai</option><option>Other</option></select></label>
     <label>Area of interest<select name="interest">
-      <option>Weight that won't shift despite effort</option><option>Weight that keeps coming back</option><option>PCOS or hormones</option>
+      <option>Weight that won't shift despite effort</option><option>Weight that keeps coming back</option><option>PMOS or hormones</option>
       <option>Blood sugar or insulin resistance</option><option>Weight after pregnancy or menopause</option><option>Losing fat, keeping muscle</option>
       <option>Exploring medical options</option><option>Not sure yet, help me understand</option></select></label>
     <div class="alert" hidden></div>
@@ -1865,18 +1871,18 @@ if('IntersectionObserver' in window){
 
   /* ---------- conversation state ---------- */
   var S={concern:null,duration:null,tried:[],signs:[],step:'start'};
-  var CONCERN={stuck:"Weight won't shift",regain:'It keeps coming back',pcos:'PCOS or hormones',sugar:'Blood sugar is creeping up',explore:'Just exploring'};
-  var INTEREST={stuck:"Weight that won't shift despite effort",regain:'Weight that keeps coming back',pcos:'PCOS or hormones',sugar:'Blood sugar or insulin resistance',explore:'Not sure yet, help me understand'};
+  var CONCERN={stuck:"Weight won't shift",regain:'It keeps coming back',pcos:'PMOS or hormones',sugar:'Blood sugar is creeping up',explore:'Just exploring'};
+  var INTEREST={stuck:"Weight that won't shift despite effort",regain:'Weight that keeps coming back',pcos:'PMOS or hormones',sugar:'Blood sugar or insulin resistance',explore:'Not sure yet, help me understand'};
   var DUR={short:'Under 6 months',mid:'6 months to 2 years',long:'More than 2 years'};
   var TRIED={diet:'Diets',gym:'Gym or sport',coach:'An app or coach',meds:'Medication',none:'Nothing structured yet'};
-  var SIGNS={tired:'Often tired',sleep:'Poor sleep',periods:'Irregular periods or PCOS',family:'Diabetes in the family',waist:'Waist growing',medicine:'On regular medicines'};
+  var SIGNS={tired:'Often tired',sleep:'Poor sleep',periods:'Irregular periods or PMOS',family:'Diabetes in the family',waist:'Waist growing',medicine:'On regular medicines'};
 
   /* ---------- free-text answers (side questions at any point) ---------- */
   var A={
-    why:{k:['why','stuck','plateau','not losing',"can't lose",'cant lose','stalled','not moving','gain','gaining','not reducing','kam nahi','vajan','wajan','motapa','belly','tummy','overweight','obese','obesity','lose weight','weight loss'],t:"Usually it's more than one thing: insulin resistance, thyroid, hormones (PCOS, menopause, low testosterone), short sleep, losing muscle while dieting, fat in the liver, or some medicines. Each shows up in tests, which is why we test before we plan."},
-    thyroid:{k:['thyroid','tsh','hypothyroid'],t:"An underactive thyroid slows how your body uses energy and is common, especially in women. If it's off, nothing else works until it's treated: you fix it and the basics first, re-test after about 6 weeks, then start. With a family history, check it every 6 to 9 months."},
-    pcos:{k:['pcos','pcod','ovary','ovarian','periods'],t:"PCOS is closely linked to insulin resistance, so diets often stall. The plan works on blood sugar, muscle and hormones together. If you're also trying to conceive, our fertility specialists work alongside."},
-    meds:{k:['injection','injections','ozempic','mounjaro','wegovy','semaglutide','tirzepatide','glp','medicine','medication','tablet','pill'],t:"Prescription weight-loss medicines can help some people, but only after a doctor's assessment, and they can't be booked on their own. In large trials most people regained much of the weight within a year of stopping, so we only use them inside a plan that protects muscle and includes an exit plan."},
+    why:{k:['why','stuck','plateau','not losing',"can't lose",'cant lose','stalled','not moving','gain','gaining','not reducing','kam nahi','vajan','wajan','motapa','belly','tummy','overweight','obese','obesity','lose weight','weight loss'],t:"Usually it's more than one thing: insulin resistance, thyroid, hormones (PMOS, menopause, low testosterone), short sleep, losing muscle while dieting, fat in the liver, or some medicines. Each shows up in tests, which is why we test before we plan."},
+    thyroid:{k:['thyroid','tsh','hypothyroid'],t:"An underactive thyroid slows how your body uses energy and is common (more so in women). If it's off, nothing else works until it's treated: you fix it and the basics first, re-test after about 6 weeks, then start. With a family history, check it every 6 to 9 months."},
+    pcos:{k:['pmos','pcos','pcod','ovary','ovarian','periods'],t:"PMOS is closely linked to insulin resistance, so diets often stall. The plan works on blood sugar, muscle and hormones together. If you're also trying to conceive, our fertility specialists work alongside."},
+    meds:{k:['injection','injections','ozempic','mounjaro','wegovy','semaglutide','tirzepatide','glp','medicine','medication','tablet','pill'],t:"Prescription medicines for weight management can help some people, but only after a doctor's assessment, and they can't be booked on their own. In large trials most people regained much of the weight within a year of stopping, so we only use them inside a plan that protects muscle and includes an exit plan."},
     consult:{k:['consult','consultation','appointment','first visit','what happens','assessment','test','tests','blood','bloodwork','scan'],t:"At your first visit: a medical consultation, bloodwork (blood sugar, insulin resistance, thyroid, hormones, lipids, liver) and a body composition scan. Your doctor explains the results and the plan. Some people need extra tests first."},
     cost:{k:['cost','price','fee','fees','charges','how much','rupees','rs','inr','package'],t:"It depends on your plan, and your plan depends on your results. The team gives you a clear quote after your assessment, before anything starts."},
     time:{k:['how long','how fast','weeks','months','quick','results','kg'],t:"Weeks, not days. We aim for a steady pace that protects muscle, and judge progress on body composition and repeat bloodwork, not just the scale."},
@@ -1942,9 +1948,9 @@ if('IntersectionObserver' in window){
   function askBasics(){ S.step='basics'; bot("And which of these basics do you already do most days?"); multi(BASICS,'basics',function(){ later(askSafety); }); }
   function askSafety(){ S.step='safety';
     bot('One quick check. Does any of this apply right now?');
-    chips([{label:'Pregnant or breastfeeding',fn:function(){ me('Pregnant or breastfeeding'); later(function(){ bot("Thanks for telling us. Weight-loss treatment isn't suitable right now. Please speak to your obstetrician, and we'd be glad to help afterwards."); endSoft(); }); }},
+    chips([{label:'Pregnant or breastfeeding',fn:function(){ me('Pregnant or breastfeeding'); later(function(){ bot("Thanks for telling us. Weight-management treatment isn't suitable right now. Please speak to your obstetrician, and we'd be glad to help afterwards."); endSoft(); }); }},
            {label:'Under 18',fn:function(){ me('Under 18'); later(function(){ bot("Thanks. For under-18s, please start with your family doctor or a paediatrician, together with a parent."); endSoft(); }); }},
-           {label:'Past or current eating disorder',fn:function(){ me('Past or current eating disorder'); later(function(){ bot("Thank you for sharing that. A weight-loss plan isn't the right first step. Please speak to your doctor or a mental health professional first. If you'd still like to talk to us, we're here."); chips([{label:'Talk to the team',fn:function(){me('Talk to the team');later(handoff);}}]); }); }},
+           {label:'Past or current eating disorder',fn:function(){ me('Past or current eating disorder'); later(function(){ bot("Thank you for sharing that. A weight-management plan isn't the right first step. Please speak to your doctor or a mental health professional first. If you'd still like to talk to us, we're here."); chips([{label:'Talk to the team',fn:function(){me('Talk to the team');later(handoff);}}]); }); }},
            {label:'None of these',go:true,fn:function(){ me('None of these'); later(reflect); }}]);
   }
   function reflect(){ S.step='reflect';
@@ -1952,7 +1958,7 @@ if('IntersectionObserver' in window){
     var sig=S.signs;
     if(S.concern==='sugar'||sig.indexOf('family')>-1||sig.indexOf('periods')>-1||sig.indexOf('waist')>-1) add('insulin resistance and blood sugar');
     if(sig.indexOf('tired')>-1) add('thyroid');
-    if(S.concern==='pcos'||sig.indexOf('periods')>-1) add('hormones, including PCOS markers');
+    if(S.concern==='pcos'||sig.indexOf('periods')>-1) add('hormones, including PMOS markers');
     if(sig.indexOf('sleep')>-1) add('sleep');
     if(sig.indexOf('waist')>-1) add('fat in the liver');
     if(S.concern==='regain'||S.tried.indexOf('diet')>-1) add('muscle versus fat (body composition)');
@@ -1962,7 +1968,7 @@ if('IntersectionObserver' in window){
     var missing=Object.keys(BASICS).filter(function(k){return (S.basics||[]).indexOf(k)<0});
     var opener='';
     if(S.duration==='long'||S.tried.indexOf('diet')>-1) opener="Diets that work for a while and then stop is a very common pattern. It usually means something underneath hasn't been measured yet. ";
-    else if(S.concern==='regain') opener="Weight coming back isn't a willpower failure. After weight loss the body pushes hunger up and, if muscle was lost, uses less energy. ";
+    else if(S.concern==='regain') opener="Weight coming back isn't a willpower failure. After losing weight, the body pushes hunger up and, if muscle was lost, uses less energy. ";
     else opener="Thanks, that's helpful. ";
     bot(opener+'From what you\'ve shared, these are worth checking:');
     later(function(){
@@ -2019,7 +2025,7 @@ if('IntersectionObserver' in window){
   }
   function endSoft(){ chips([{label:'Start again',fn:function(){ log.innerHTML=''; start(); }},{label:'I have a question',fn:function(){ me('I have a question'); later(freeMode); }}]); }
   function freeMode(){ S.step='free'; bot('Ask anything below, or pick one:');
-    chips([['why',"Why can't I lose weight?"],['meds','Weight-loss injections'],['consult','What happens at the first visit?'],['pcos','PCOS and weight'],['cost','What does it cost?']].map(function(d){
+    chips([['why',"Why can't I lose weight?"],['meds','Injections and medicines'],['consult','What happens at the first visit?'],['pcos','PMOS and weight'],['cost','What does it cost?']].map(function(d){
       return {label:d[1],fn:function(){ me(d[1]); later(function(){ answer(d[0]); }); }};
     }).concat([{label:'Take the quick check',go:true,fn:function(){ log.innerHTML=''; start(); }}]));
   }
@@ -2063,7 +2069,7 @@ if('IntersectionObserver' in window){
   ];
   /* typed answers to the question on screen */
   var CONCERN_K={stuck:['not losing',"won't",'wont','stuck','plateau','not reducing','kam nahi','not moving','cant lose',"can't lose",'gaining'],
-                 regain:['back','regain','again','yo-yo','yoyo','rebound'],pcos:['pcos','pcod','hormone','hormones','periods','menopause','testosterone'],
+                 regain:['back','regain','again','yo-yo','yoyo','rebound'],pcos:['pmos','pcos','pcod','hormone','hormones','periods','menopause','testosterone'],
                  sugar:['sugar','diabet','prediabet','insulin','hba1c'],explore:['explor','curious','just looking','browsing']};
   function stepAnswer(q){
     if(S.step==='start'){ var k=Object.keys(CONCERN_K).filter(function(c){return CONCERN_K[c].some(function(w){return has(q,w)})})[0];
@@ -2078,7 +2084,7 @@ if('IntersectionObserver' in window){
   function reply(q){
     var ql=' '+q.toLowerCase().trim()+' ', qt=q.toLowerCase().trim();
     if(RED.some(function(w){return has(ql,w)})){ msg("This sounds urgent. Please call 112 or go to the nearest emergency department now. This chat can't help with emergencies.",'bot alert'); return; }
-    if(PREG.some(function(w){return has(ql,w)})){ bot("During pregnancy or breastfeeding, weight-loss treatment isn't suitable. Please speak to your obstetrician, and we'd be glad to help afterwards."); endSoft(); return; }
+    if(PREG.some(function(w){return has(ql,w)})){ bot("During pregnancy or breastfeeding, weight-management treatment isn't suitable. Please speak to your obstetrician, and we'd be glad to help afterwards."); endSoft(); return; }
     for(var i=0;i<SMALL.length;i++){ if(SMALL[i].re.test(qt)){ SMALL[i].fn(); return; } }
     if(stepAnswer(ql)) return;
     var best=null,score=0; Object.keys(A).forEach(function(k){var s=A[k].k.filter(function(w){return has(ql,w)}).length; if(s>score){score=s;best=k;}});

@@ -10,7 +10,12 @@
   blue #1257A8 = links only. Fonts: Avenir Heavy (display), Gordita (body).
 - Tracking IDs reused on every LP: Clarity uxteeaz5rs, Google Ads AW-11058315015, Meta Pixel 429598552784651.
 - Pages: `lp-weight-management/` (mobile-first, desktop two-column layer at 960px+).
-  Current version: v0.10. Preview build: `preview/lp-weight-management-v0.10-preview.html`.
+  Current version: v0.11. Preview build: `preview/lp-weight-management-v0.11-preview.html`.
+  v0.11 (review round 1): hero eyebrow in caps; "Why the weight stalls" as one readable scroll (no accordion);
+  pyramid reordered to ALIV's 4 pillars (01 Protect = lifestyle, 02 Predict = diagnostics, 03 Prevent = IV &
+  nutrients, 04 Pilot = prescription); base = Sleep | Nutrition | Mobility; doctors = Dr Sunita (Medical
+  Director & Founder), Dr Rajesh (Medical Director), Rishi (Founder & CEO), Dr Samta, Dr Labhdy, Dr Sattyasheel
+  Naik; "How it works" = Listen. Plan. Review. + what we check + Book your checks form; Programmes separate.
   v0.10: 4 lead forms, all class "lead-form" with shared validation and a hidden form_position
   (readiness = under the readiness check, carries `readiness` score; checks = end of "What we check";
   floating = pop-up from the floating yellow "Book a consultation" button, bottom-left, shown from About ALIV,
@@ -61,7 +66,18 @@
   HbA1c, liver enzymes, FibroScan, body composition). Also IV League membership, corporate plans, Gift of Health.
 
 ## Page rules from Rish (Nov 2026)
-- Say "weight management", never "fat loss" (body-fat physiology wording is fine).
+- Say "weight management", never "fat loss" or "weight loss" (body-fat physiology wording is fine; verbs like
+  "lose weight" are OK in chat replies).
+- PCOS is now called PMOS. Use "PMOS" everywhere; "PMOS (formerly called PCOS)" once per page for recognition.
+- Say "Indian", not "South Asian" (WHO cut-offs stay "Asian populations", which is the WHO wording).
+- Don't say "slim ones" or anything that calls out body types. Don't claim "losing weight needs an energy
+  deficit"; if needed, say "calorie deficit" as part of lifestyle.
+- Thyroid: "(more so in women)" is fine; no other gender call-outs.
+- ALIV's 4 pillars (YPO deck "Longevity 4.0"): PROTECT the exposome (stop the sparks), PREDICT (measure before
+  you add), PREVENT (correct what's actually low), PILOT (the frontier, carefully, last).
+- Base of the pyramid is named Sleep | Nutrition | Mobility.
+- Doctor order: Dr Sunita Tandulwadkar (Medical Director & Founder), Dr Rajesh Tandulwadkar (Medical Director),
+  Rishi Tandulwadkar (Founder & CEO), then the rest. Dr Ramesh Bhonde not on weight pages.
 - Hero = the problem only. No ALIV mention, no booking button. Sell later in the page.
 - Order: problem → evidence → research → approach → base (lifestyle) → safety → About ALIV (credentials + press)
   → doctors → what we check → programmes → how it works → FAQ → form → references → footer.
@@ -87,6 +103,10 @@
 - Scroll-triggered, once-only motion; all off under prefers-reduced-motion. No JS libraries.
 - Components: live biomarker panel (hero), count-up credentials, press marquee, BMI cut-off infographic,
   animated trial bar/line charts (dark band), layered approach stack, programme cards, step progress line, team grid.
+
+## Typography fix (ALIV-wide)
+- Gordita's kerning squeezes the space after a full stop (~half width), so text reads "one.Each".
+  Fix: body{font-kerning:none} with headings back to normal. Snippet for the main site: reference/full-stop-spacing-fix.css.
 
 ## Speed rules for every LP
 - Self-host brand fonts in the LP folder (alivtherapy.in fonts send no CORS headers, so they break on other domains).
@@ -121,4 +141,5 @@
 - Mumbai clinic full address for the map card.
 - AI pre-consultation video file + poster.
 - "Medically reviewed by [DOCTOR NAME]" placeholder on NAD+ and fat-loss pages.
+- Confirm which Dr Naik for the team grid (used Dr Sattyasheel Naik, Orthopaedic Surgeon).
 - +91 77199 88811 is on the Pune door plaque; confirm it is the WhatsApp/Wati line. Founding year 2015 vs 2016.

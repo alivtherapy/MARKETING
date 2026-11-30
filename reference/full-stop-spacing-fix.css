@@ -1,0 +1,6 @@
+/* ALIV website: space after a full stop looks missing.
+   Cause: the Gordita web font's kerning table squeezes the space that follows a full stop
+   to about half its normal width, so "one. Each" renders like "one.Each".
+   Fix: switch kerning off for body text (headings keep it). Add near the top of the main stylesheet. */
+body { font-kerning: none; font-feature-settings: "kern" 0; }
+h1, h2, h3, h4, h5, h6 { font-kerning: normal; font-feature-settings: normal; }
