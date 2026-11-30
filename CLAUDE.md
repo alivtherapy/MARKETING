@@ -87,6 +87,10 @@
   button + "Koregaon Park"), 8 NAD+ jobs as icon cards, research charts, routes merged into 4-pillar pyramid
   (Prevent = oral maintain, Pilot = injectable), "Stop the drain" base + drain check, doctors tied to NAD+ uses,
   Prerna NAD+ story as proof, What-we-check band (no NAD+ test in India), Listen. Plan. Review., walk-away form.
+  Rish (Nov 30): drop the pyramid on NAD+ (use oral vs injectable comparison + one line on where NAD+ sits in the
+  pillars). Page looks "plain and mono": proposed aww ideas = hero cell battery that recharges on scroll, "drag your
+  age" NAD+ decline slider (cited data), animated salvage pathway, deep teal/midnight + cyan glow colour mood with
+  glass cards, Rishi "Testing Myself" reel + Prerna story as proof. Awaiting go-ahead for a real hero + slider design.
   Awaiting: channel (Google/Meta), ALIV's pre-NAD+ blood panel, Prerna consent/quote.
 
 ## Brand facts (from alivtherapy.in, Nov 2026)
@@ -180,6 +184,8 @@
 - Mumbai: 7th Floor, K L Regalia, Linking Rd, above Helios Luxe Showroom, Khar West, Mumbai 400052.
 
 ## Open items
+- Rish's knowledge base is in Obsidian on his Mac. Not reachable yet (Remote Control from cloud showed no folders,
+  Nov 30). Options: run session on the Mac in ~/ALIV, or copy vault to Google Drive / GitHub (Obsidian Git).
 - Forms post to the page itself: works only when hosted on alivtherapy.in beside the /lp-nad-plus/ form handler.
 - Weight LP proof line: real count of weight plans or one patient quote (experience only). Confirm Dr Labhdy = thyroid.
 - WhatsApp number for chat hand-off: Rish to confirm (single constant WA_NUMBER in the chat script).
