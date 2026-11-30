@@ -10,7 +10,7 @@
   blue #1257A8 = links only. Fonts: Avenir Heavy (display), Gordita (body).
 - Tracking IDs reused on every LP: Clarity uxteeaz5rs, Google Ads AW-11058315015, Meta Pixel 429598552784651.
 - Pages: `lp-weight-management/` (mobile-first, desktop two-column layer at 960px+).
-  Current version: v0.13 (= v0.11 + v0.12 gallery + trust fixes). Preview build: `preview/lp-weight-management-preview.html` (single file, tracking stripped, assets inlined).
+  Current version: v0.13 (= v0.11 + v0.12 gallery + trust fixes). Preview build: `preview/lp-weight-management-preview.html` (single file, assets inlined; only the head tracking block is removed and gtag/fbq are stubbed. Never strip other scripts: a Nov 30 bug removed all JS and broke animations, gender toggle, chat, gallery).
   Gallery: slideshow + thumbnail strip (img/gallery, 1400x933 + 240x160), Pune 8 + Mumbai 8 photos, data in GALLERY_DATA.
   v0.12 was built (credentials band, case cards, founder note, ALIV FAQs) and REJECTED by Rish ("stretched out").
   Live page = v0.11 + slideshow gallery + real clinic addresses.
