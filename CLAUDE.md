@@ -103,6 +103,14 @@
   Sonali, each tied to an NAD+ use; hidden proof slot for Prerna) -> What we check (inflammation, metabolic,
   vitamins/iron, safety; panel to be confirmed) -> Listen. Plan. Review. + checks form -> FAQ + main form + clinics
   -> refs (7, PubMed-verified incl. de Guia 2019 exercise) -> footer. No chat assistant on this page.
+- v1.1 (Rish review): palette = brand teal + mitochondria orange (#FF8A4C) glow. Hero = hand-built SVG glowing
+  mitochondrion (Canva generate-image gave only a low-res magenta preview; reference image not reused, rights unknown),
+  dims to 38% and recharges with scroll. "What NAD+ does" = interactive cell diagram (8 tabs, auto-tour) where each
+  job animates its part. Salvage pathway rebuilt to be accurate: outside ENPP1 (NAD+->NMN), CD73 (NMN->NR), CD38
+  (NAD+->NAM); NR in via ENT, NAM crosses; inside NRK1/2 (NR->NMN), NAMPT (NAM->NMN, rate-limiting), NMNAT
+  (NMN->NAD+); sirtuins/PARPs spend NAD+ -> NAM recycled; 4-step stepper; ref 8 Covarrubias 2021. Drain check =
+  cell that heals as you tick (grey wrinkled -> glowing, mitochondria light up). index.html is now the source of
+  truth (lp-nad/build.py only reproduces v1.0).
   Awaiting: channel (Google/Meta), ALIV's pre-NAD+ blood panel, Prerna consent/quote.
 
 ## Brand facts (from alivtherapy.in, Nov 2026)
