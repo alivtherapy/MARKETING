@@ -209,6 +209,10 @@
 - Pune: 6th Floor, Kumar Business Centre, Bund Garden Rd, Pune 411001.
 - Mumbai: 7th Floor, K L Regalia, Linking Rd, above Helios Luxe Showroom, Khar West, Mumbai 400052.
 
+## Labs
+- labs/r3f-test: Vite 8 + React 19 + Tailwind v4 (@tailwindcss/vite) + React Three Fiber 9 / drei 10 test scene
+  (spinning torus knot, OrbitControls, local Lightformer studio lights, Tailwind colour toggle). npm run dev.
+
 ## Open items
 - REMINDER (next RunPod session): generate medical-grade cell images for the NAD+ LP (Rish found the SVG cells
   "amateurish"). Full plan, prompts, specs and backup models: reference/nad-image-plan.md. Primary FLUX + Kontext;
