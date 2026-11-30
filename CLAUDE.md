@@ -204,6 +204,10 @@
 - Mumbai: 7th Floor, K L Regalia, Linking Rd, above Helios Luxe Showroom, Khar West, Mumbai 400052.
 
 ## Open items
+- REMINDER (next RunPod session): generate medical-grade cell images for the NAD+ LP (Rish found the SVG cells
+  "amateurish"). Full plan, prompts, specs and backup models: reference/nad-image-plan.md. Primary FLUX + Kontext;
+  backups Qwen-Image(-Edit), HiDream-I1, SD3.5/SDXL+ControlNet, Gemini image / Imagen 4, gpt-image-1; video Wan 2.2.
+  Ask Rish whether RunPod runs ComfyUI or a FLUX endpoint, and which FLUX version (licence).
 - Rish's knowledge base is in Obsidian on his Mac. Not reachable yet (Remote Control from cloud showed no folders,
   Nov 30). Options: run session on the Mac in ~/ALIV, or copy vault to Google Drive / GitHub (Obsidian Git).
 - Forms post to the page itself: works only when hosted on alivtherapy.in beside the /lp-nad-plus/ form handler.
