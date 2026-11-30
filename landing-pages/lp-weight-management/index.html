@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="en" data-motion="off" data-version="v0.11">
+<html lang="en" data-motion="off" data-version="v0.13">
 <head>
 <meta charset="utf-8">
-<meta name="aliv-lp-version" content="weight-management v0.11">
+<meta name="aliv-lp-version" content="weight-management v0.13">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Weight Management | ALIV Regenerative Wellness, Pune &amp; Mumbai</title>
 <meta name="description" content="Doctor-led weight management in Pune and Mumbai. Bloodwork and body composition first, a plan built on the results, and every claim labelled by the strength of its evidence.">
@@ -1039,6 +1039,15 @@ h1,h2,h3,.eyebrow,.btn,.tier,strong,b{font-kerning:normal;font-feature-settings:
   .rv.in .steps::before{transform:scaleX(1)}
   .bmi{padding:26px 28px 20px}
 }
+.member em.wfor{display:block;font-style:normal;font-size:.72rem;color:var(--teal-600);line-height:1.35;margin-top:4px}
+.proof{font-family:var(--display);font-weight:700;color:var(--green-700);text-align:center;margin:22px 0 0}
+.lead-fold{padding:0}
+.lead-fold > summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding:16px 22px;font-family:var(--display);font-weight:700;color:var(--white)}
+.lead-fold > summary::-webkit-details-marker{display:none}
+.lead-fold > summary b{color:var(--yellow-500)}
+.lead-fold[open] > summary b{display:none}
+.lead-fold > .lead-sub,.lead-fold > form{padding:0 22px}
+.lead-fold > form{padding-bottom:18px}
 </style>
 <noscript><style>
   .rv{opacity:1 !important;transform:none !important}
@@ -1350,8 +1359,8 @@ h1,h2,h3,.eyebrow,.btn,.tier,strong,b{font-kerning:normal;font-feature-settings:
         <p class="ready-score" id="readyScore">0 of 8</p>
       </div>
     </div>
-    <div class="lead-box" id="lead-readiness">
-      <h3>Want a doctor to check what's underneath?</h3>
+    <details class="lead-box lead-fold" id="lead-readiness">
+      <summary><span>Want a doctor to review your score?</span><b>Book a review &rarr;</b></summary>
       <p class="lead-sub">Your score from the check above is attached, so the doctor starts where you are.</p>
       <form class="lead-form mini" method="post" novalidate>
         <input type="hidden" name="source" value="lp-weight-management">
@@ -1367,7 +1376,7 @@ h1,h2,h3,.eyebrow,.btn,.tier,strong,b{font-kerning:normal;font-feature-settings:
         <div class="alert" hidden></div>
         <p class="fine-sm">Reviewed by a doctor first. A reply within one working day.</p>
       </form>
-    </div>
+    </details>
   </section>
 
   <!-- ============================ 5. SAFETY ============================ -->
@@ -1418,6 +1427,9 @@ h1,h2,h3,.eyebrow,.btn,.tier,strong,b{font-kerning:normal;font-feature-settings:
     <div class="cred"><b><span class="cnt" data-count="9">9</span><small>+</small></b><span>Markers checked before any plan</span></div>
     <div class="cred"><b><span class="cnt" data-count="2">2</span></b><span>Clinics: Bund Garden Road, Pune and Linking Road, Mumbai</span></div>
   </div>
+  <!-- PROOF SLOT: fill with a real number or a patient's own words (experience only, no results claimed, no before/after), then remove "hidden".
+       e.g. <b>[N]</b> weight-management plans since 2016  /  "The tests finally explained why nothing was working." – [First name], Pune -->
+  <p class="proof" hidden></p>
   <div class="press">
     <p>As featured in</p>
     <div class="press-mask"><div class="marquee"><img src="img/press/femina.webp" alt="Femina" width="180" height="90" loading="lazy"><img src="img/press/midday.webp" alt="Mid-day" width="180" height="90" loading="lazy"><img src="img/press/pune-times.webp" alt="Pune Times" width="180" height="90" loading="lazy"><img src="img/press/pune-mirror.webp" alt="Pune Mirror" width="180" height="90" loading="lazy"><img src="img/press/biospectrum.webp" alt="BioSpectrum" width="180" height="90" loading="lazy"><img src="img/press/sakal.webp" alt="Sakal" width="180" height="90" loading="lazy"><img src="img/press/women-shine.webp" alt="Women Shine" width="180" height="90" loading="lazy"><img src="img/press/apn-news.webp" alt="APN News" width="180" height="90" loading="lazy"><img src="img/press/dainik-daitya.webp" alt="Dainik" width="180" height="90" loading="lazy"><img class="dup" src="img/press/femina.webp" alt="" aria-hidden="true" width="180" height="90" loading="lazy"><img class="dup" src="img/press/midday.webp" alt="" aria-hidden="true" width="180" height="90" loading="lazy"><img class="dup" src="img/press/pune-times.webp" alt="" aria-hidden="true" width="180" height="90" loading="lazy"><img class="dup" src="img/press/pune-mirror.webp" alt="" aria-hidden="true" width="180" height="90" loading="lazy"><img class="dup" src="img/press/biospectrum.webp" alt="" aria-hidden="true" width="180" height="90" loading="lazy"><img class="dup" src="img/press/sakal.webp" alt="" aria-hidden="true" width="180" height="90" loading="lazy"><img class="dup" src="img/press/women-shine.webp" alt="" aria-hidden="true" width="180" height="90" loading="lazy"><img class="dup" src="img/press/apn-news.webp" alt="" aria-hidden="true" width="180" height="90" loading="lazy"><img class="dup" src="img/press/dainik-daitya.webp" alt="" aria-hidden="true" width="180" height="90" loading="lazy"></div></div>
@@ -1429,8 +1441,8 @@ h1,h2,h3,.eyebrow,.btn,.tier,strong,b{font-kerning:normal;font-feature-settings:
   <section class="rv wash" id="team">
     <div class="why-grid">
       <div>
-        <div class="team"><figure class="member"><div class="ph"><img src="img/team/Dr-Sunita.webp" alt="Dr. Sunita Tandulwadkar" width="480" height="360" loading="lazy" decoding="async"></div><b>Dr. Sunita Tandulwadkar</b><span>Medical Director &amp; Founder</span></figure><figure class="member"><div class="ph"><img src="img/team/Dr-Rajesh.webp" alt="Dr. Rajesh Tandulwadkar" width="480" height="360" loading="lazy" decoding="async"></div><b>Dr. Rajesh Tandulwadkar</b><span>Medical Director</span></figure><figure class="member"><div class="ph"><img src="img/team/rishi.webp" alt="Rishi Tandulwadkar" width="480" height="360" loading="lazy" decoding="async"></div><b>Rishi Tandulwadkar</b><span>Founder &amp; CEO</span></figure><figure class="member"><div class="ph"><img src="img/team/Dr-Samta.webp" alt="Dr. Samta Singhania" width="480" height="360" loading="lazy" decoding="async"></div><b>Dr. Samta Singhania</b><span>Obstetrician &amp; Gynecologist</span></figure><figure class="member"><div class="ph"><img src="img/team/Dr-Labdhy.webp" alt="Dr. Labhdy Nirmal" width="480" height="360" loading="lazy" decoding="async"></div><b>Dr. Labhdy Nirmal</b><span>Head &amp; Neck Cancer Surgeon</span></figure><figure class="member"><div class="ph"><img src="img/team/Dr-Sattyasheel-Naik.webp" alt="Dr. Sattyasheel Naik" width="480" height="360" loading="lazy" decoding="async"></div><b>Dr. Sattyasheel Naik</b><span>Orthopaedic Surgeon</span></figure></div>
-        <p class="team-more">Plus surgical, scientific and counselling specialists on the wider ALIV panel.</p>
+        <div class="team"><figure class="member"><div class="ph"><img src="img/team/Dr-Sunita.webp" alt="Dr. Sunita Tandulwadkar" width="480" height="360" loading="lazy" decoding="async"></div><b>Dr. Sunita Tandulwadkar</b><span>Medical Director &amp; Founder</span><em class="wfor">PMOS, hormones, weight after pregnancy and menopause</em></figure><figure class="member"><div class="ph"><img src="img/team/Dr-Rajesh.webp" alt="Dr. Rajesh Tandulwadkar" width="480" height="360" loading="lazy" decoding="async"></div><b>Dr. Rajesh Tandulwadkar</b><span>Medical Director</span><em class="wfor">Fatty liver, gut and metabolic health</em></figure><figure class="member"><div class="ph"><img src="img/team/rishi.webp" alt="Rishi Tandulwadkar" width="480" height="360" loading="lazy" decoding="async"></div><b>Rishi Tandulwadkar</b><span>Founder &amp; CEO</span><em class="wfor">Leads ALIV's test-first approach</em></figure><figure class="member"><div class="ph"><img src="img/team/Dr-Samta.webp" alt="Dr. Samta Singhania" width="480" height="360" loading="lazy" decoding="async"></div><b>Dr. Samta Singhania</b><span>Obstetrician &amp; Gynecologist</span><em class="wfor">PMOS and hormone checks</em></figure><figure class="member"><div class="ph"><img src="img/team/Dr-Labdhy.webp" alt="Dr. Labhdy Nirmal" width="480" height="360" loading="lazy" decoding="async"></div><b>Dr. Labhdy Nirmal</b><span>Head &amp; Neck Cancer Surgeon</span><em class="wfor">Thyroid and neck</em></figure><figure class="member"><div class="ph"><img src="img/team/Dr-Sattyasheel-Naik.webp" alt="Dr. Sattyasheel Naik" width="480" height="360" loading="lazy" decoding="async"></div><b>Dr. Sattyasheel Naik</b><span>Orthopaedic Surgeon</span><em class="wfor">Joints and safe movement plans</em></figure></div>
+        <p class="team-more">Each weight plan draws on the specialist your results point to. Plus surgical, scientific and counselling specialists on the wider ALIV panel.</p>
       </div>
       <div>
         <span class="eyebrow">Our doctors</span>
@@ -1590,12 +1602,13 @@ h1,h2,h3,.eyebrow,.btn,.tier,strong,b{font-kerning:normal;font-feature-settings:
           <img class="form-logo" src="img/logo/aliv-white.webp" alt="ALIV" width="360" height="214" loading="lazy">
           <span class="eyebrow">Begin</span>
           <h2>Are you the right fit?</h2>
-          <p>One conversation, your bloodwork, and a straight answer about what will actually move the needle for you. Nothing begins before that.</p>
+          <p>What you walk away with from the first visit, whether or not you continue:</p>
           <ul class="form-points">
-            <li>Reviewed by a doctor first</li>
-            <li>A reply within one working day</li>
-            <li>An enquiry, not a commitment</li>
+            <li>Your body composition: fat, muscle and the fat around the organs</li>
+            <li>Your blood results explained in plain words</li>
+            <li>A written plan for sleep, nutrition and movement</li>
           </ul>
+          <p class="note" style="color:#C7E0DB;margin-top:12px">Reviewed by a doctor first. A reply within one working day. An enquiry, not a commitment.</p>
         </div>
         <div>
           <!-- BACKEND: posts to this page like /lp-nad-plus/. Wire to the same handler. -->
@@ -1708,7 +1721,7 @@ h1,h2,h3,.eyebrow,.btn,.tier,strong,b{font-kerning:normal;font-feature-settings:
     </div>
     <p style="font-size:.84rem;color:var(--neutral-700);margin-top:30px">A doctor-led regenerative wellness and longevity practice offering doctor-led weight management at Bund Garden Road, Pune and Linking Road, Mumbai.</p>
     <div class="legal"><strong>Disclaimer.</strong> The information on this page is for educational purposes only and is not a substitute for medical advice, diagnosis or treatment. Prescription medicines are only considered after a medical assessment and are not available on request. Individual results vary and no outcome is guaranteed.</div>
-    <p class="ver">Weight management page · v0.11</p>
+    <p class="ver">Weight management page · v0.13</p>
   </div>
 </footer>
 

@@ -10,10 +10,16 @@
   blue #1257A8 = links only. Fonts: Avenir Heavy (display), Gordita (body).
 - Tracking IDs reused on every LP: Clarity uxteeaz5rs, Google Ads AW-11058315015, Meta Pixel 429598552784651.
 - Pages: `lp-weight-management/` (mobile-first, desktop two-column layer at 960px+).
-  Current version: v0.11 (+ v0.12 gallery). Preview build: `preview/lp-weight-management-preview.html` (single file, tracking stripped, assets inlined).
+  Current version: v0.13 (= v0.11 + v0.12 gallery + trust fixes). Preview build: `preview/lp-weight-management-preview.html` (single file, tracking stripped, assets inlined).
   Gallery: slideshow + thumbnail strip (img/gallery, 1400x933 + 240x160), Pune 8 + Mumbai 8 photos, data in GALLERY_DATA.
   v0.12 was built (credentials band, case cards, founder note, ALIV FAQs) and REJECTED by Rish ("stretched out").
-  Live page = v0.11 + slideshow gallery + real clinic addresses. v0.12 code kept in git (commit 2156b0a) if needed.
+  Live page = v0.11 + slideshow gallery + real clinic addresses.
+  v0.13 (funnel review: inform -> add value -> expert -> form): doctors grid shows the weight driver each doctor covers
+  (Sunita: PMOS/hormones/pregnancy+menopause; Rajesh: fatty liver/gut/metabolic; Rishi: test-first; Samta: PMOS and
+  hormone checks; Labhdy: thyroid and neck; Naik: joints and safe movement). Hidden proof slot (p.proof) above press,
+  waiting for a real number or patient quote. Readiness form folded into one line ("Want a doctor to review your
+  score? Book a review"). Main form lists what you walk away with from the first visit (body comp, bloods explained,
+  written plan); Rish to confirm all three are given at visit 1. v0.12 code kept in git (commit 2156b0a) if needed.
   v0.11 (review round 1): hero eyebrow in caps; "Why the weight stalls" as one readable scroll (no accordion);
   pyramid reordered to ALIV's 4 pillars (01 Protect = lifestyle, 02 Predict = diagnostics, 03 Prevent = IV &
   nutrients, 04 Pilot = prescription); base = Sleep | Nutrition | Mobility; doctors = Dr Sunita (Medical
@@ -165,6 +171,7 @@
 - Mumbai: 7th Floor, K L Regalia, Linking Rd, above Helios Luxe Showroom, Khar West, Mumbai 400052.
 
 ## Open items
+- Weight LP proof line: real count of weight plans or one patient quote (experience only). Confirm Dr Labhdy = thyroid.
 - WhatsApp number for chat hand-off: Rish to confirm (single constant WA_NUMBER in the chat script).
 - Form backend must accept hidden fields `chat_summary`, `form_position`, `readiness` (and `interest` on mini forms).
 - AI pre-consultation video file + poster.
