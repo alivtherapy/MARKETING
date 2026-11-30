@@ -58,10 +58,15 @@
 
 ## Break the Loop campaign (Nov 2026, Drive: ALIV Content DB + November content calendar)
 - Hooks: "Same problem. Same quick fix. Same result." / "Your reports say normal..." / Rishi "Pause. Be honest." reel.
-- Loops (carousels by Niket): crash diet, caffeine, antacid, weekend detox, serum, bloating, energy (spike-crash),
-  immunity (Rishi case study). LP wireframe: preview/wireframe-break-the-loop.html (7 sections: hero loop -> loop
-  picker with ?loop= deep links -> evidence -> 4 pillars + Listen. Plan. Review. -> Rishi reel -> About/gallery/
-  doctors reused -> form with "Your loop" field + FAQ). Awaiting Rish's feedback.
+- Channel split: weight-management LP = Google Ads; Break the Loop LP = Meta ads (Break the Loop + pillar ads).
+- Pillar ads (Content DB series): Weight, Skin, Energy, Gut, Liver. Loops by pillar: Weight = crash diet;
+  Energy & immunity = caffeine, energy (spike-crash), immunity; Gut = antacid, bloating; Liver = weekend detox; Skin = serum.
+- LP wireframe v2: preview/wireframe-break-the-loop.html. Phone-first, 6 sections, <100 KB first load. Hero line 2
+  swaps to the ad (?loop= / ?pillar= deep links) -> pillar tabs + loop cards (opened loop has the first Book button)
+  -> Rishi brand film (Drive C9914.MP4: "symptom, painkiller, comes back... root cause") -> 4 pillars + Listen.
+  Plan. Review. -> trust (reused) -> 3-field form (hidden loop/pillar/ad) + WhatsApp + 3 FAQs.
+  Pixel: Lead on submit, ViewContent per loop. Meta rule: never address the person's health ("Are you tired?").
+  Awaiting Rish's feedback.
 
 ## Brand facts (from alivtherapy.in, Nov 2026)
 - Homepage: "Pioneering Regenerative Medicine & Longevity Since 2016" (therapy pages say "since 2015": unresolved).
