@@ -11,6 +11,7 @@
 - Tracking IDs reused on every LP: Clarity uxteeaz5rs, Google Ads AW-11058315015, Meta Pixel 429598552784651.
 - Pages: `lp-weight-management/` (mobile-first, desktop two-column layer at 960px+).
   Current version: v0.11. Preview build: `preview/lp-weight-management-v0.11-preview.html`.
+  Gallery: slideshow + thumbnail strip (img/gallery, 1400x933 + 240x160), Pune 8 + Mumbai 8 photos, data in GALLERY_DATA.
   v0.11 (review round 1): hero eyebrow in caps; "Why the weight stalls" as one readable scroll (no accordion);
   pyramid reordered to ALIV's 4 pillars (01 Protect = lifestyle, 02 Predict = diagnostics, 03 Prevent = IV &
   nutrients, 04 Pilot = prescription); base = Sleep | Nutrition | Mobility; doctors = Dr Sunita (Medical
@@ -131,11 +132,16 @@
 - Do NOT use: anything Solo-branded (scrubs, signs, IVF awards, gynae/gastro rooms), patient on IV (no consent),
   readable drug labels (lidocaine), "FatLoss & MetaBoost IV" poster ("No Side Effects" claim), patient letters,
   construction shots (04227-04238). Religious idols/guru portraits: team decision.
-- Missing: Mumbai (all), building exterior styled, team at work with consent.
+- Mumbai photos (Drive "Mumbai centre" > "ALIV - Mumbai Launch" > Interior, "Mumbai ALIV facility", folder
+  1s7qUvG3… with IMG_33xx/AAB_ DSLR frames): gallery uses IMG_2658 reception, IMG_3313 lounge, IMG_2654 bay,
+  IMG_2655 consultation, IMG_3318 waiting, D91C… lounge bay, AAB_1734 logo wall, AAB_1680 "new location" sign.
+  Do NOT use: patients on IV (IMG_3315/3316, Still Image 1/2, C_B012xx DSLR), launch guest group photo,
+  street signage (lists "FatLoss Max"), award frames (IVF content; crop out). No styled Mumbai exterior exists.
+- Missing: styled building exteriors (both cities), team at work with consent; oversized (>10 MB) launch DSLR
+  frames AAB_1686–1979 were not reviewed.
 
 ## Open items
 - Address wording: page says "Koregaon Park, Pune"; clinic plaque says Kumar Business Centre, Bund Garden Rd. Confirm.
-- Clinic photos needed: Mumbai (reception, IV lounge, consultation room, exterior).
 - WhatsApp number for chat hand-off: Rish to confirm (single constant WA_NUMBER in the chat script).
 - Form backend must accept hidden fields `chat_summary`, `form_position`, `readiness` (and `interest` on mini forms).
 - Mumbai clinic full address for the map card.
