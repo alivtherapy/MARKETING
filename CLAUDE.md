@@ -227,6 +227,11 @@
   Ask Rish whether RunPod runs ComfyUI or a FLUX endpoint, and which FLUX version (licence).
   RUN SHEET at the bottom of the plan: A 3D source stills -> B image-to-3D (Hunyuan3D-2/TRELLIS) GLBs -> C scene stills
   -> D Wan loops -> E hero. Hand-off via a Google Drive folder (3d-sources/, models/, stills/, loops/, hero/).
+  Session Nov 30 (stopped at 11:35 pm): pod 5ue9thvd9zmkpo (Rishi's reel pod, migrated; rsync exit 23 = partial copy,
+  check /workspace). ComfyUI address https://5ue9thvd9zmkpo-8188.proxy.runpod.net is allowed in the environment but
+  nothing answered on 8188 (ComfyUI not started or port not exposed). RunPod API keys saved for rest.runpod.io (502
+  upstream from here) and api.runpod.io (401: key likely needs Read/Write). SSH not usable from cloud. Next: start
+  ComfyUI on 8188 (expose HTTP port 8188), then run the run sheet via its API.
 - Rish's knowledge base is in Obsidian on his Mac. Not reachable yet (Remote Control from cloud showed no folders,
   Nov 30). Options: run session on the Mac in ~/ALIV, or copy vault to Google Drive / GitHub (Obsidian Git).
 - Forms post to the page itself: works only when hosted on alivtherapy.in beside the /lp-nad-plus/ form handler.
