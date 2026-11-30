@@ -10,16 +10,10 @@
   blue #1257A8 = links only. Fonts: Avenir Heavy (display), Gordita (body).
 - Tracking IDs reused on every LP: Clarity uxteeaz5rs, Google Ads AW-11058315015, Meta Pixel 429598552784651.
 - Pages: `lp-weight-management/` (mobile-first, desktop two-column layer at 960px+).
-  Current version: v0.12. Preview build: `preview/lp-weight-management-v0.12-preview.html` (single file, tracking stripped, assets inlined).
+  Current version: v0.11 (+ v0.12 gallery). Preview build: `preview/lp-weight-management-preview.html` (single file, tracking stripped, assets inlined).
   Gallery: slideshow + thumbnail strip (img/gallery, 1400x933 + 240x160), Pune 8 + Mumbai 8 photos, data in GALLERY_DATA.
-  v0.12 (from srtacademia.com review): dark credentials band after the hero (Dr Sunita: RCOG Hon Fellow 2025, ISAR
-  President 2026-28, FOGSI 63rd President 2025; Dr Rajesh: 35+ yrs, Pune's first liver transplant surgeon, King's
-  College London + Hamburg, source totalgicare.com); "Sound familiar?" 6 case cards replace the drivers list, each
-  links to a check (#chk-body/-thyroid/-insulin/-safety); pyramid layers lead with a patient question, pull quote and
-  "What we won't tell you" removed; base cards cut to 3 points, video sits beside "Small daily additions" before the
-  readiness check; founder note from Rishi (DRAFT, needs his approval) before About ALIV; FAQs rebuilt from
-  alivtherapy.in weight pages (answers rewritten to page rules: no "no side effects", no session-count promises);
-  doctors grid unchanged (Rish: no featured bio cards).
+  v0.12 was built (credentials band, case cards, founder note, ALIV FAQs) and REJECTED by Rish ("stretched out").
+  Live page = v0.11 + slideshow gallery + real clinic addresses. v0.12 code kept in git (commit 2156b0a) if needed.
   v0.11 (review round 1): hero eyebrow in caps; "Why the weight stalls" as one readable scroll (no accordion);
   pyramid reordered to ALIV's 4 pillars (01 Protect = lifestyle, 02 Predict = diagnostics, 03 Prevent = IV &
   nutrients, 04 Pilot = prescription); base = Sleep | Nutrition | Mobility; doctors = Dr Sunita (Medical
@@ -153,7 +147,6 @@
 - Mumbai: 7th Floor, K L Regalia, Linking Rd, above Helios Luxe Showroom, Khar West, Mumbai 400052.
 
 ## Open items
-- Rishi to approve/rewrite the founder note on the weight-management LP.
 - WhatsApp number for chat hand-off: Rish to confirm (single constant WA_NUMBER in the chat script).
 - Form backend must accept hidden fields `chat_summary`, `form_position`, `readiness` (and `interest` on mini forms).
 - AI pre-consultation video file + poster.

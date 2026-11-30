@@ -1039,39 +1039,6 @@ h1,h2,h3,.eyebrow,.btn,.tier,strong,b{font-kerning:normal;font-feature-settings:
   .rv.in .steps::before{transform:scaleX(1)}
   .bmi{padding:26px 28px 20px}
 }
-
-/* ===== v0.12 ===== */
-.standing{padding:30px 0}
-.st-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
-.st{border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:16px;background:rgba(255,255,255,.04)}
-.st b{display:block;font-family:var(--display);font-weight:700;font-size:1.45rem;color:var(--white);line-height:1}
-.st span{display:block;font-size:.8rem;color:#C7E0DB;margin-top:8px;line-height:1.45}
-.st i{display:block;font-style:normal;font-size:.74rem;color:#8FBDB5;margin-top:10px;font-family:var(--display);font-weight:700}
-@media(min-width:960px){.st-grid{grid-template-columns:repeat(4,1fr)}}
-.fam{display:grid;gap:12px;margin-top:16px}
-.fam-c{display:flex;flex-direction:column;gap:8px;background:var(--white);border:1px solid var(--border);border-radius:12px;padding:16px 18px;text-decoration:none;color:inherit;transition:transform .2s,box-shadow .2s}
-.fam-c q{font-family:var(--display);font-weight:700;color:var(--green-700);font-size:1rem;line-height:1.35}
-.fam-c span{font-size:.88rem;color:var(--text-longform);line-height:1.5}
-.fam-c b{margin-top:auto;padding-top:4px;font-size:.8rem;color:var(--link)}
-@media(hover:hover){.fam-c:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(4,48,28,.08)}}
-@media(min-width:680px){.fam{grid-template-columns:1fr 1fr}}
-.checks li{scroll-margin-top:96px;transition:background .4s}
-.checks li:target{background:var(--white);box-shadow:inset 3px 0 0 var(--teal-500);border-radius:8px}
-.pq{font-family:var(--display);font-weight:700;color:var(--teal-600);font-size:.92rem;margin:4px 0 2px}
-.vid-duo{display:grid;gap:14px;margin-top:14px;align-items:start}
-.vid-duo .vid{margin:0;max-width:none}
-.vid-duo .basic-extra{margin-top:0}
-.vid-duo .next{font-family:var(--display);font-weight:700;color:var(--green-700);font-size:.92rem;margin:12px 0 0}
-@media(min-width:960px){.vid-duo{grid-template-columns:1.15fr 1fr;align-items:center}}
-.fn{display:grid;gap:22px;align-items:center}
-.fn-ph{border-radius:14px;overflow:hidden;max-width:280px}
-.fn-ph img{width:100%;height:auto;display:block}
-.fn-q{max-width:720px;margin:16px 0 0;padding-left:18px;border-left:2px solid var(--teal-300)}
-.fn-q p{font-size:1rem;line-height:1.7;color:#E2EFEC}
-.fn-sig{margin-top:16px}
-.fn-sig b{display:block;color:var(--white);font-family:var(--display)}
-.fn-sig span{font-size:.82rem;color:#8FBDB5}
-@media(min-width:960px){.fn{grid-template-columns:280px 1fr;gap:44px}}
 </style>
 <noscript><style>
   .rv{opacity:1 !important;transform:none !important}
@@ -1118,17 +1085,6 @@ h1,h2,h3,.eyebrow,.btn,.tier,strong,b{font-kerning:normal;font-feature-settings:
     </div>
   </header>
 
-  <!-- ======================= CREDENTIALS BAND (v0.12) ======================= -->
-  <section class="rv dark standing" id="standing" aria-label="The doctors behind this approach">
-    <span class="eyebrow">Who's behind this approach</span>
-    <div class="st-grid">
-      <div class="st"><b>RCOG</b><span>Honorary Fellow (Honoris Causa), Royal College of Obstetricians and Gynaecologists, London, 2025</span><i>Dr. Sunita Tandulwadkar</i></div>
-      <div class="st"><b>ISAR</b><span>President, Indian Society of Assisted Reproduction, 2026 to 2028</span><i>Dr. Sunita Tandulwadkar</i></div>
-      <div class="st"><b>FOGSI</b><span>63rd President, Federation of Obstetric and Gynaecological Societies of India, 2025</span><i>Dr. Sunita Tandulwadkar</i></div>
-      <div class="st"><b>35+ years</b><span>Pune's first liver transplant surgeon. Trained at King's College London and the University of Hamburg</span><i>Dr. Rajesh Tandulwadkar</i></div>
-    </div>
-  </section>
-
   <!-- ======================= 1. WHY THE WEIGHT STALLS ======================= -->
   <section class="rv" id="why-stalls">
     <div class="split">
@@ -1151,17 +1107,16 @@ h1,h2,h3,.eyebrow,.btn,.tier,strong,b{font-kerning:normal;font-feature-settings:
           <p class="note">A BMI of 24 reads as "normal" on the global scale. On the Asian scale it's already in the increased-risk band.</p>
         </div>
 
-        <h3 style="margin-top:34px">Sound familiar?</h3>
-        <p class="note">Each of these has a likely reason underneath, and each one shows up in tests.</p>
-        <div class="fam">
-          <a class="fam-c" href="#chk-insulin"><q>I lost weight on a diet. It came straight back.</q><span>When cells stop responding well to insulin, stored fat is harder to release. It shows up in bloodwork years before diabetes does.</span><b>What we'd check: insulin resistance &rarr;</b></a>
-          <a class="fam-c" href="#chk-insulin"><q>Irregular periods, and weight that settles around the waist.</q><span>PMOS (formerly called PCOS) is tightly linked to insulin resistance, and it changes what a sensible plan looks like.</span><b>What we'd check: hormones and insulin &rarr;</b></a>
-          <a class="fam-c" href="#chk-body"><q>My BMI is normal, but my waist and sugar keep creeping up.</q><span>At the same BMI, Indian bodies tend to carry more fat around the organs and in the liver. It's usually silent.</span><b>What we'd check: body composition &rarr;</b></a>
-          <a class="fam-c" href="#chk-thyroid"><q>Tired all the time, and nothing moves the scale.</q><span>An underactive thyroid slows energy use and is common (more so in women). It's a simple blood test.</span><b>What we'd check: thyroid &rarr;</b></a>
-          <a class="fam-c" href="#chk-body"><q>In the gym five days a week. The scale won't budge.</q><span>The scale can't tell fat from muscle. Inches often move before kilos do.</span><b>What we'd check: inches, not kilos &rarr;</b></a>
-          <a class="fam-c" href="#chk-safety"><q>I've been wondering about the injection.</q><span>That's a doctor's decision after assessment, and only if it's safe for you.</span><b>What we'd check: safety screening &rarr;</b></a>
+        <h3 style="margin-top:34px">What actually drives fat storage</h3>
+        <p class="note">Established physiology. What is proven about each <em>treatment</em> is labelled in the next section.</p>
+
+        <div class="drv-list">
+          <!-- ICON SLOTS: 24px inline SVG placeholders. Swap for the ALIV icon set when ready. -->
+          <div class="drv"><h3><span class="ac-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3c3 4 5 6.5 5 9.5a5 5 0 0 1-10 0C7 9.5 9 7 12 3z"/></svg></span><span>Blood sugar and insulin resistance</span></h3><p>When cells stop responding well to insulin, the body produces more of it. High insulin makes stored fat harder to release, especially around the waist. It often shows up in bloodwork years before diabetes does.</p></div>
+          <div class="drv"><h3><span class="ac-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 4c-2 3-2 5 0 8s2 5 0 8M16 4c2 3 2 5 0 8s-2 5 0 8"/></svg></span><span>Thyroid</span></h3><p>An underactive thyroid slows energy use and is common (more so in women). It's a simple blood test, and it's worth ruling out before blaming effort.</p></div>
+          <div class="drv"><h3><span class="ac-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="9" r="5"/><path d="M12 14v7M9 18h6"/></svg></span><span>Hormones: PMOS, menopause, testosterone</span></h3><p>PMOS (formerly called PCOS) is tightly linked to insulin resistance. Menopause shifts where fat is stored. Low testosterone in men makes muscle harder to keep. Each changes what a sensible plan looks like.</p></div>
+          <div class="drv"><h3><span class="ac-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 4h12v6a6 6 0 0 1-12 0z"/><path d="M12 16v5"/></svg></span><span>Fatty liver and inflammation</span></h3><p>Fat in the liver is common in Indian adults, including people who are not overweight, and it worsens insulin resistance. It's usually silent and often reverses with the right changes.</p></div>
         </div>
-      </div>
       </div>
     </div>
   </section>
@@ -1217,9 +1172,13 @@ h1,h2,h3,.eyebrow,.btn,.tier,strong,b{font-kerning:normal;font-feature-settings:
 
     <div class="pyr" role="group" aria-label="The approach, built in four layers from the bottom up">
       <div class="pyr-shape" aria-hidden="true"><div class="band" style="--c:var(--teal-500);clip-path:polygon(38.0% 0,62.0% 0,71.5% 100%,28.5% 100%)"><span><b>04 · Pilot</b>Prescription</span></div><div class="band" style="--c:var(--teal-600);clip-path:polygon(28.5% 0,71.5% 0,81.0% 100%,19.0% 100%)"><span><b>03 · Prevent</b>IV &amp; nutrients</span></div><div class="band" style="--c:var(--teal-700);clip-path:polygon(19.0% 0,81.0% 0,90.5% 100%,9.5% 100%)"><span><b>02 · Predict</b>Diagnostics</span></div><div class="band" style="--c:var(--green-700);clip-path:polygon(9.5% 0,90.5% 0,100.0% 100%,0.0% 100%)"><span><b>01 · Protect</b>Lifestyle</span></div></div>
-      <ol class="pyr-text"><li style="--c:var(--teal-500)"><span class="pn">04</span><div><span class="tier t-strong">Strong evidence</span><em class="inline">Your doctor decides</em><p class="pq">&ldquo;Do I need medication?&rdquo;</p><h3>Pilot: prescription support</h3><p>Carefully, and last. Only where clinically appropriate. In large trials, newer medicines produced average losses of roughly 15–20%<a class="cite" href="#references">5</a><a class="cite" href="#references">6</a>, but most people regained much of it within a year of stopping<a class="cite" href="#references">7</a>. So it comes with closer monitoring and an exit plan.</p></div></li><li style="--c:var(--teal-600)"><span class="pn">03</span><div><span class="tier t-early">Early evidence</span><p class="pq">&ldquo;Am I low in something?&rdquo;</p><h3>Prevent: targeted IV and nutrient support</h3><p>Correct what's actually low. It supports energy and training; it doesn't replace the base. Most products sold for weight management have little good human evidence.</p></div></li><li style="--c:var(--teal-700)"><span class="pn">02</span><div><p class="pq">&ldquo;What&rsquo;s going on underneath?&rdquo;</p><h3>Predict: diagnostics</h3><p>Measure before you add. Bloodwork, body composition, and FibroScan where indicated, to find what is underneath.</p></div></li><li style="--c:var(--green-700)"><span class="pn">01</span><div><span class="tier t-strong">Strong evidence</span><p class="pq">&ldquo;Where do I start?&rdquo;</p><h3>Protect: lifestyle</h3><p>The base for everyone. Sleep, nutrition and mobility: a steady calorie deficit, enough protein and strength training to protect muscle<a class="cite" href="#references">4</a>, and enough sleep<a class="cite" href="#references">3</a>.</p></div></li></ol>
+      <ol class="pyr-text"><li style="--c:var(--teal-500)"><span class="pn">04</span><div><span class="tier t-strong">Strong evidence</span><em class="inline">Your doctor decides</em><h3>Pilot: prescription support</h3><p>Carefully, and last. Only where clinically appropriate. In large trials, newer medicines produced average losses of roughly 15–20%<a class="cite" href="#references">5</a><a class="cite" href="#references">6</a>, but most people regained much of it within a year of stopping<a class="cite" href="#references">7</a>. So it comes with closer monitoring and an exit plan.</p></div></li><li style="--c:var(--teal-600)"><span class="pn">03</span><div><span class="tier t-early">Early evidence</span><h3>Prevent: targeted IV and nutrient support</h3><p>Correct what's actually low. It supports energy and training; it doesn't replace the base. Most products sold for weight management have little good human evidence.</p></div></li><li style="--c:var(--teal-700)"><span class="pn">02</span><div><h3>Predict: diagnostics</h3><p>Measure before you add. Bloodwork, body composition, and FibroScan where indicated, to find what is underneath.</p></div></li><li style="--c:var(--green-700)"><span class="pn">01</span><div><span class="tier t-strong">Strong evidence</span><h3>Protect: lifestyle</h3><p>The base for everyone. Sleep, nutrition and mobility: a steady calorie deficit, enough protein and strength training to protect muscle<a class="cite" href="#references">4</a>, and enough sleep<a class="cite" href="#references">3</a>.</p></div></li></ol>
     </div>
     <p class="layers-cap">ALIV's four pillars, built from the bottom up: Protect, Predict, Prevent, Pilot. Everyone starts with lifestyle. Not everyone needs the top two.</p>
+
+    <div class="pull">Medication can start it. Muscle and habits keep it.</div>
+
+    <div class="disc"><strong>What we won't tell you:</strong> that it's all willpower, or that medical support is cheating. Both are wrong. The right plan depends on your body, and your body shows up in your results.</div>
   </section>
 
   <!-- ======================= 4b. GET THE BASE RIGHT (lifestyle basics) ======================= -->
@@ -1228,6 +1187,15 @@ h1,h2,h3,.eyebrow,.btn,.tier,strong,b{font-kerning:normal;font-feature-settings:
     <h2>Get the base right first.</h2>
     <p class="base-tag">Sleep <i>|</i> Nutrition <i>|</i> Mobility</p>
     <p style="max-width:640px">Most people hope a treatment will do the work. It can't on its own. These three basics come first for everyone, and everything else is built on them.</p>
+    <!-- PRE-CONSULTATION VIDEO: set VIDEO_SRC in the script (e.g. 'assets/wm-preconsult.mp4') and VIDEO_POSTER when the AI video is ready -->
+    <figure class="vid" id="preVid">
+      <button class="vid-frame" type="button" aria-label="Play the pre-consultation video">
+        <img src="img/clinic/lounge-hero.webp" alt="" width="1000" height="1250" loading="lazy" decoding="async">
+        <span class="vid-play" aria-hidden="true"></span>
+        <span class="vid-soon">Video coming soon</span>
+      </button>
+      <figcaption><b>Are you really ready to lose weight?</b> A 90-second guide from the ALIV team, before your consultation.</figcaption>
+    </figure>
     <div class="basics" id="basicsAnim">
       <div class="basic">
         <figure class="anim-wrap"><svg class="anim anim-sleep" viewBox="0 0 320 170" role="img" aria-label="A person asleep from 11 pm to 6:30 am while the window turns from moon and city lights to sunrise">
@@ -1295,6 +1263,8 @@ h1,h2,h3,.eyebrow,.btn,.tier,strong,b{font-kerning:normal;font-feature-settings:
           <li>3 to 4 litres of water a day.</li>
           <li>Protein: 1 g per kg of your goal weight (75 kg goal = 75 g).</li>
           <li>Eat in order: protein and fibre, then fats, then carbs.</li>
+          <li>Fruit and sweets after meals, not as snacks.</li>
+          <li>Eat between 9am and 7pm. Hungry later? Nuts or seeds.</li>
         </ul>
       </div>
       <div class="basic">
@@ -1319,26 +1289,15 @@ h1,h2,h3,.eyebrow,.btn,.tier,strong,b{font-kerning:normal;font-feature-settings:
         <ul>
           <li>Brisk incline walk: build from 45 to 75 minutes, in one go.</li>
           <li>Add core work, like dead bugs.</li>
+          <li>Sore knees? Walk flat, a little longer.</li>
           <li>Already lifting? Track inches, not kilos.</li>
         </ul>
       </div>
     </div>
-    <div class="vid-duo">
-      <!-- PRE-CONSULTATION VIDEO: set VIDEO_SRC in the script (e.g. 'assets/wm-preconsult.mp4') and VIDEO_POSTER when the AI video is ready -->
-      <figure class="vid" id="preVid">
-        <button class="vid-frame" type="button" aria-label="Play the pre-consultation video">
-          <img src="img/clinic/lounge-hero.webp" alt="" width="1000" height="1250" loading="lazy" decoding="async">
-          <span class="vid-play" aria-hidden="true"></span>
-          <span class="vid-soon">Video coming soon</span>
-        </button>
-        <figcaption><b>Are you really ready to lose weight?</b> A 90-second guide from the ALIV team, before your consultation.</figcaption>
-      </figure>
-      <div class="basic basic-extra">
-        <span class="tier t-early">Early evidence</span>
-        <h3>Small daily additions</h3>
-        <p>ALIV's lifestyle guide includes a morning glass of water with natural powders such as moringa, cinnamon and turmeric. They add micronutrients and antioxidants. They support the basics; they don't replace them.</p>
-        <p class="next">Then take the 30-second check below &darr;</p>
-      </div>
+    <div class="basic basic-extra">
+      <span class="tier t-early">Early evidence</span>
+      <h3>Small daily additions</h3>
+      <p>ALIV's lifestyle guide includes a morning glass of water with natural powders such as moringa, cinnamon and turmeric. They add micronutrients and antioxidants. They support the basics; they don't replace them.</p>
     </div>
     <div class="ready" id="ready">
       <div class="ready-guide">
@@ -1423,24 +1382,6 @@ h1,h2,h3,.eyebrow,.btn,.tier,strong,b{font-kerning:normal;font-feature-settings:
         <div class="job"><h3>The pace matters</h3><p>Too fast costs muscle and energy. We aim for a pace your body can hold.</p></div>
         <div class="job"><h3>Not everyone qualifies</h3><p>Pregnancy, breastfeeding, eating disorders and some medical histories rule out certain approaches. Your assessment decides.</p></div>
         <div class="job"><h3>What people report</h3><p>Early tiredness and hunger. With medication: nausea or constipation, usually early on. We monitor throughout.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- =================== FOUNDER NOTE (v0.12) ===================
-       DRAFT copy written from ALIV's approach. Rishi to approve or rewrite in his own words before go-live. -->
-  <section class="rv dark" id="founder">
-    <div class="fn">
-      <figure class="fn-ph"><img src="img/team/rishi.webp" alt="Rishi Tandulwadkar" width="480" height="360" loading="lazy" decoding="async"></figure>
-      <div>
-        <span class="eyebrow">A note from our founder</span>
-        <h2>Why we test before we treat.</h2>
-        <blockquote class="fn-q">
-          <p>Most people who come to us about their weight have already tried hard. Diets, apps, the gym, often all three. When the result doesn't hold, they blame themselves.</p>
-          <p>We built ALIV to do it the other way round: measure first, then decide. Sleep, nutrition and movement come first for everyone. Your bloodwork and body composition show what's underneath. Support is added only where your results call for it.</p>
-          <p>No crash diets and no promises we can't keep. Just a plan built on your numbers, reviewed until it works.</p>
-        </blockquote>
-        <p class="fn-sig"><b>Rishi Tandulwadkar</b><span>Founder &amp; CEO, ALIV</span></p>
       </div>
     </div>
   </section>
@@ -1564,10 +1505,10 @@ h1,h2,h3,.eyebrow,.btn,.tier,strong,b{font-kerning:normal;font-feature-settings:
     <h3 id="checks" style="margin-top:40px">What we check, in order</h3>
     <p class="note" style="max-width:640px">The listening step includes four checks. They decide which plan is right for you, and whether you're ready to start at all.</p>
     <ol class="checks">
-      <li id="chk-body"><b>01</b><div><h3>Body composition</h3><p>BMI first, then how much of your weight is fat and how much is muscle and bone. Then which kind of fat: around the organs (the stubborn kind) or under the skin. More fat around the organs means a longer walking routine.</p></div></li>
-      <li id="chk-thyroid"><b>02</b><div><h3>Thyroid</h3><p>If your thyroid is off, nothing else works until it's treated. You fix the base and sort your thyroid medicine for 1 to 2 months, repeat the tests after about 6 weeks, and only then start. With a family history, check it every 6 to 9 months.</p></div></li>
-      <li id="chk-insulin"><b>03</b><div><h3>Insulin resistance</h3><p>Often the missed test. If you lose weight on a diet and it comes straight back the moment you stop, insulin resistance is a common reason. It decides whether medical support has a role.</p></div></li>
-      <li id="chk-safety"><b>04</b><div><h3>Safety screening</h3><p>Before any prescription support: your family history and screening tests, so the doctor knows it's safe for you.</p></div></li>
+      <li><b>01</b><div><h3>Body composition</h3><p>BMI first, then how much of your weight is fat and how much is muscle and bone. Then which kind of fat: around the organs (the stubborn kind) or under the skin. More fat around the organs means a longer walking routine.</p></div></li>
+      <li><b>02</b><div><h3>Thyroid</h3><p>If your thyroid is off, nothing else works until it's treated. You fix the base and sort your thyroid medicine for 1 to 2 months, repeat the tests after about 6 weeks, and only then start. With a family history, check it every 6 to 9 months.</p></div></li>
+      <li><b>03</b><div><h3>Insulin resistance</h3><p>Often the missed test. If you lose weight on a diet and it comes straight back the moment you stop, insulin resistance is a common reason. It decides whether medical support has a role.</p></div></li>
+      <li><b>04</b><div><h3>Safety screening</h3><p>Before any prescription support: your family history and screening tests, so the doctor knows it's safe for you.</p></div></li>
     </ol>
     <div class="paths">
       <p class="pcard-k">Where the checks usually lead</p>
@@ -1628,17 +1569,15 @@ h1,h2,h3,.eyebrow,.btn,.tier,strong,b{font-kerning:normal;font-feature-settings:
         <h2>The ones people actually ask.</h2>
       </div>
       <div>
-        <details class="q"><summary>How soon will I see results?</summary><div class="body"><p>It depends on where you start. Many people notice energy and appetite changing first. Inches are measured every week and body composition every month, so you can see what's moving. The first month is a trial, and the monthly review shows whether the plan is working.</p></div></details>
-        <details class="q"><summary>How many sessions will I need?</summary><div class="body"><p>The first month is 4 to 5 weekly sessions. After the monthly review, the doctor decides what comes next based on your results, not a fixed package.</p></div></details>
-        <details class="q"><summary>How long is each session?</summary><div class="body"><p>An IV session takes about 30 to 45 minutes, and you can go back to your normal day straight after.</p></div></details>
-        <details class="q"><summary>Do I still need to work on diet and exercise?</summary><div class="body"><p>Yes. Treatment is a multiplier: it works on top of your sleep, nutrition and movement, not instead of them. We give you a clear lifestyle guide from the first visit.</p></div></details>
-        <details class="q"><summary>Is it suitable for me?</summary><div class="body"><p>Your assessment decides. Plans are built around your age, weight, results and goals. Pregnancy, breastfeeding, eating disorders and some medical histories rule out certain approaches.</p></div></details>
-        <details class="q"><summary>Can it help with weight after pregnancy?</summary><div class="body"><p>Often, yes, once your doctor has cleared you. Thyroid and iron are checked first, and some approaches aren't suitable while breastfeeding.</p></div></details>
-        <details class="q"><summary>Are there side effects or downtime?</summary><div class="body"><p>IV sessions have no downtime. Some people feel briefly tired or thirsty. With prescription support, nausea or constipation can happen early on. We monitor throughout.</p></div></details>
+        <details class="q"><summary>Is this a diet plan?</summary><div class="body"><p>No. A diet plan starts with food. We start with your bloodwork, body composition and history, then build nutrition, training and sleep around what they show.</p></div></details>
         <details class="q"><summary>Can I just get the injection?</summary><div class="body"><p>Not on its own. Prescription medication is a clinical decision made after assessment, only for people who qualify, and only inside a plan that protects muscle and prepares you for coming off it.</p></div></details>
         <details class="q"><summary>Will the weight come back?</summary><div class="body"><p>It can, which is why the plan is built for maintenance from the start. Keeping muscle, sleep and eating habits in place is what holds the result. Stopping medication without that plan usually means regain<a class="cite" href="#references">7</a>.</p></div></details>
-        <details class="q"><summary>Why do you focus on inches, not kilos?</summary><div class="body"><p>Because the scale can't tell fat from muscle. Inches can drop with no change in weight, and that's a good result: fat is going and muscle is staying. If weight drops but inches don't, something is off, usually too little protein.</p></div></details>
+        <details class="q"><summary>How fast will I lose weight?</summary><div class="body"><p>It depends on where you start. We aim for a steady pace that protects muscle, and judge progress on body composition and bloodwork as well as the scale.</p></div></details>
+        <details class="q"><summary>I'm not overweight, but my waist and blood sugar are creeping up. Is this for me?</summary><div class="body"><p>Often, yes. This is common in Indians at a "normal" BMI<a class="cite" href="#references">1</a>. Your assessment will show whether it's fat around the organs, blood sugar, or something else.</p></div></details>
+        <details class="q"><summary>Why do you focus on inches, not kilos?</summary><div class="body"><p>Because the scale can't tell fat from muscle. Someone can lose 5 inches in a week with no change in weight, and that's a great result: fat is going and muscle is staying. If weight drops but inches don't, something is wrong, usually too little protein. We aim for inches to drop at least as much as the scale does.</p></div></details>
+        <details class="q"><summary>What happens after I reach my goal?</summary><div class="body"><p>The aim is to get about 70 to 80% of the way with our support. By then your body has reset, and the basics carry you the rest of the way. If there are times in the year when the routine slips, a few top-up sessions help you stay on track rather than drifting back.</p></div></details>
         <details class="q"><summary>What does it cost?</summary><div class="body"><p>It depends on your plan, which depends on your results. You'll get a clear quote after your assessment, before anything starts.</p></div></details>
+        <details class="q"><summary>Is it safe?</summary><div class="body"><p>Under medical supervision, for most people, yes. Some approaches aren't suitable for everyone. Pregnancy, breastfeeding and some medical histories are exclusions, and your assessment decides what's safe for you.</p></div></details>
       </div>
     </div>
   </section>
@@ -1702,7 +1641,7 @@ h1,h2,h3,.eyebrow,.btn,.tier,strong,b{font-kerning:normal;font-feature-settings:
     <div class="visit" id="visit">
       <div class="visit-map"><iframe id="mapFrame" title="Map to the ALIV clinic" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
         src="https://maps.google.com/maps?q=ALIV+Regenerative+Wellness,+Kumar+Business+Centre,+Bund+Garden+Road,+Pune+411001&z=16&output=embed" data-pune="https://maps.google.com/maps?q=ALIV+Regenerative+Wellness,+Kumar+Business+Centre,+Bund+Garden+Road,+Pune+411001&z=16&output=embed"
-        data-mumbai="https://maps.google.com/maps?q=ALIV+Regenerative+Wellness,+K+L+Regalia,+Linking+Road,+Khar+West,+Mumbai+400052&z=16&output=embed"></iframe></div>
+        data-mumbai="https://maps.google.com/maps?q=ALIV+Regenerative+Wellness,+K+L+Regalia,+Linking+Road,+Khar+West,+Mumbai+400052&z=15&output=embed"></iframe></div>
       <div class="visit-info">
         <span class="eyebrow">Visit us</span>
         <div class="gal-tabs" role="tablist" aria-label="Choose a clinic">
