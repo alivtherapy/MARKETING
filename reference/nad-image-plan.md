@@ -45,3 +45,89 @@ Model names and versions move fast: confirm what is current on RunPod on the day
 3. Healing cell: 3 stacked images, opacity mix by score (0-8).
 4. Pathway: replace node pills with molecule icons; keep arrows, enzymes and labels in SVG.
 5. Re-run QA (forms, errors, overflow, first-load weight) and rebuild `preview/lp-nad-preview.html`.
+
+---
+
+## Cell explorer: microscope view + 8 zoom scenes (prompt sheet, ready for RunPod)
+
+How the section works on the page: with nothing tapped, a live fluorescence-microscope view of one cell.
+Tap a job: the view zooms into the right spot, the scene plays its cycle twice, then zooms back out.
+Each scene = 1 still (FLUX) + 1 short loop (Wan 2.2 image-to-video, 5 s, seamless). Labels are added in code, never in the image.
+
+Shared style suffix for every prompt:
+"scientific 3D medical visualisation, photoreal, cinematic macro, volumetric light, shallow depth of field,
+deep teal and midnight background, warm orange mitochondrial glow, cyan highlights, ultra detailed, 16:10,
+no text, no labels, no watermark, no logos"
+
+### 0. Overview: the cell under the microscope
+Science: fluorescence (confocal) image of one human cell: DNA stain in the nucleus, mitochondria stain in the cytoplasm,
+actin/microtubule fibres. A flattened senescent neighbour cell at the top-right edge, a small immune cell at the bottom-left.
+Still prompt: "confocal fluorescence microscopy image of a single human fibroblast cell, nucleus glowing soft cyan-blue,
+branching tubular mitochondria network glowing orange-red throughout the cytoplasm, faint green cytoskeleton fibres,
+dark background, circular microscope field of view with soft vignette, a larger flattened dim cell at the top-right edge,
+a small round immune cell at the bottom-left edge" + style suffix.
+Video prompt: "very slow drift, mitochondria gently wriggle and shimmer, subtle focus breathing, loopable".
+
+### 1. Energy (mitochondria, electron transport chain)
+Science: NADH from the TCA cycle hands 2 electrons to Complex I on the inner mitochondrial membrane and becomes NAD+ again.
+Electrons pass to Complexes III and IV (oxygen is reduced to water); the complexes pump protons; protons flow back through
+ATP synthase, which spins and makes ATP. NAD+ returns to the TCA cycle to pick up more electrons. (Established biology.)
+Still: "close-up inside a mitochondrion, folded inner membrane cristae, protein complexes embedded in the membrane,
+a turbine-like ATP synthase complex, glowing electrons travelling along the membrane, small bright energy particles released"
++ style suffix.
+Video: "electrons flow along the membrane chain, ATP synthase rotor spins, bright ATP particles pop out, loopable, twice per loop".
+
+### 2. DNA repair (PARP1)
+Science: PARP1 binds a break in the DNA strand and uses NAD+ to build branched poly(ADP-ribose) chains, which call in repair
+proteins (e.g. XRCC1, ligase) that seal the break. Each chain consumes NAD+ and releases nicotinamide. (Established biology.)
+Still: "macro of a DNA double helix inside the nucleus with a visible break in one strand, a protein enzyme clamped at the break,
+branched glowing chains growing from the enzyme, repair proteins arriving" + style suffix.
+Video: "glowing branched chains grow from the enzyme, repair proteins dock, the broken strand rejoins, loopable".
+
+### 3. Sirtuins (SIRT1 in the nucleus)
+Science: SIRT1 removes acetyl tags from histones and other proteins. Each reaction uses one NAD+ and releases nicotinamide.
+This changes how tightly DNA is packed and which genes are switched on. (Established biology.)
+Still: "inside the nucleus, DNA wrapped around histone protein spools like beads on a string, small glowing tags on the histone
+tails, an enzyme removing a tag" + style suffix.
+Video: "the enzyme moves along the spools plucking off glowing tags, the chromatin tightens slightly, loopable".
+
+### 4. Autophagy and mitophagy
+Science: NAD+-dependent sirtuins help switch on autophagy. A membrane cup (phagophore) wraps a damaged mitochondrion into an
+autophagosome, which fuses with a lysosome; the contents are broken down and recycled. Strongest evidence is preclinical.
+Still: "a damaged dim mitochondrion being enveloped by a curved double-membrane cup inside the cytoplasm, a lysosome nearby
+glowing amber" + style suffix.
+Video: "the membrane closes around the damaged mitochondrion, the bubble fuses with the lysosome and the contents dissolve
+into small particles, loopable".
+
+### 5. Senescence
+Science: senescent cells stop dividing and release inflammatory signals (SASP). These signals raise CD38 on nearby immune
+cells, which consumes NAD+; lower NAD+ makes repair harder, so more cells tip into senescence. Mostly preclinical.
+Still: "a large flattened grey senescent cell with a dull enlarged nucleus beside healthy glowing cells, faint orange
+inflammatory particles drifting out of the grey cell" + style suffix.
+Video: "inflammatory particles seep out of the grey cell toward neighbours, the healthy cells' glow flickers, loopable".
+
+### 6. Redox balance (NAD+ / NADH)
+Science: in glycolysis and the TCA cycle, NAD+ picks up electrons and becomes NADH; in the mitochondria NADH gives them away
+and becomes NAD+ again. The NAD+/NADH ratio tells the cell whether to burn fuel or store it. (Established biology.)
+Still: "two kinds of glowing molecules shuttling between the cytoplasm and a mitochondrion, one cyan and one orange,
+a sugar molecule breaking apart" + style suffix.
+Video: "cyan molecules turn orange as they pass the sugar breakdown, orange turn back to cyan entering the mitochondrion, loopable".
+
+### 7. Body clock
+Science: the clock proteins CLOCK:BMAL1 switch on the NAMPT gene in a daily rhythm, so NAD+ rises and falls over 24 hours;
+NAD+-activated SIRT1 feeds back on CLOCK:BMAL1, closing the loop (Ramsey 2009, mice; doi:10.1126/science.1171641).
+Still: "a cell nucleus with a soft circular day-night light gradient sweeping around the cell, warm sunrise light on one side
+and cool moonlight on the other" + style suffix.
+Video: "light sweeps around the cell like a clock hand, the cell's glow rises and falls with it, loopable".
+
+### 8. Inflammation (CD38)
+Science: during inflammation, immune cells (macrophages) raise the enzyme CD38 on their surface, which breaks NAD+ down
+into nicotinamide and ADP-ribose, lowering NAD+ in the tissue. Mostly preclinical (Camacho-Pereira 2016).
+Still: "a round immune cell (macrophage) with ruffled membrane covered in small enzyme proteins, glowing particles
+being pulled in and broken apart at its surface" + style suffix.
+Video: "glowing particles drift toward the immune cell and are broken apart at its surface, loopable".
+
+### Checks before use
+- A doctor confirms each still is biologically plausible (no invented organelles).
+- Same colour grading across all 9 so the zoom transitions feel continuous.
+- Export: stills 1600 + 900 px WebP; loops 720p H.264/WebM, under 1.5 MB each, muted, playsinline.

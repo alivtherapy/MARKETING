@@ -111,6 +111,12 @@
   (NMN->NAD+); sirtuins/PARPs spend NAD+ -> NAM recycled; 4-step stepper; ref 8 Covarrubias 2021. Drain check =
   cell that heals as you tick (grey wrinkled -> glowing, mitochondria light up). index.html is now the source of
   truth (lp-nad/build.py only reproduces v1.0).
+- v1.2: cell section = "cell explorer": fluorescence-microscope overview (blue nucleus, orange mitochondria network,
+  green fibres, senescent + immune neighbours, 8 pulsing hotspots, 10 µm scale bar). Tap a job (tab or hotspot) ->
+  camera zooms to that spot -> science scene plays its cycle twice (tab progress bar) -> auto zoom-out. Scenes:
+  ETC/ATP synthase, PARP1 + PAR chains, SIRT1 deacetylation, mitophagy + lysosome, senescent SASP -> CD38, NAD+/NADH
+  shuttle + ratio, CLOCK:BMAL1 -> NAMPT -> NAD+ -> SIRT1 loop (ref 9 Ramsey 2009), macrophage CD38. SVG placeholders;
+  RunPod prompts for overview + 8 scenes (still + Wan loop) are in reference/nad-image-plan.md.
   Awaiting: channel (Google/Meta), ALIV's pre-NAD+ blood panel, Prerna consent/quote.
 
 ## Brand facts (from alivtherapy.in, Nov 2026)
