@@ -90,7 +90,11 @@
   Rish (Nov 30): drop the pyramid on NAD+ (use oral vs injectable comparison + one line on where NAD+ sits in the
   pillars). Page looks "plain and mono": proposed aww ideas = hero cell battery that recharges on scroll, "drag your
   age" NAD+ decline slider (cited data), animated salvage pathway, deep teal/midnight + cyan glow colour mood with
-  glass cards, Rishi "Testing Myself" reel + Prerna story as proof. Awaiting go-ahead for a real hero + slider design.
+  glass cards, Rishi "Testing Myself" reel + Prerna story as proof.
+  Design v1 built: landing-pages/lp-nad/design-v1.html (preview/nad-design-v1.html): midnight teal + cyan glow,
+  hero cell ring drains to 38% then recharges with scroll (nav meter mirrors it), drag-your-age slider (illustrative
+  curve, direction only; studies give correlations not %), animated salvage pathway (light section), oral vs
+  injectable glass cards with bars. Awaiting Rish's verdict on the look.
   Awaiting: channel (Google/Meta), ALIV's pre-NAD+ blood panel, Prerna consent/quote.
 
 ## Brand facts (from alivtherapy.in, Nov 2026)
