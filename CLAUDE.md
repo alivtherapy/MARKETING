@@ -10,7 +10,15 @@
   blue #1257A8 = links only. Fonts: Avenir Heavy (display), Gordita (body).
 - Tracking IDs reused on every LP: Clarity uxteeaz5rs, Google Ads AW-11058315015, Meta Pixel 429598552784651.
 - Pages: `lp-weight-management/` (mobile-first, desktop two-column layer at 960px+).
-  Current version: v0.9. Preview build: `preview/lp-weight-management-v0.9-preview.html`.
+  Current version: v0.10. Preview build: `preview/lp-weight-management-v0.10-preview.html`.
+  v0.10: 4 lead forms, all class "lead-form" with shared validation and a hidden form_position
+  (readiness = under the readiness check, carries `readiness` score; checks = end of "What we check";
+  floating = pop-up from the floating yellow "Book a consultation" button, bottom-left, shown from About ALIV,
+  replaces the sticky bar; main = the existing form). Map + clinic info (Pune address, phone, directions;
+  Mumbai tab with address TBD) under the main form. Merged: "What works" into the approach pyramid (evidence
+  tags + citations per layer); programmes into "What we check". Collapsed references. Drivers accordion cut
+  to 4. Safety cut to 3. Doctors: Rajesh, Sunita, Samta, Bhonde. Pre-consultation video slot in the base
+  section (set VIDEO_SRC / VIDEO_POSTER in the script when the AI video is ready). No first-visit or timings block.
   v0.9: gallery filled with real Pune photos (lead: IV lounge DSC03105; tiles: reception, IV lounge, consultation
   room, waiting area, BP check, ALIV wall logo). Mumbai tab still placeholders.
   v0.8: base cards have looping SVG animations on top (sleep: watch 11:00 PM -> 6:30 AM, window moon + city
@@ -58,7 +66,7 @@
 - Order: problem → evidence → research → approach → base (lifestyle) → safety → About ALIV (credentials + press)
   → doctors → what we check → programmes → how it works → FAQ → form → references → footer.
 - Sticky side headings on desktop (not Safety or FAQ). No section menu of any kind on the page.
-- Sticky Book bar appears only from the About ALIV section.
+- Floating "Book a consultation" button appears only from the About ALIV section; opens the pop-up form.
 - Logos: img/logo/aliv-green.webp (light bg), aliv-white.webp (dark bg), aliv-blue.webp (spare).
 - "How it works" mantra to keep across materials: Listen. Plan. Review.
 - Two versions: v1 = static infographics (`<html data-motion="off">`); v2 = advanced animated (data-motion="on" + plugins).
@@ -109,6 +117,8 @@
 - Address wording: page says "Koregaon Park, Pune"; clinic plaque says Kumar Business Centre, Bund Garden Rd. Confirm.
 - Clinic photos needed: Mumbai (reception, IV lounge, consultation room, exterior).
 - WhatsApp number for chat hand-off: Rish to confirm (single constant WA_NUMBER in the chat script).
-- Form backend must accept the new hidden field `chat_summary`.
+- Form backend must accept hidden fields `chat_summary`, `form_position`, `readiness` (and `interest` on mini forms).
+- Mumbai clinic full address for the map card.
+- AI pre-consultation video file + poster.
 - "Medically reviewed by [DOCTOR NAME]" placeholder on NAD+ and fat-loss pages.
 - +91 77199 88811 is on the Pune door plaque; confirm it is the WhatsApp/Wati line. Founding year 2015 vs 2016.

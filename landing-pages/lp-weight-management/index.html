@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="en" data-motion="off" data-version="v0.9">
+<html lang="en" data-motion="off" data-version="v0.10">
 <head>
 <meta charset="utf-8">
-<meta name="aliv-lp-version" content="weight-management v0.9">
+<meta name="aliv-lp-version" content="weight-management v0.10">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Weight Management | ALIV Regenerative Wellness, Pune &amp; Mumbai</title>
 <meta name="description" content="Doctor-led weight management in Pune and Mumbai. Bloodwork and body composition first, a plan built on the results, and every claim labelled by the strength of its evidence.">
@@ -53,7 +53,7 @@
 
 <style>
 /* ==========================================================================
-   ALIV — Weight management landing page · v0.6 (static infographics; research charts animate; conversational guided chat; no menu; base + checks sections; animated basics cards; habit guide; Pune gallery photos). Same system as /lp-nad-plus/.
+   ALIV — Weight management landing page · v0.6 (static infographics; research charts animate; conversational guided chat; no menu; base + checks sections; animated basics cards; habit guide; Pune gallery photos; 4 lead forms, map, merged sections). Same system as /lp-nad-plus/.
    Mobile first (single column), then a desktop layer from 960px:
    wider container, sticky side headings, multi-column steps and grids.
    ========================================================================== */
@@ -797,6 +797,68 @@ body.chat-open .chat{transform:none;visibility:visible;transition:transform .3s 
 @media(min-width:760px){ .ready-guide{border-radius:12px 0 0 12px} }
 @media (prefers-reduced-motion:reduce){ .anim *,.buddy,.b-spark{animation:none !important} .fd-w,.mv-chip,.mv-end{opacity:1} .mv-route{stroke-dashoffset:0} .fd-water{transform:scaleY(.82)} }
 
+
+/* ---------- lead forms (inline, modal) ---------- */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.lead-box{margin-top:26px;background:var(--green-700);border-radius:14px;padding:22px 22px 18px;color:var(--white)}
+.lead-box h3{color:var(--white);font-size:1.15rem;margin-bottom:4px}
+.lead-sub{font-size:.9rem;color:#C7E0DB;margin-bottom:14px}
+.mini-row{display:grid;gap:10px}
+.mini input,.mini select{width:100%;min-height:48px;padding:11px 14px;border-radius:8px;border:1px solid var(--neutral-300);background:var(--white);
+  font-family:var(--body);font-size:1rem;color:var(--neutral-900)}
+.mini input:focus,.mini select:focus{outline:2px solid var(--yellow-500);outline-offset:1px}
+.mini input.is-err{border-color:var(--yellow-600);outline:2px solid var(--yellow-500)}
+.mini .btn{width:100%;margin:0;min-height:48px}
+.mini .alert{margin-top:10px;padding:10px 12px;border-radius:8px;background:#FFF6D6;color:var(--cta-text);font-size:.86rem}
+.fine-sm{font-size:.76rem;color:#C7E0DB;margin:10px 0 0}
+@media(min-width:760px){ .mini-row{grid-template-columns:1.2fr 1.2fr .8fr auto;align-items:center} .mini .btn{width:auto;padding:0 26px} }
+.mini.stack label{display:block;font-family:var(--display);font-weight:700;font-size:.8rem;color:var(--green-700);margin:12px 0 0}
+.mini.stack label input,.mini.stack label select{margin-top:6px;font-weight:400}
+.mini.stack .btn{margin-top:18px}
+/* floating button + modal */
+.fab-book{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:76;border:none;border-radius:28px;
+  background:var(--yellow-500);color:var(--cta-text);font-family:var(--display);font-weight:700;font-size:.92rem;padding:14px 22px;cursor:pointer;
+  box-shadow:0 8px 24px rgba(4,48,28,.28);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .25s,transform .25s}
+.fab-book.show{opacity:1;transform:none;pointer-events:auto}
+.fab-book:hover{background:var(--yellow-600)}
+body.chat-open .fab-book{opacity:0;pointer-events:none}
+body.cta-on .chat-fab{bottom:calc(16px + env(safe-area-inset-bottom))}
+@media(max-width:520px){ body.cta-on .chat-fab .chat-fab-t{display:none} body.cta-on .chat-fab{padding:14px} }
+.lead-modal{border:none;border-radius:16px;padding:26px 24px 22px;width:calc(100% - 32px);max-width:440px;box-shadow:0 24px 60px rgba(4,48,28,.35)}
+.lead-modal::backdrop{background:rgba(4,48,28,.55)}
+.lead-modal h2{font-size:1.4rem;margin-bottom:4px}
+.lead-modal .lead-sub{color:var(--neutral-700)}
+.lead-modal .fine-sm{color:var(--neutral-700)}
+.lm-x{position:absolute;top:8px;right:8px;width:44px;height:44px;border:none;background:none;font-size:1.6rem;color:var(--green-700);cursor:pointer}
+/* map + clinic info */
+.visit{display:grid;gap:18px;margin-top:22px;border:1px solid var(--border);border-radius:14px;overflow:hidden;background:var(--white)}
+.visit-map{min-height:260px;background:var(--aqua)}
+.visit-map iframe{display:block;width:100%;height:100%;min-height:260px;border:0}
+.visit-info{padding:0 22px 22px}
+.clinic h3{margin:4px 0 6px}
+.clinic p{font-size:.94rem;color:var(--text-longform);margin-bottom:8px}
+.dir{font-family:var(--display);font-weight:700;color:var(--link);text-decoration:none}
+@media(min-width:760px){ .visit{grid-template-columns:3fr 2fr;gap:0} .visit-map,.visit-map iframe{min-height:340px} .visit-info{padding:26px} }
+/* video slot */
+.vid{margin:22px 0 6px;max-width:760px}
+.vid-frame{position:relative;display:block;width:100%;aspect-ratio:16/9;border:none;padding:0;border-radius:14px;overflow:hidden;background:var(--teal-900);cursor:pointer}
+.vid-frame img{width:100%;height:100%;object-fit:cover;object-position:center 40%;opacity:.55;display:block}
+.vid-play{position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;background:var(--yellow-500);box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.vid-play::after{content:'';position:absolute;left:27px;top:21px;border-left:20px solid var(--cta-text);border-top:13px solid transparent;border-bottom:13px solid transparent}
+.vid-soon{position:absolute;left:12px;top:12px;background:rgba(255,255,255,.92);color:var(--green-700);font-family:var(--display);font-weight:700;font-size:.74rem;padding:5px 10px;border-radius:14px}
+.vid video{width:100%;aspect-ratio:16/9;border-radius:14px;background:#000;display:block}
+.vid figcaption{font-size:.88rem;color:var(--text-longform);margin-top:10px}
+.vid figcaption b{font-family:var(--display);color:var(--green-700)}
+/* references collapsed */
+.refs-box > summary{cursor:pointer;font-family:var(--display);font-weight:700;color:var(--link);padding:10px 0;list-style:none}
+.refs-box > summary::-webkit-details-marker{display:none}
+.refs-box > summary::after{content:' +';}
+.refs-box[open] > summary::after{content:' −';}
+.pyr-text .tier{margin-bottom:6px}
+.pyr-text em.inline{margin:0 0 6px 6px;vertical-align:top}
+.lead-modal{margin:auto;max-height:calc(100dvh - 24px);overflow:auto}
+@media(max-width:520px){ .lead-modal{padding:20px 18px 18px} .mini.stack label{margin-top:8px} .lead-modal h2{font-size:1.25rem} }
+
 .ver{font-size:.7rem;color:var(--neutral-300);margin-top:12px}
 
 @media (prefers-reduced-motion:reduce){ .nod{animation:none} }
@@ -851,9 +913,8 @@ body.chat-open .chat{transform:none;visibility:visible;transition:transform .3s 
   .fig-band img{height:380px}
   .creds{grid-template-columns:repeat(4,1fr)}
   .charts{grid-template-columns:1fr 1fr}
-  .team{grid-template-columns:repeat(3,1fr)}
+  .team{grid-template-columns:repeat(2,1fr)}
   .chat{left:auto;right:20px;bottom:20px;width:380px;height:min(78vh,600px);border-radius:18px}
-  body.cta-on .chat{bottom:92px}
 }
 
 /* ==========================================================================
@@ -909,9 +970,9 @@ body.chat-open .chat{transform:none;visibility:visible;transition:transform .3s 
   .pyr{display:grid;grid-template-columns:420px 1fr;gap:0 48px;align-items:start}
   .gallery{grid-template-columns:7fr 5fr;align-items:stretch}
   .g-lead{aspect-ratio:auto;min-height:340px}
-  .pyr-shape{grid-template-rows:repeat(4,104px);margin:0;max-width:none}
+  .pyr-shape{grid-template-rows:repeat(4,150px);margin:0;max-width:none}
   .band{font-size:.98rem}.band b{font-size:.74rem}
-  .pyr-text{display:grid;grid-template-rows:repeat(4,104px);gap:5px;margin:0}
+  .pyr-text{display:grid;grid-template-rows:repeat(4,150px);gap:5px;margin:0}
   .pyr-text li{align-self:center;border:none;padding:0;position:relative}
   .pyr-text li:last-child{border:none}
   .pyr-text li::before{content:'';position:absolute;left:-44px;top:15px;width:36px;border-top:2px dotted var(--teal-300)}
@@ -1009,78 +1070,9 @@ body.chat-open .chat{transform:none;visibility:visible;transition:transform .3s 
             <div class="ac-b"><p>PCOS is tightly linked to insulin resistance. Menopause shifts where fat is stored. Low testosterone in men makes muscle harder to keep. Each changes what a sensible plan looks like.</p></div>
           </details>
           <details class="ac">
-            <summary><span class="ac-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></span><span class="ac-t">Sleep and stress</span><span class="ac-chev" aria-hidden="true"></span></summary>
-            <div class="ac-b"><p>Short sleep raises hunger and changes what you lose. In one controlled trial, people on the same diet lost noticeably less fat and more muscle when their sleep was cut short<a class="cite" href="#references">3</a>.</p></div>
-          </details>
-          <details class="ac">
-            <summary><span class="ac-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12h3M18 12h3M6 8v8M18 8v8M9 10v4M15 10v4M9 12h6"/></svg></span><span class="ac-t">Muscle mass</span><span class="ac-chev" aria-hidden="true"></span></summary>
-            <div class="ac-b"><p>Muscle is the tissue that uses most of your blood sugar. Crash diets strip it away, which is one reason weight comes back. Protecting muscle is part of the plan from day one.</p></div>
-          </details>
-          <details class="ac">
-            <summary><span class="ac-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12a7 7 0 0 1 14 0v2a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z"/><path d="M9 21h6"/></svg></span><span class="ac-t">Appetite signalling</span><span class="ac-chev" aria-hidden="true"></span></summary>
-            <div class="ac-b"><p>Hunger and fullness are controlled by gut and brain hormones, not just discipline. After weight loss the body pushes hunger up to win the weight back. That's biology, and it can be planned for.</p></div>
-          </details>
-          <details class="ac">
             <summary><span class="ac-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 4h12v6a6 6 0 0 1-12 0z"/><path d="M12 16v5"/></svg></span><span class="ac-t">Fatty liver and inflammation</span><span class="ac-chev" aria-hidden="true"></span></summary>
             <div class="ac-b"><p>Fat in the liver is common in Indian adults, including slim ones, and it worsens insulin resistance. It's usually silent and often reverses with the right changes.</p></div>
           </details>
-          <details class="ac">
-            <summary><span class="ac-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="9" width="16" height="6" rx="3"/><path d="M12 9v6"/></svg></span><span class="ac-t">Medications</span><span class="ac-chev" aria-hidden="true"></span></summary>
-            <div class="ac-b"><p>Some common medicines, including certain antidepressants, steroids and diabetes drugs, can make weight harder to lose. Never stop one on your own. Bring the list and the doctor will review it.</p></div>
-          </details>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== 2. WHAT WORKS (EVIDENCE) ==================== -->
-  <section class="rv wash" id="explored">
-    <div class="split">
-      <div class="side">
-        <span class="eyebrow">What works</span>
-        <h2>Every claim below carries its evidence.</h2>
-        <p class="note" style="margin-bottom:18px">Each approach is labelled by how strong the human evidence is. Most people need more than one.</p>
-        <div class="legend">
-          <span class="tier t-strong">Strong</span>
-          <span class="tier t-mixed">Good, smaller trials</span>
-          <span class="tier t-early">Early or weak</span>
-        </div>
-      </div>
-      <div>
-        <div class="ev ev-strong ev-first">
-          <span class="tier t-strong">Strong human evidence</span>
-          <h3>Nutrition built around a steady deficit</h3>
-          <p>Losing weight needs an energy deficit. That part is settled. What isn't one-size-fits-all is how you get there: what you eat, when, and how much your blood sugar and appetite allow.</p>
-          <p>Crash diets lose weight fast, and much of it is muscle and water. We plan for a pace you can hold and food you'll actually eat, Indian food included.</p>
-        </div>
-
-        <div class="ev ev-strong">
-          <span class="tier t-strong">Strong human evidence</span>
-          <h3>Protein and strength training</h3>
-          <p>Eating enough protein and lifting weights while in a deficit protects muscle. In one trial, a higher-protein group lost more fat and gained muscle on the same calorie deficit<a class="cite" href="#references">4</a>.</p>
-          <p>This is what decides whether you end up lighter or actually leaner. It matters even more if medication is part of the plan, because rapid loss takes muscle with it.</p>
-        </div>
-
-        <div class="ev ev-strong">
-          <span class="tier t-strong">Strong human evidence</span>
-          <h3>Prescription medication, where clinically appropriate</h3>
-          <p>Newer medicines that act on appetite hormones produced average losses of roughly 15–20% of body weight in large trials, alongside lifestyle changes<a class="cite" href="#references">5</a><a class="cite" href="#references">6</a>.</p>
-          <p>They are prescription-only, not right for everyone, and not a shortcut. When people stopped, most regained a large share of the weight within a year<a class="cite" href="#references">7</a>. That is why we only consider them inside a plan that builds muscle and habits.</p>
-              <p><strong>Your doctor decides if medication has a role. You can't book it on its own.</strong></p>
-        </div>
-
-        <div class="ev ev-mixed">
-          <span class="tier t-mixed">Good, smaller trials</span>
-          <h3>Sleep and stress</h3>
-          <p>Better sleep won't melt fat by itself, but poor sleep undermines everything else. In a controlled trial, short sleep cut the share of weight lost as fat on the same diet<a class="cite" href="#references">3</a>.</p>
-          <p>It's a small study, so treat it as direction, not a precise number. In practice, fixing sleep is often what makes the rest of the plan stick.</p>
-        </div>
-
-        <div class="ev ev-early ev-last">
-          <span class="tier t-early">Early or weak evidence</span>
-          <h3>Supplements and "fat burners"</h3>
-          <p>Most products sold for weight loss have little good evidence in humans. Some support a specific deficiency your bloodwork shows. Few do much beyond that.</p>
-          <p>If you're low in something, correcting it helps you feel better and train better. We'll tell you what's worth taking and what's worth skipping.</p>
         </div>
       </div>
     </div>
@@ -1133,11 +1125,11 @@ body.chat-open .chat{transform:none;visibility:visible;transition:transform .3s 
   <section class="rv" id="routes">
     <span class="eyebrow">The approach</span>
     <h2>Lifestyle-led or medically supported.</h2>
-    <p style="margin-bottom:20px">Not competing options. Different starting points, set by your results.</p>
+    <p style="margin-bottom:20px;max-width:640px">Not competing options. Different starting points, set by your results. Each layer is labelled by how strong the human evidence is.</p>
 
     <div class="pyr" role="group" aria-label="The approach, built in four layers from the bottom up">
       <div class="pyr-shape" aria-hidden="true"><div class="band" style="--c:var(--teal-500);clip-path:polygon(38.0% 0,62.0% 0,71.5% 100%,28.5% 100%)"><span><b>04</b>Prescription</span></div><div class="band" style="--c:var(--teal-600);clip-path:polygon(28.5% 0,71.5% 0,81.0% 100%,19.0% 100%)"><span><b>03</b>IV &amp; nutrients</span></div><div class="band" style="--c:var(--teal-700);clip-path:polygon(19.0% 0,81.0% 0,90.5% 100%,9.5% 100%)"><span><b>02</b>Lifestyle</span></div><div class="band" style="--c:var(--green-700);clip-path:polygon(9.5% 0,90.5% 0,100.0% 100%,0.0% 100%)"><span><b>01</b>Diagnostics</span></div></div>
-      <ol class="pyr-text"><li style="--c:var(--teal-500)"><span class="pn">04</span><div><h3>Prescription support</h3><p>Only where clinically appropriate, with closer monitoring and an exit plan.</p><em>Your doctor decides</em></div></li><li style="--c:var(--teal-600)"><span class="pn">03</span><div><h3>Targeted IV and nutrient support</h3><p>Corrects deficiencies and supports energy and training. Supports the plan, doesn't replace it.</p><em>Supportive, evidence still early</em></div></li><li style="--c:var(--teal-700)"><span class="pn">02</span><div><h3>Lifestyle foundation</h3><p>Nutrition for your blood sugar, strength training for muscle, sleep and stress.</p></div></li><li style="--c:var(--green-700)"><span class="pn">01</span><div><h3>Diagnostics</h3><p>Bloodwork, body composition, and FibroScan where indicated. Every plan starts here.</p></div></li></ol>
+      <ol class="pyr-text"><li style="--c:var(--teal-500)"><span class="pn">04</span><div><span class="tier t-strong">Strong evidence</span><em class="inline">Your doctor decides</em><h3>Prescription support</h3><p>Only where clinically appropriate. In large trials, newer medicines produced average losses of roughly 15–20%<a class="cite" href="#references">5</a><a class="cite" href="#references">6</a>, but most people regained much of it within a year of stopping<a class="cite" href="#references">7</a>. So it comes with closer monitoring and an exit plan.</p></div></li><li style="--c:var(--teal-600)"><span class="pn">03</span><div><span class="tier t-early">Early evidence</span><h3>Targeted IV and nutrient support</h3><p>Corrects deficiencies and supports energy and training. It supports the plan; it doesn't replace it. Most products sold for weight loss have little good human evidence.</p></div></li><li style="--c:var(--teal-700)"><span class="pn">02</span><div><span class="tier t-strong">Strong evidence</span><h3>Lifestyle foundation</h3><p>A steady calorie deficit, enough protein and strength training to protect muscle<a class="cite" href="#references">4</a>, and enough sleep<a class="cite" href="#references">3</a>. This is what keeps the weight off.</p></div></li><li style="--c:var(--green-700)"><span class="pn">01</span><div><h3>Diagnostics</h3><p>Bloodwork, body composition, and FibroScan where indicated. Every plan starts here.</p></div></li></ol>
     </div>
     <p class="layers-cap">Built from the bottom up. Everyone starts at 01. Not everyone needs the top two layers.</p>
 
@@ -1151,6 +1143,15 @@ body.chat-open .chat{transform:none;visibility:visible;transition:transform .3s 
     <span class="eyebrow">The base of the pyramid</span>
     <h2>Get the base right first.</h2>
     <p style="max-width:640px">Most people hope a treatment will do the work. It can't on its own. These three basics come first for everyone, and everything else is built on them.</p>
+    <!-- PRE-CONSULTATION VIDEO: set VIDEO_SRC in the script (e.g. 'assets/wm-preconsult.mp4') and VIDEO_POSTER when the AI video is ready -->
+    <figure class="vid" id="preVid">
+      <button class="vid-frame" type="button" aria-label="Play the pre-consultation video">
+        <img src="img/clinic/lounge-hero.webp" alt="" width="1000" height="1250" loading="lazy" decoding="async">
+        <span class="vid-play" aria-hidden="true"></span>
+        <span class="vid-soon">Video coming soon</span>
+      </button>
+      <figcaption><b>Are you really ready to lose weight?</b> A 90-second guide from the ALIV team, before your consultation.</figcaption>
+    </figure>
     <div class="basics" id="basicsAnim">
       <div class="basic">
         <figure class="anim-wrap"><svg class="anim anim-sleep" viewBox="0 0 320 170" role="img" aria-label="A person asleep from 11 pm to 6:30 am while the window turns from moon and city lights to sunrise">
@@ -1305,6 +1306,24 @@ body.chat-open .chat{transform:none;visibility:visible;transition:transform .3s 
         <p class="ready-score" id="readyScore">0 of 8</p>
       </div>
     </div>
+    <div class="lead-box" id="lead-readiness">
+      <h3>Want a doctor to check what's underneath?</h3>
+      <p class="lead-sub">Your score from the check above is attached, so the doctor starts where you are.</p>
+      <form class="lead-form mini" method="post" novalidate>
+        <input type="hidden" name="source" value="lp-weight-management">
+        <input type="hidden" name="form_position" value="readiness">
+        <input type="hidden" name="interest" value="Readiness check">
+        <input type="hidden" name="readiness" id="readyCtx" value="">
+        <div class="mini-row">
+          <label><span class="sr">Name</span><input name="name" type="text" autocomplete="name" placeholder="Your name" required maxlength="80"></label>
+          <label><span class="sr">Phone</span><input name="phone" type="tel" autocomplete="tel" inputmode="numeric" placeholder="10-digit phone" required maxlength="10"></label>
+          <label><span class="sr">City</span><select name="city"><option>Pune</option><option>Mumbai</option><option>Other</option></select></label>
+          <button class="btn" type="submit">Book a consultation</button>
+        </div>
+        <div class="alert" hidden></div>
+        <p class="fine-sm">Reviewed by a doctor first. A reply within one working day.</p>
+      </form>
+    </div>
   </section>
 
   <!-- ============================ 5. SAFETY ============================ -->
@@ -1316,10 +1335,9 @@ body.chat-open .chat{transform:none;visibility:visible;transition:transform .3s 
         <p>Done under supervision, weight management is safe for most people. That is not the same as every method being right for everyone.</p>
       </div>
       <div class="cards">
-        <div class="job"><h3>The pace matters</h3><p>Losing too fast costs muscle, energy and sometimes gallbladder health. We aim for a pace your body can hold.</p></div>
-        <div class="job"><h3>Muscle matters</h3><p>We track fat and muscle separately. Weight lost as muscle is weight that tends to come back.</p></div>
-        <div class="job"><h3>Not everyone qualifies</h3><p>Pregnancy, breastfeeding, a history of eating disorders and some medical histories rule out certain approaches, including medication. Your assessment decides.</p></div>
-        <div class="job"><h3>What people report</h3><p>Early tiredness and hunger as the body adjusts. With medication: nausea, constipation and reduced appetite, usually early on. Our medical team monitors throughout.</p></div>
+        <div class="job"><h3>The pace matters</h3><p>Too fast costs muscle and energy. We aim for a pace your body can hold.</p></div>
+        <div class="job"><h3>Not everyone qualifies</h3><p>Pregnancy, breastfeeding, eating disorders and some medical histories rule out certain approaches. Your assessment decides.</p></div>
+        <div class="job"><h3>What people report</h3><p>Early tiredness and hunger. With medication: nausea or constipation, usually early on. We monitor throughout.</p></div>
       </div>
     </div>
   </section>
@@ -1362,7 +1380,7 @@ body.chat-open .chat{transform:none;visibility:visible;transition:transform .3s 
   <section class="rv wash" id="team">
     <div class="why-grid">
       <div>
-        <div class="team"><figure class="member"><div class="ph"><img src="img/team/Dr-Rajesh.webp" alt="Dr. Rajesh Tandulwadkar" width="480" height="360" loading="lazy" decoding="async"></div><b>Dr. Rajesh Tandulwadkar</b><span>Gastro Surgeon &amp; Liver Expert</span></figure><figure class="member"><div class="ph"><img src="img/team/Dr-Sunita.webp" alt="Dr. Sunita Tandulwadkar" width="480" height="360" loading="lazy" decoding="async"></div><b>Dr. Sunita Tandulwadkar</b><span>ObGyn &amp; Infertility Expert</span></figure><figure class="member"><div class="ph"><img src="img/team/Dr-Ramesh.webp" alt="Dr. Ramesh Bhonde" width="480" height="360" loading="lazy" decoding="async"></div><b>Dr. Ramesh Bhonde</b><span>Scientific Expert</span></figure><figure class="member"><div class="ph"><img src="img/team/Dr-Samta.webp" alt="Dr. Samta Singhania" width="480" height="360" loading="lazy" decoding="async"></div><b>Dr. Samta Singhania</b><span>Obstetrician &amp; Gynecologist</span></figure><figure class="member"><div class="ph"><img src="img/team/Dr-Sonali.webp" alt="Dr. Sonali Dhomane" width="480" height="360" loading="lazy" decoding="async"></div><b>Dr. Sonali Dhomane</b><span>Infertility Specialist</span></figure><figure class="member"><div class="ph"><img src="img/team/rishi.webp" alt="Rishi Tandulwadkar" width="480" height="360" loading="lazy" decoding="async"></div><b>Rishi Tandulwadkar</b><span>Founder &amp; CEO</span></figure></div>
+        <div class="team"><figure class="member"><div class="ph"><img src="img/team/Dr-Rajesh.webp" alt="Dr. Rajesh Tandulwadkar" width="480" height="360" loading="lazy" decoding="async"></div><b>Dr. Rajesh Tandulwadkar</b><span>Gastro Surgeon &amp; Liver Expert</span></figure><figure class="member"><div class="ph"><img src="img/team/Dr-Sunita.webp" alt="Dr. Sunita Tandulwadkar" width="480" height="360" loading="lazy" decoding="async"></div><b>Dr. Sunita Tandulwadkar</b><span>ObGyn &amp; Infertility Expert</span></figure><figure class="member"><div class="ph"><img src="img/team/Dr-Ramesh.webp" alt="Dr. Ramesh Bhonde" width="480" height="360" loading="lazy" decoding="async"></div><b>Dr. Ramesh Bhonde</b><span>Scientific Expert</span></figure><figure class="member"><div class="ph"><img src="img/team/Dr-Samta.webp" alt="Dr. Samta Singhania" width="480" height="360" loading="lazy" decoding="async"></div><b>Dr. Samta Singhania</b><span>Obstetrician &amp; Gynecologist</span></figure></div>
         <p class="team-more">Plus orthopaedic, surgical and counselling specialists on the wider ALIV panel.</p>
       </div>
       <div>
@@ -1393,13 +1411,8 @@ body.chat-open .chat{transform:none;visibility:visible;transition:transform .3s 
       <div class="path"><b>Insulin resistance, or appetite hard to control</b><span>The basics plus doctor-led medical support, at the lowest effective dose.</span></div>
       <div class="path"><b>Established metabolic disease</b><span>Advanced Metabolic Reset.</span></div>
     </div>
-  </section>
-
-  <!-- ======================= 8. PROGRAMMES ======================= -->
-  <section class="rv" id="programmes">
-    <span class="eyebrow">Programmes</span>
-    <h2>Where your plan can lead.</h2>
-    <p class="note" style="margin-bottom:0">ALIV programmes your doctor may recommend. Eligibility is decided after assessment.</p>
+    <h3 style="margin-top:34px">Programmes your doctor may recommend</h3>
+    <p class="note" style="margin-bottom:0">Eligibility is decided after assessment.</p>
     <div class="pscale" aria-hidden="true"><span>Supportive</span><i></i><span>Intensive</span><i></i><span>Clinical</span></div>
     <div class="progs">
       <article class="pcard">
@@ -1417,6 +1430,23 @@ body.chat-open .chat{transform:none;visibility:visible;transition:transform .3s 
         <div class="pcard-body"><h3>Advanced Metabolic Reset</h3><p>For established metabolic disease, beyond weight loss.</p><p class="pcard-k">Best for</p><ul><li>Insulin resistance or pre-diabetes</li><li>Fatty liver (NAFLD)</li><li>"Normal" BMI with poor markers</li></ul></div>
         <a class="pcard-cta" href="https://www.alivtherapy.in/therapy/speciality-protocols/advanced-metabolic-reset" target="_blank" rel="noopener">View programme <span aria-hidden="true">&rarr;</span></a>
       </article>
+    </div>
+    <div class="lead-box" id="lead-checks">
+      <h3>Book your checks.</h3>
+      <p class="lead-sub">Body composition, thyroid and insulin resistance, reviewed by a doctor, before any plan.</p>
+      <form class="lead-form mini" method="post" novalidate>
+        <input type="hidden" name="source" value="lp-weight-management">
+        <input type="hidden" name="form_position" value="checks">
+        <input type="hidden" name="interest" value="Booking the checks">
+        <div class="mini-row">
+          <label><span class="sr">Name</span><input name="name" type="text" autocomplete="name" placeholder="Your name" required maxlength="80"></label>
+          <label><span class="sr">Phone</span><input name="phone" type="tel" autocomplete="tel" inputmode="numeric" placeholder="10-digit phone" required maxlength="10"></label>
+          <label><span class="sr">City</span><select name="city"><option>Pune</option><option>Mumbai</option><option>Other</option></select></label>
+          <button class="btn" type="submit">Book a consultation</button>
+        </div>
+        <div class="alert" hidden></div>
+        <p class="fine-sm">Reviewed by a doctor first. A reply within one working day.</p>
+      </form>
     </div>
   </section>
 
@@ -1520,8 +1550,9 @@ body.chat-open .chat{transform:none;visibility:visible;transition:transform .3s 
         </div>
         <div>
           <!-- BACKEND: posts to this page like /lp-nad-plus/. Wire to the same handler. -->
-          <form method="post" id="enquiryForm" novalidate>
+          <form method="post" id="enquiryForm" class="lead-form" novalidate>
             <input type="hidden" name="source" value="lp-weight-management">
+            <input type="hidden" name="form_position" value="main">
             <input type="hidden" name="chat_summary" id="chatSummary" value="">
             <p class="chat-added" id="chatNote" hidden>Your answers from the chat are attached. Just add your name and number.</p>
             <label for="n">Name</label>
@@ -1557,6 +1588,31 @@ body.chat-open .chat{transform:none;visibility:visible;transition:transform .3s 
         </div>
       </div>
     </div>
+
+    <div class="visit" id="visit">
+      <div class="visit-map"><iframe id="mapFrame" title="Map to the ALIV clinic" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        src="https://maps.google.com/maps?q=ALIV+Regenerative+Wellness,+Kumar+Business+Centre,+Bund+Garden+Road,+Pune+411001&z=16&output=embed" data-pune="https://maps.google.com/maps?q=ALIV+Regenerative+Wellness,+Kumar+Business+Centre,+Bund+Garden+Road,+Pune+411001&z=16&output=embed"
+        data-mumbai="https://maps.google.com/maps?q=ALIV+Regenerative+Wellness+Linking+Road+Mumbai&z=15&output=embed"></iframe></div>
+      <div class="visit-info">
+        <span class="eyebrow">Visit us</span>
+        <div class="gal-tabs" role="tablist" aria-label="Choose a clinic">
+          <button type="button" role="tab" aria-selected="true" data-clinic="pune">Pune</button>
+          <button type="button" role="tab" aria-selected="false" data-clinic="mumbai">Mumbai</button>
+        </div>
+        <div class="clinic" data-clinic="pune">
+          <h3>ALIV Regenerative Wellness, Pune</h3>
+          <p>603/604, Kumar Business Centre,<br>Bund Garden Road, Pune 411001</p>
+          <p><a href="tel:+917719988811">+91 77199 88811</a></p>
+          <a class="dir" href="https://www.google.com/maps/search/?api=1&query=ALIV+Regenerative+Wellness,+Kumar+Business+Centre,+Bund+Garden+Road,+Pune+411001" target="_blank" rel="noopener">Get directions &rarr;</a>
+        </div>
+        <div class="clinic" data-clinic="mumbai" hidden>
+          <h3>ALIV Regenerative Wellness, Mumbai</h3>
+          <p>Linking Road, Mumbai<br><span class="note">Full address to be added</span></p>
+          <p><a href="tel:+917719988811">+91 77199 88811</a></p>
+          <a class="dir" href="https://www.google.com/maps/search/?api=1&query=ALIV+Regenerative+Wellness+Linking+Road+Mumbai" target="_blank" rel="noopener">Get directions &rarr;</a>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- ========================== 12. REFERENCES ========================== -->
@@ -1568,6 +1624,7 @@ body.chat-open .chat{transform:none;visibility:visible;transition:transform .3s 
         <p class="note">Numbered to match the markers in the text.</p>
       </div>
       <div>
+        <details class="refs-box" id="refsBox"><summary>See the 7 studies</summary>
         <ol class="refs">
           <li>WHO Expert Consultation. Appropriate body-mass index for Asian populations and its implications for policy and intervention strategies. <em>Lancet</em> 2004;363(9403):157–63. <a href="https://pubmed.ncbi.nlm.nih.gov/14726171/" target="_blank" rel="noopener">View on PubMed</a><span class="who">Expert consultation and review.</span></li>
           <li>Yajnik CS, Yudkin JS. The Y-Y paradox. <em>Lancet</em> 2004;363(9403):163. <a href="https://pubmed.ncbi.nlm.nih.gov/14726172/" target="_blank" rel="noopener">View on PubMed</a><span class="who">Single comparison of two men; illustrative, not a population study.</span></li>
@@ -1577,6 +1634,7 @@ body.chat-open .chat{transform:none;visibility:visible;transition:transform .3s 
           <li>Jastreboff AM, et al. Tirzepatide once weekly for the treatment of obesity. <em>N Engl J Med</em> 2022;387(3):205–16. <a href="https://pubmed.ncbi.nlm.nih.gov/35658024/" target="_blank" rel="noopener">View on PubMed</a><span class="who">Randomised, double-blind, placebo-controlled trial (SURMOUNT-1).</span></li>
           <li>Wilding JPH, et al. Weight regain and cardiometabolic effects after withdrawal of semaglutide: the STEP 1 trial extension. <em>Diabetes Obes Metab</em> 2022;24(8):1553–64. <a href="https://pubmed.ncbi.nlm.nih.gov/35441470/" target="_blank" rel="noopener">View on PubMed</a><span class="who">Off-treatment follow-up of a randomised trial.</span></li>
         </ol>
+        </details>
         <!-- TODO: fill before going live -->
         <p class="review">Medically reviewed by [DOCTOR NAME, QUALIFICATION] · Last reviewed [DATE]</p>
       </div>
@@ -1594,21 +1652,21 @@ body.chat-open .chat{transform:none;visibility:visible;transition:transform .3s 
         <a class="btn" href="#book" style="margin-top:18px">Book a Consultation</a>
       </div>
       <div class="cols">
-        <div><h4>Explore</h4><a href="#why-stalls">Why weight loss stalls</a><a href="#explored">What works</a><a href="#aliv">About ALIV</a><a href="#book">Book a consultation</a></div>
+        <div><h4>Explore</h4><a href="#why-stalls">Why weight loss stalls</a><a href="#routes">The approach</a><a href="#aliv">About ALIV</a><a href="#book">Book a consultation</a></div>
         <div><h4>Contact</h4><a href="tel:+917719988811">+91 77199 88811</a><a href="https://wa.me/917719988811" target="_blank" rel="noopener">WhatsApp</a></div>
         <div><h4>Clinics</h4><a href="https://www.google.com/maps/search/?api=1&query=ALIV+Regenerative+Wellness+Koregaon+Park+Pune" target="_blank" rel="noopener">Koregaon Park, Pune</a><a href="https://www.google.com/maps/search/?api=1&query=ALIV+Regenerative+Wellness+Linking+Road+Mumbai" target="_blank" rel="noopener">Linking Road, Mumbai</a></div>
       </div>
     </div>
     <p style="font-size:.84rem;color:var(--neutral-700);margin-top:30px">A doctor-led regenerative wellness and longevity practice offering doctor-led weight management at Koregaon Park, Pune and Linking Road, Mumbai.</p>
     <div class="legal"><strong>Disclaimer.</strong> The information on this page is for educational purposes only and is not a substitute for medical advice, diagnosis or treatment. Prescription medicines are only considered after a medical assessment and are not available on request. Individual results vary and no outcome is guaranteed.</div>
-    <p class="ver">Weight management page · v0.9</p>
+    <p class="ver">Weight management page · v0.10</p>
   </div>
 </footer>
 
 <!-- Weight management chat assistant (guided, answers from this page; AI backend can plug in later) -->
 <button class="chat-fab" id="chatFab" type="button" aria-controls="chat" aria-expanded="false">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg>
-  Ask about weight
+  <span class="chat-fab-t">Ask about weight</span>
 </button>
 <section class="chat" id="chat" role="dialog" aria-modal="false" aria-label="Chat with the ALIV team about weight management" aria-hidden="true">
   <div class="chat-h">
@@ -1625,12 +1683,26 @@ body.chat-open .chat{transform:none;visibility:visible;transition:transform .3s 
   </form>
 </section>
 
-<div class="sticky" id="sticky">
-  <div class="sticky-in">
-    <div class="meta">Doctor-led<br>Pune &amp; Mumbai</div>
-    <a class="btn" href="#book">Book a Consultation</a>
-  </div>
-</div>
+<!-- Floating "Book a consultation" (appears from the About ALIV section) opens the quick form -->
+<button class="fab-book" id="fabBook" type="button" data-open-form aria-haspopup="dialog">Book a consultation</button>
+<dialog class="lead-modal" id="leadModal" aria-labelledby="leadModalH">
+  <button class="lm-x" type="button" aria-label="Close" data-close-form>&times;</button>
+  <h2 id="leadModalH">Book a consultation</h2>
+  <p class="lead-sub">A doctor reviews it first. A reply within one working day.</p>
+  <form class="lead-form mini stack" method="post" novalidate>
+    <input type="hidden" name="source" value="lp-weight-management">
+    <input type="hidden" name="form_position" value="floating">
+    <label>Name<input name="name" type="text" autocomplete="name" required maxlength="80"></label>
+    <label>Phone<input name="phone" type="tel" autocomplete="tel" inputmode="numeric" required maxlength="10" placeholder="10-digit phone"></label>
+    <label>City<select name="city"><option>Pune</option><option>Mumbai</option><option>Other</option></select></label>
+    <label>Area of interest<select name="interest">
+      <option>Weight that won't shift despite effort</option><option>Weight that keeps coming back</option><option>PCOS or hormones</option>
+      <option>Blood sugar or insulin resistance</option><option>Weight after pregnancy or menopause</option><option>Losing fat, keeping muscle</option>
+      <option>Exploring medical options</option><option>Not sure yet, help me understand</option></select></label>
+    <div class="alert" hidden></div>
+    <button class="btn" type="submit">Book a consultation</button>
+  </form>
+</dialog>
 
 <script>
 /* --- hero loop: add encoded files to enable; falls back to the still image --- */
@@ -1672,7 +1744,7 @@ if('IntersectionObserver' in window){
 
 /* --- reading bar, sticky CTA, chat placement --- */
 (function(){
-  var body=document.body,bar=document.getElementById('readBar'),st=document.getElementById('sticky'),
+  var body=document.body,bar=document.getElementById('readBar'),st=document.getElementById('fabBook'),
       aliv=document.getElementById('aliv'),hero=document.querySelector('.hero'),ticking=false;
   function update(){
     ticking=false;
@@ -1721,6 +1793,7 @@ if('IntersectionObserver' in window){
       if(n<=5) tip+=' Treatment multiplies effort, so this comes first.';
     }
     out.innerHTML='<b>'+head+'</b>'+tip; setMood(mood);
+    var ctx=document.getElementById('readyCtx'); if(ctx) ctx.value=n+' of 8; missing: '+cbs.filter(function(c){return !c.checked}).map(function(c){return c.parentNode.textContent.trim()}).join('; ');
   }
   cbs.forEach(function(c){c.addEventListener('change',upd)});
   /* switching guides: the man walks out to the left and the woman walks in from the right (and back again) */
@@ -1743,7 +1816,7 @@ if('IntersectionObserver' in window){
 
 /* --- clinic gallery tabs --- */
 (function(){
-  var tabs=[].slice.call(document.querySelectorAll('.gal-tabs [role="tab"]'));
+  var tabs=[].slice.call(document.querySelectorAll('.gallery .gal-tabs [role="tab"]'));
   tabs.forEach(function(t){ t.addEventListener('click',function(){
     tabs.forEach(function(o){ var on=o===t; o.setAttribute('aria-selected',on?'true':'false');
       document.getElementById('gal-'+o.dataset.city).hidden=!on; });
@@ -2049,21 +2122,61 @@ if('IntersectionObserver' in window){
   els.forEach(function(el){o.observe(el)});
 })();
 
-/* --- enquiry form: digits-only phone + simple validation --- */
+/* --- all lead forms: digits-only phone, validation, tracking --- */
 (function(){
-  var f=document.getElementById('enquiryForm'), ph=document.getElementById('ph'), err=document.getElementById('formErr');
-  if(!f) return;
-  ['input','keyup','blur','paste','drop'].forEach(function(ev){
-    ph.addEventListener(ev,function(){ var c=this.value.replace(/\D/g,'').slice(0,10); if(this.value!==c) this.value=c; });
+  [].slice.call(document.querySelectorAll('form.lead-form')).forEach(function(f){
+    var ph=f.querySelector('[name=phone]'), n=f.querySelector('[name=name]'), err=f.querySelector('.alert'),
+        pos=(f.querySelector('[name=form_position]')||{}).value||'form';
+    ['input','keyup','blur','paste','drop'].forEach(function(ev){
+      ph.addEventListener(ev,function(){ var c=this.value.replace(/\D/g,'').slice(0,10); if(this.value!==c) this.value=c; });
+    });
+    f.addEventListener('submit',function(e){
+      var msgs=[]; [n,ph].forEach(function(el){el.classList.remove('is-err')});
+      if(!n.value.trim()){msgs.push('Please enter your name.');n.classList.add('is-err');}
+      if(!/^[0-9]{10}$/.test(ph.value)){msgs.push('Please enter a 10-digit phone number.');ph.classList.add('is-err');}
+      if(msgs.length){ e.preventDefault(); err.innerHTML='<strong>Almost there.</strong> '+msgs.join(' '); err.hidden=false; err.scrollIntoView({block:'center'}); return; }
+      try{ if(window.fbq) fbq('track','Lead',{form_position:pos}); if(window.gtag) gtag('event','lead_submit',{form_position:pos}); }catch(x){}
+    });
   });
-  f.addEventListener('submit',function(e){
-    var n=document.getElementById('n'), msgs=[];
-    [n,ph].forEach(function(el){el.classList.remove('is-err')});
-    if(!n.value.trim()){msgs.push('Please enter your name.');n.classList.add('is-err');}
-    if(!/^[0-9]{10}$/.test(ph.value)){msgs.push('Please enter a 10-digit phone number.');ph.classList.add('is-err');}
-    if(msgs.length){ e.preventDefault(); err.innerHTML='<strong>Almost there.</strong> '+msgs.join(' '); err.hidden=false; err.scrollIntoView({block:'center'}); }
-    else if(window.fbq){ fbq('track','Lead'); }
+})();
+
+/* --- floating button opens the quick form --- */
+(function(){
+  var dlg=document.getElementById('leadModal'); if(!dlg) return;
+  function open(){ if(dlg.showModal) dlg.showModal(); else location.hash='#book'; try{ if(window.gtag) gtag('event','form_open',{form_position:'floating'}); }catch(x){} }
+  [].slice.call(document.querySelectorAll('[data-open-form]')).forEach(function(b){ b.addEventListener('click',open); });
+  dlg.querySelector('[data-close-form]').addEventListener('click',function(){ dlg.close(); });
+  dlg.addEventListener('click',function(e){ if(e.target===dlg) dlg.close(); });
+})();
+
+/* --- clinic map tabs --- */
+(function(){
+  var v=document.getElementById('visit'); if(!v) return; var fr=document.getElementById('mapFrame');
+  [].slice.call(v.querySelectorAll('[role=tab]')).forEach(function(t){ t.addEventListener('click',function(){
+    var c=t.dataset.clinic;
+    v.querySelectorAll('[role=tab]').forEach(function(o){o.setAttribute('aria-selected',o===t?'true':'false')});
+    v.querySelectorAll('.clinic').forEach(function(o){o.hidden=o.dataset.clinic!==c});
+    fr.src=fr.dataset[c];
+  });});
+})();
+
+/* --- pre-consultation video: plays once VIDEO_SRC is set --- */
+(function(){
+  var VIDEO_SRC='', VIDEO_POSTER='';   /* e.g. 'assets/wm-preconsult.mp4', 'img/video-poster.webp' */
+  var fig=document.getElementById('preVid'); if(!fig) return; var btn=fig.querySelector('.vid-frame');
+  if(VIDEO_POSTER) btn.querySelector('img').src=VIDEO_POSTER;
+  if(!VIDEO_SRC){ btn.disabled=true; btn.style.cursor='default'; return; }
+  fig.querySelector('.vid-soon').remove();
+  btn.addEventListener('click',function(){
+    var v=document.createElement('video'); v.src=VIDEO_SRC; v.controls=true; v.autoplay=true; v.playsInline=true; if(VIDEO_POSTER) v.poster=VIDEO_POSTER;
+    btn.replaceWith(v); try{ if(window.gtag) gtag('event','video_play'); }catch(x){}
   });
+})();
+
+/* --- citation links open the collapsed reference list --- */
+(function(){
+  var box=document.getElementById('refsBox'); if(!box) return;
+  [].slice.call(document.querySelectorAll('.cite')).forEach(function(a){ a.addEventListener('click',function(){ box.open=true; }); });
 })();
 </script>
 </body>
