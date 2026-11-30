@@ -10,7 +10,7 @@
   blue #1257A8 = links only. Fonts: Avenir Heavy (display), Gordita (body).
 - Tracking IDs reused on every LP: Clarity uxteeaz5rs, Google Ads AW-11058315015, Meta Pixel 429598552784651.
 - Pages: `lp-weight-management/` (mobile-first, desktop two-column layer at 960px+).
-  Current version: v0.12. Preview build: `preview/lp-weight-management-v0.11-preview.html`.
+  Current version: v0.12. Preview build: `preview/lp-weight-management-v0.12-preview.html` (single file, tracking stripped, assets inlined).
   Gallery: slideshow + thumbnail strip (img/gallery, 1400x933 + 240x160), Pune 8 + Mumbai 8 photos, data in GALLERY_DATA.
   v0.12 (from srtacademia.com review): dark credentials band after the hero (Dr Sunita: RCOG Hon Fellow 2025, ISAR
   President 2026-28, FOGSI 63rd President 2025; Dr Rajesh: 35+ yrs, Pune's first liver transplant surgeon, King's
