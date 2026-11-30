@@ -225,6 +225,8 @@
   "amateurish"). Full plan, prompts, specs and backup models: reference/nad-image-plan.md. Primary FLUX + Kontext;
   backups Qwen-Image(-Edit), HiDream-I1, SD3.5/SDXL+ControlNet, Gemini image / Imagen 4, gpt-image-1; video Wan 2.2.
   Ask Rish whether RunPod runs ComfyUI or a FLUX endpoint, and which FLUX version (licence).
+  RUN SHEET at the bottom of the plan: A 3D source stills -> B image-to-3D (Hunyuan3D-2/TRELLIS) GLBs -> C scene stills
+  -> D Wan loops -> E hero. Hand-off via a Google Drive folder (3d-sources/, models/, stills/, loops/, hero/).
 - Rish's knowledge base is in Obsidian on his Mac. Not reachable yet (Remote Control from cloud showed no folders,
   Nov 30). Options: run session on the Mac in ~/ALIV, or copy vault to Google Drive / GitHub (Obsidian Git).
 - Forms post to the page itself: works only when hosted on alivtherapy.in beside the /lp-nad-plus/ form handler.

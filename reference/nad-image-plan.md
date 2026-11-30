@@ -131,3 +131,41 @@ Video: "glowing particles drift toward the immune cell and are broken apart at i
 - A doctor confirms each still is biologically plausible (no invented organelles).
 - Same colour grading across all 9 so the zoom transitions feel continuous.
 - Export: stills 1600 + 900 px WebP; loops 720p H.264/WebM, under 1.5 MB each, muted, playsinline.
+
+---
+
+## RUN SHEET (start here when RunPod is up)
+
+Order: A. 3D source stills -> B. image-to-3D models -> C. scene stills -> D. scene loops -> E. hero.
+Settings for every still: FLUX.1 (Pro/dev), 1536x1024 (or 1024x1024 for 3D sources), 28-35 steps, guidance 3-3.5,
+then 2x upscale. Save as PNG. Keep the seed of every keeper and write it in the file name (e.g. `mito_s1234.png`).
+Colour grade target for all: deep teal/midnight background, warm orange mitochondria, cyan highlights.
+
+### A. Source stills for 3D models (one object, centred, plain background: image-to-3D needs this)
+Shared suffix: "isolated single object, centred, full object in frame, soft even studio lighting, plain neutral
+dark grey background, no shadows on background, photoreal scientific 3D render, high detail surface texture, no text"
+1. Mitochondrion: "a single mitochondrion, smooth translucent outer membrane, inner membrane folded into cristae
+   visible through a cut-away window on one side, warm orange-red tissue colour" + suffix
+2. Cell nucleus: "a human cell nucleus, double nuclear membrane with nuclear pores, slightly textured surface,
+   one bright nucleolus visible through a cut-away, soft blue colour" + suffix
+3. Whole cell cut-away: "a human cell cut in half to show the inside, nucleus in the centre, mitochondria, rough
+   endoplasmic reticulum, small vesicles, translucent membrane, teal and orange colours" + suffix
+4. DNA segment: "a short DNA double helix segment, glossy, base pairs visible, cyan colour" + suffix
+5. Immune cell: "a macrophage immune cell, round body with ruffled membrane and short projections, pale green" + suffix
+6. Senescent cell: "a large flattened ageing cell, irregular outline, dull grey colour, enlarged nucleus" + suffix
+7. Lysosome: "a small round lysosome vesicle, glossy translucent amber membrane" + suffix
+8. ATP synthase: "ATP synthase protein complex, membrane-embedded stalk with a rotating head, scientific
+   molecular render, orange and cream" + suffix
+
+### B. Image-to-3D (each still from A -> one GLB)
+Model: Hunyuan3D-2 (shape + texture) on RunPod/ComfyUI. Backups: TRELLIS, then Tripo / Meshy (paid API).
+Export: GLB, textured, ~20-50k triangles each (decimate if bigger), textures 1024 px (2048 for the whole cell).
+I will compress (Draco/Meshopt + KTX2) and wire them in; send the raw GLBs.
+
+### C. Scene stills = section "Cell explorer" above (0. Overview + 1-8), shared style suffix.
+### D. Scene loops = the "Video" line under each of 0-8. Wan 2.2 image-to-video, 5 s, 16-24 fps, 720p, loopable.
+### E. Hero = image 1 in "Images to make" (glowing mitochondria, empty left side for the headline).
+
+### Hand-off
+Put everything in one Google Drive folder, e.g. "NAD LP assets / RunPod <date>", with subfolders
+`3d-sources/`, `models/`, `stills/`, `loops/`, `hero/`. Tell me the folder name and I'll pull, check and build.
