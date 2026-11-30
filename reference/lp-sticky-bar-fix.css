@@ -1,0 +1,34 @@
+/* ===== Mobile sticky bar fix (Call / Whatsapp / Book a Consultation) =====
+   Problem: the 3 Bootstrap col-4 columns are equal, so "Book a Consultation"
+   wraps to two lines and that button is taller than the other two.
+   Fix: one row, equal heights, labels on one line, Book gets a little more width.
+   Append this to the end of lp/css/style.css. */
+@media (max-width: 575.98px) {
+  .cta-btn .sticky-button-container {
+    display: flex;
+    flex-wrap: nowrap;
+    margin: 0;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .cta-btn .sticky-button-container > div {
+    flex: 1 1 0;
+    width: auto;
+    max-width: none;
+    padding: 0 !important;
+    display: flex;
+  }
+  .cta-btn .sticky-button-container > div:last-child {
+    flex-grow: 1.5;
+  }
+  .cta-btn .sticky-button-container .btn-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 56px;
+    padding: 12px 6px;
+    font-size: clamp(13px, 3.9vw, 15px);
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+}
