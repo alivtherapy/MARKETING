@@ -66,7 +66,13 @@
   -> Rishi brand film (Drive C9914.MP4: "symptom, painkiller, comes back... root cause") -> 4 pillars + Listen.
   Plan. Review. -> trust (reused) -> 3-field form (hidden loop/pillar/ad) + WhatsApp + 3 FAQs.
   Pixel: Lead on submit, ViewContent per loop. Meta rule: never address the person's health ("Are you tired?").
-  Awaiting Rish's feedback.
+- BUILT v0.1: landing-pages/lp-break-the-loop/ (preview: preview/lp-break-the-loop-preview.html). Builder script
+  lifts CSS/JS/gallery/team/press/footer from the weight page. Loop copy is ours (not Niket's carousels yet),
+  7 PubMed-verified refs (Anderson 2001, Drake 2013, Mantantzis 2019, Prather 2015, Reimer 2009, Klein 2015,
+  Oyetakin-White 2015). Ad links: ?loop=crash-diet|caffeine|energy|immunity|antacid|bloating|weekend-detox|serum,
+  ?pillar=weight|energy|gut|liver|skin, plus utm_source/utm_campaign/utm_content -> hidden fields.
+  Film slot: set FILM_SRC/FILM_POSTER (Rishi brand film). Immunity sits under Energy. WhatsApp +91 77199 88811.
+  First load ~79 KB over the network on phones.
 
 ## Brand facts (from alivtherapy.in, Nov 2026)
 - Homepage: "Pioneering Regenerative Medicine & Longevity Since 2016" (therapy pages say "since 2015": unresolved).
