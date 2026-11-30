@@ -81,6 +81,14 @@
   Film slot: set FILM_SRC/FILM_POSTER (Rishi brand film). Immunity sits under Energy. WhatsApp +91 77199 88811.
   First load ~79 KB over the network on phones.
 
+## NAD+ LP (planned, Nov 30)
+- Wireframe: preview/wireframe-nad.html. Weight-page system + live /lp-nad-plus/ content (evidence-by-use cards,
+  routes oral NMN vs injectable, salvage-pathway answer, safety, FAQ kept). Changes: hero problem-only (drop Book
+  button + "Koregaon Park"), 8 NAD+ jobs as icon cards, research charts, routes merged into 4-pillar pyramid
+  (Prevent = oral maintain, Pilot = injectable), "Stop the drain" base + drain check, doctors tied to NAD+ uses,
+  Prerna NAD+ story as proof, What-we-check band (no NAD+ test in India), Listen. Plan. Review., walk-away form.
+  Awaiting: channel (Google/Meta), ALIV's pre-NAD+ blood panel, Prerna consent/quote.
+
 ## Brand facts (from alivtherapy.in, Nov 2026)
 - Homepage: "Pioneering Regenerative Medicine & Longevity Since 2016" (therapy pages say "since 2015": unresolved).
 - Panel (about-us): Rishi Tandulwadkar (Founder & CEO), Dr Rajesh Tandulwadkar (Gastro Surgeon & Liver Expert),
