@@ -718,6 +718,36 @@ footer h2{color:var(--green-700)}
 .cx-card .tier{margin-top:10px}
 @media(min-width:960px){.cxz{grid-template-columns:1.3fr 1fr;align-items:center;gap:32px}}
 @media (prefers-reduced-motion:reduce){.cxz-cam{transition:none}.cxz.zoom .cxz-cam{transform:none;filter:none}}
+
+/* ===== v1.5: softer palette, 8-benefit wheel, symptom check ===== */
+:root{--midnight:#0F3836;--deep:#134440;--teal-900:#185550;--glow:#93DCD2;--glow-soft:rgba(147,220,210,.14);--ink-soft:#BFD9D3;--mito:#E9A27E;--mito-soft:rgba(233,162,126,.16)}
+body{color:#EEF6F3}
+.ambient{opacity:.55}
+.ambient i{opacity:.5}
+.bw{display:grid;gap:22px;align-items:center;margin-top:10px}
+.bw-svg{width:100%;max-width:520px;height:auto;display:block;margin:0 auto;overflow:visible}
+.bw-ring{fill:none;stroke:#CFE5E0;stroke-width:2;stroke-dasharray:3 7}
+.bw-spoke{stroke:#CFE5E0;stroke-width:2;fill:none;transition:stroke .4s}
+.bw-spoke.on{stroke:var(--teal-600);stroke-width:3.5;stroke-dasharray:6 8;animation:bwFlow 1.2s linear infinite}
+@keyframes bwFlow{to{stroke-dashoffset:-28}}
+.bw-core circle{fill:#E3F2EE;stroke:#B7D9D2;stroke-width:2}.bw-drop{fill:none;stroke:var(--teal-600);stroke-width:3}
+.bw-core text{font:700 15px var(--display);fill:var(--green-700)}
+.bw-node{cursor:pointer;outline:none}.bw-dot{fill:#fff;stroke:#CFE5E0;stroke-width:2;transition:fill .3s,stroke .3s}
+.bw-ic{stroke:var(--teal-600);fill:var(--teal-600);transition:stroke .3s}
+.bw-node.on .bw-dot,.bw-node:focus-visible .bw-dot{fill:var(--teal-600);stroke:var(--teal-600)}
+.bw-node.on .bw-ic{stroke:#fff;fill:#fff}
+.bw-lbl{font:700 13px var(--display);fill:#4F625D;transition:fill .3s}.bw-lbl.on{fill:var(--green-700)}
+.bw-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.bw-chips button{font:600 .86rem var(--display);border:1.5px solid #CFE5E0;background:#fff;color:#2E4A44;border-radius:999px;padding:8px 14px;cursor:pointer}
+.bw-chips button.on{background:var(--teal-600);border-color:var(--teal-600);color:#fff}
+.bw-card{background:#fff;border:1px solid #DCEBE7;border-radius:20px;padding:22px;min-height:190px;box-shadow:0 14px 40px rgba(4,48,28,.08)}
+.bw-card h3{font-family:var(--display);color:var(--green-700);margin:6px 0 8px;font-size:1.25rem}.bw-card p{color:var(--text);margin-bottom:12px}
+.bw-note{font-size:.85rem;color:#5A6B66;margin-top:12px}
+@media(min-width:960px){.bw{grid-template-columns:1.1fr 1fr;gap:40px}}
+@media(max-width:600px){.bw-lbl{display:none}.bw-wheel{overflow:hidden}.bw-svg{width:138%;max-width:none;margin:-4% 0 -4% -19%}}
+@media(prefers-reduced-motion:reduce){.bw-spoke.on{animation:none}}
+.team{grid-template-columns:repeat(2,1fr)}
+@media(min-width:960px){.team{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
@@ -733,7 +763,7 @@ footer h2{color:var(--green-700)}
     <span class="eyebrow">NAD+ therapy</span>
     <h1 style="margin-top:14px">Your cells run on a battery. <em>It's draining faster than it used to.</em></h1>
     <p class="lead">The 3 PM drop. Recovery that takes an extra day. A fog that sleep doesn't lift. Falling NAD+ is part of the reason.</p>
-    <div class="cta"><a class="ghost" href="#age">See where yours might be &darr;</a></div>
+    <div class="cta"><a class="ghost" href="#benefits">See what NAD+ is studied for &darr;</a></div>
   </div>
   <div class="mito-wrap" id="mitoWrap" style="--e:1">
     <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -753,7 +783,7 @@ footer h2{color:var(--green-700)}
 <!-- 2. WHAT NAD+ IS -->
 <section id="what">
   <div class="sec-h"><span class="eyebrow">The molecule</span><h2 style="margin-top:12px">What is NAD+?</h2>
-  <p>NAD+ is what your cells use to turn food into energy, repair DNA and handle stress. Every cell needs it. Levels fall with age: measured directly in human skin<a class="cite" href="#refs">1</a>, brain<a class="cite" href="#refs">2</a> and muscle<a class="cite" href="#refs">3</a>.</p></div>
+  <p>NAD+ gives your cells the power to turn fuel into energy, repair DNA and handle stress. Every cell needs it. Levels fall with age: measured directly in human skin<a class="cite" href="#refs">1</a>, brain<a class="cite" href="#refs">2</a> and muscle<a class="cite" href="#refs">3</a>.</p></div>
   <div class="split2">
     <div class="glass callout"><h3>What's changed is the rate.</h3><p>NAD+ isn't only lost to time. It gets spent by inflammation, broken sleep, sedentary weeks, ultra-processed food and the chemical load of city life. A decline that used to belong to your sixties is turning up twenty years early.</p></div>
     <div class="glass callout"><h3>The good news</h3><p>In older adults who trained regularly, muscle NAD+ was closer to that of young adults<a class="cite" href="#refs">3</a>. Twelve weeks of aerobic or strength training rebuilt the NAD+-making machinery in muscle, more so in people over 55<a class="cite" href="#refs">7</a>.</p><span class="rate">Habits move it. That's where we start.</span></div>
@@ -839,72 +869,16 @@ footer h2{color:var(--green-700)}
   </div>
 </section>
 <!-- 2. DRAG YOUR AGE -->
-<section id="age">
-  <span class="eyebrow">The decline</span>
-  <h2 style="margin-top:12px;max-width:640px">Drag to your age. See where the curve is heading.</h2>
-  <div class="glass age" style="margin-top:24px">
-    <div class="age-top">
-      <div class="age-num"><span id="ageN">35</span><small>YEARS</small></div>
-      <p class="age-msg" id="ageMsg"></p>
-    </div>
-    <svg class="chart" viewBox="0 0 640 220" role="img" aria-label="Illustrative curve: NAD+ falls steadily with age">
-      <defs><linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgba(95,242,223,.28)"/><stop offset="1" stop-color="rgba(95,242,223,0)"/></linearGradient></defs>
-      <g class="grid"><line x1="40" y1="30" x2="620" y2="30"/><line x1="40" y1="100" x2="620" y2="100"/><line x1="40" y1="170" x2="620" y2="170"/></g>
-      <path class="area" id="area"/><path class="curve" id="curve"/>
-      <line class="pin-line" id="pinLine" y1="20" y2="180"/>
-      <circle class="pin" id="pin" r="9"/>
-      <text class="lbl" x="40" y="205">20</text><text class="lbl" x="323" y="205">45</text><text class="lbl" x="598" y="205">75</text>
-      <text class="lbl" x="40" y="18">Higher NAD+</text><text class="lbl" x="530" y="18">Lower NAD+</text>
-    </svg>
-    <input type="range" id="ageR" min="20" max="75" value="35" aria-label="Your age">
-    <div class="age-foot"><span>Falls with age in human skin<a class="cite" href="#refs">1</a></span><span>Brain<a class="cite" href="#refs">2</a></span><span>Muscle<a class="cite" href="#refs">3</a></span>
-      <span style="color:var(--teal-300)">The curve shows the direction, not exact values for you.</span></div>
+<section id="benefits" class="light">
+  <div class="sec-h"><span class="eyebrow">8 benefits being studied</span><h2 style="margin-top:12px">One molecule. Eight areas of your health.</h2>
+  <p>Tap a benefit to see what the research says. Every one carries its evidence label, and none is a promise.</p></div>
+  <div class="bw" id="bw">
+    <div class="bw-wheel"><svg class="bw-svg" viewBox="-120 -20 640 440" role="img" aria-label="Eight areas NAD+ is studied for"><circle cx="200" cy="200" r="148" class="bw-ring"/><path class="bw-spoke" data-i="0" d="M200 200L200.0 52.0"/><path class="bw-spoke" data-i="1" d="M200 200L304.7 95.3"/><path class="bw-spoke" data-i="2" d="M200 200L348.0 200.0"/><path class="bw-spoke" data-i="3" d="M200 200L304.7 304.7"/><path class="bw-spoke" data-i="4" d="M200 200L200.0 348.0"/><path class="bw-spoke" data-i="5" d="M200 200L95.3 304.7"/><path class="bw-spoke" data-i="6" d="M200 200L52.0 200.0"/><path class="bw-spoke" data-i="7" d="M200 200L95.3 95.3"/><g class="bw-core"><circle cx="200" cy="200" r="62"/><path d="M200 160c14 18 24 30 24 42a24 24 0 0 1-48 0c0-12 10-24 24-42z" class="bw-drop"/><text x="200" y="210" text-anchor="middle">NAD+</text></g><g class="bw-node" data-i="0" transform="translate(200.0 52.0)" role="button" tabindex="0" aria-label="Cellular renewal"><circle class="bw-dot" r="30"/><g class="bw-ic"><circle r="11" fill="none" stroke-width="2.4"/><circle r="4"/><path d="M14 -14l3-3M-14 14l-3 3" stroke-width="2.4"/></g></g><text class="bw-lbl" data-i="0" x="200.0" y="8.0" text-anchor="middle">Cellular renewal</text><g class="bw-node" data-i="1" transform="translate(304.7 95.3)" role="button" tabindex="0" aria-label="Body clock"><circle class="bw-dot" r="30"/><g class="bw-ic"><circle r="12" fill="none" stroke-width="2.4"/><path d="M0 -7V0l5 4" fill="none" stroke-width="2.4"/></g></g><text class="bw-lbl" data-i="1" x="338.6" y="65.4" text-anchor="start">Body clock</text><g class="bw-node" data-i="2" transform="translate(348.0 200.0)" role="button" tabindex="0" aria-label="Healthy aging"><circle class="bw-dot" r="30"/><g class="bw-ic"><path d="M-8 -12h16M-8 12h16M-6 -12c0 8 12 8 12 12s-12 4-12 12M6 -12c0 8-12 8-12 12" fill="none" stroke-width="2.2"/></g></g><text class="bw-lbl" data-i="2" x="396.0" y="204.0" text-anchor="start">Healthy aging</text><g class="bw-node" data-i="3" transform="translate(304.7 304.7)" role="button" tabindex="0" aria-label="Focus and clarity"><circle class="bw-dot" r="30"/><g class="bw-ic"><path d="M-2 -12c-8 0-12 6-10 12-3 3-1 9 4 10 2 3 8 3 8-1V-12zM2 -12c8 0 12 6 10 12 3 3 1 9-4 10-2 3-8 3-8-1" fill="none" stroke-width="2.2"/></g></g><text class="bw-lbl" data-i="3" x="338.6" y="342.6" text-anchor="start">Focus and clarity</text><g class="bw-node" data-i="4" transform="translate(200.0 348.0)" role="button" tabindex="0" aria-label="Skin"><circle class="bw-dot" r="30"/><g class="bw-ic"><path d="M0 -13c6 8 9 12 9 17a9 9 0 0 1-18 0c0-5 3-9 9-17z" fill="none" stroke-width="2.4"/></g></g><text class="bw-lbl" data-i="4" x="200.0" y="400.0" text-anchor="middle">Skin</text><g class="bw-node" data-i="5" transform="translate(95.3 304.7)" role="button" tabindex="0" aria-label="Oxidative stress"><circle class="bw-dot" r="30"/><g class="bw-ic"><path d="M0 -13l10 4v6c0 8-5 13-10 15-5-2-10-7-10-15v-6z" fill="none" stroke-width="2.4"/></g></g><text class="bw-lbl" data-i="5" x="61.4" y="342.6" text-anchor="end">Oxidative stress</text><g class="bw-node" data-i="6" transform="translate(52.0 200.0)" role="button" tabindex="0" aria-label="Metabolic health"><circle class="bw-dot" r="30"/><g class="bw-ic"><path d="M0 -13c2 6 9 8 9 15a9 9 0 0 1-18 0c0-4 2-6 4-8 0 3 2 5 4 5-2-5 0-9 1-12z" fill="none" stroke-width="2.2"/></g></g><text class="bw-lbl" data-i="6" x="4.0" y="204.0" text-anchor="end">Metabolic health</text><g class="bw-node" data-i="7" transform="translate(95.3 95.3)" role="button" tabindex="0" aria-label="Mental health"><circle class="bw-dot" r="30"/><g class="bw-ic"><path d="M0 11s-11-7-11-14a6 6 0 0 1 11-3 6 6 0 0 1 11 3c0 7-11 14-11 14z" fill="none" stroke-width="2.4"/></g></g><text class="bw-lbl" data-i="7" x="61.4" y="65.4" text-anchor="end">Mental health</text></svg></div>
+    <div class="bw-side"><div class="bw-chips" role="group" aria-label="Benefits of NAD+"><button type="button" data-i="0">Cellular renewal</button><button type="button" data-i="1">Body clock</button><button type="button" data-i="2">Healthy aging</button><button type="button" data-i="3">Focus and clarity</button><button type="button" data-i="4">Skin</button><button type="button" data-i="5">Oxidative stress</button><button type="button" data-i="6">Metabolic health</button><button type="button" data-i="7">Mental health</button></div>
+      <div class="bw-card" aria-live="polite"><span class="tag-note" id="bwN">01 / 08</span><h3 id="bwT"></h3><p id="bwP"></p><span class="tier" id="bwE"></span></div>
+      <p class="bw-note">Most of this research is early. A doctor checks whether NAD+ fits you before anything starts.</p></div>
   </div>
 </section>
-
-
-<!-- 4. WHERE NAD+ IS EXPLORED -->
-<section id="explored">
-  <div class="sec-h"><span class="eyebrow">Where NAD+ is explored</span><h2 style="margin-top:12px">Every claim carries its evidence.</h2>
-  <p>What is established about the biology and what is proven about the therapy are two different things. Each area is labelled by how strong the human evidence is.</p></div>
-  <div class="uses"><details class="use"><summary><span class="tier t-strong">Strongest rationale</span><h3>Energy, fatigue and vitality</h3><p>NAD+ sits at the centre of mitochondrial energy production, so this is the honest starting point.</p><span class="more">Read more</span></summary><p class="use-more">Slower recovery, an energy level sleep doesn't restore, and that missing edge people call having lost their zest.</p></details><details class="use"><summary><span class="tier t-mixed">Mixed human results</span><h3>Cognition and focus</h3><p>Your brain uses about a fifth of your body's energy, which makes it sensitive to how well cells produce it.</p><span class="more">Read more</span></summary><p class="use-more">Some trials found no clear cognitive benefit. The biology is sound; the clinical picture is not settled, and we tell you that before you start.</p></details><details class="use"><summary><span class="tier t-early">Earliest evidence</span><h3>Mood, stress and resilience</h3><p>Chronic stress is metabolically expensive and draws on the same currency as everything else.</p><span class="more">Read more</span></summary><p class="use-more">We are not treating anxiety or depression here. What we can do is find out whether something physical is contributing. If what you need is a psychiatrist, we say so and refer.</p></details><details class="use"><summary><span class="tier t-mixed">Mixed human results</span><h3>Recovery and training load</h3><p>Small human trials of NAD+ precursors on aerobic capacity and recovery show mixed results.</p><span class="more">Read more</span></summary><p class="use-more">Where a signal shows up, it tends to be in people who were depleted to begin with. That's what bloodwork is for. It is not a substitute for training or sleep.</p></details><details class="use"><summary><span class="tier t-early">Mechanistic, long game</span><h3>Cellular repair and ageing pathways</h3><p>DNA repair, autophagy, senescence and the sirtuins: the systems studied in how bodies age.</p><span class="more">Read more</span></summary><p class="use-more">Measured in months, not weeks. Most of the evidence here is still mechanistic rather than clinical.</p></details><details class="use"><summary><span class="tier t-early">Early human research</span><h3>Reproductive ageing</h3><p>Ovarian NAD+ declines with age, and restoring it improves egg quality in animal models<a class="cite" href="#refs">5</a>.</p><span class="more">Read more</span></summary><p class="use-more">Early human work is under way. There is no evidence it raises AMH, and current human data does not support NAD+ for sperm parameters. It sits alongside fertility care, never in place of it.</p></details></div>
-</section>
-<!-- 3. SALVAGE PATHWAY (scientifically accurate, step by step) -->
-<section class="light" id="pathway">
-  <span class="eyebrow">"NAD+ can't enter a cell"</span>
-  <h2 style="margin-top:12px;max-width:680px">Correct, and incomplete. Your cells rebuild it inside.</h2>
-  <div class="path-grid">
-    <svg class="pw" viewBox="0 0 520 300" role="img" aria-label="NAD+ is broken into smaller parts outside the cell, carried in, and rebuilt inside">
-      <rect class="outside" x="0" y="0" width="260" height="300" rx="22"/>
-      <rect class="inside" x="260" y="0" width="260" height="300" rx="22"/>
-      <rect x="250" y="0" width="20" height="300" fill="#E2F2EE"/>
-      <path class="membrane" d="M260 10v280"/>
-      <rect class="gate" x="252" y="128" width="16" height="44" rx="8"/>
-      <text class="t" x="24" y="34">Outside the cell</text><text class="t" x="290" y="34">Inside the cell</text>
-      <g class="molbig"><g transform="translate(80 150)">
-        <circle class="mol" r="16"/><circle class="mol" cx="26" cy="-10" r="12"/><circle class="mol" cx="22" cy="16" r="11"/><circle class="mol" cx="-22" cy="12" r="10"/>
-        <text x="-14" y="44" class="ts">NAD+</text></g></g>
-      <g transform="translate(150 150)">
-        <g class="piece"><circle class="mol" r="9"/></g>
-        <g class="piece p2"><circle class="mol" cx="0" cy="-18" r="7"/></g>
-        <g class="piece p3"><circle class="mol" cx="0" cy="18" r="7"/></g>
-      </g>
-      <text x="120" y="246" class="ts">Broken into smaller parts</text>
-      <g transform="translate(410 150)">
-        <circle class="spark" r="40" fill="rgba(95,242,223,.35)"/>
-        <g class="rebuilt"><circle class="mol" r="16"/><circle class="mol" cx="26" cy="-10" r="12"/><circle class="mol" cx="22" cy="16" r="11"/><circle class="mol" cx="-22" cy="12" r="10"/></g>
-      </g>
-      <text x="360" y="246" class="ts">Rebuilt as NAD+</text>
-    </svg>
-    <div class="steps3">
-      <div class="st"><b>1</b><div><h3>Broken down outside</h3><p>The intact molecule doesn't cross the membrane. It doesn't need to.</p></div></div>
-      <div class="st"><b>2</b><div><h3>Carried in as smaller parts</h3><p>A built-in salvage pathway moves the pieces across.</p></div></div>
-      <div class="st"><b>3</b><div><h3>Rebuilt inside</h3><p>How efficiently you rebuild it differs between people. That's what your consultation looks at.</p></div></div>
-    </div>
-  </div>
-</section>
-
-<!-- 4. ORAL VS INJECTABLE (replaces the pyramid) -->
 <section id="routes">
   <span class="eyebrow">The routes</span>
   <h2 style="margin-top:12px">Oral or injectable. Not rivals: different phases.</h2>
@@ -938,16 +912,16 @@ footer h2{color:var(--green-700)}
     <div class="habit"><span class="k">Load</span><h3>Lower the spending</h3><p>Alcohol is broken down using NAD+, and long-term inflammation raises an enzyme that consumes it<a class="cite" href="#refs">4</a>. Less of both means less drain.</p></div>
   </div>
   <div class="dcheck" id="dcheck">
-    <div class="dmeter" id="dmeter" style="--h:0">
+    <div class="dmeter" id="dmeter" style="--h:1">
       <div class="dcell dcell-ai" aria-hidden="true"><img src="img/ai/cell-sick.webp" class="dc-sick" width="640" height="640" alt="" loading="lazy" decoding="async"><img src="img/ai/cell-mid.webp" class="dc-mid" width="640" height="640" alt="" loading="lazy" decoding="async"><img src="img/ai/cell-healthy.webp" class="dc-ok" width="640" height="640" alt="" loading="lazy" decoding="async"></div>
-      <b id="dScore">0 of 8</b><span class="d-state" id="dState">Running on empty</span><p id="dMsg">Tick what you already do, and watch the cell recover.</p></div>
-    <div class="dlist"><h3>What's draining you? A 30-second check</h3><label><input type="checkbox" data-i="0"> I sleep 7 to 8 hours, at about the same time each night</label><label><input type="checkbox" data-i="1"> I move for 30 minutes or more on most days</label><label><input type="checkbox" data-i="2"> I do some strength training each week</label><label><input type="checkbox" data-i="3"> I sit for less than 8 hours a day</label><label><input type="checkbox" data-i="4"> I rarely drink alcohol</label><label><input type="checkbox" data-i="5"> Most of my food isn't ultra-processed</label><label><input type="checkbox" data-i="6"> I get daylight in the morning</label><label><input type="checkbox" data-i="7"> My last bloodwork showed no raised inflammation</label></div>
+      <b id="dScore">0 of 8</b><span class="d-state" id="dState">Running well</span><p id="dMsg">Tick what you notice most weeks. These can have many causes; bloodwork shows what's behind yours.</p></div>
+    <div class="dlist"><h3>Tick your symptoms</h3><label><input type="checkbox" data-i="0"> An energy dip in the afternoon</label><label><input type="checkbox" data-i="1"> Brain fog, or trouble focusing</label><label><input type="checkbox" data-i="2"> Recovery after exercise takes longer than it used to</label><label><input type="checkbox" data-i="3"> Sleep that doesn't leave me rested</label><label><input type="checkbox" data-i="4"> Feeling low or flat more often</label><label><input type="checkbox" data-i="5"> Skin that looks tired or dull</label><label><input type="checkbox" data-i="6"> Getting run down or ill more often</label><label><input type="checkbox" data-i="7"> Feeling older than my age</label></div>
   </div>
   <details class="lead-box lead-fold" id="lead-drain">
-    <summary><span>Want a doctor to review your score?</span><b>Book a review &rarr;</b></summary>
+    <summary><span>Want a doctor to look at your symptoms?</span><b>Book a review &rarr;</b></summary>
     <p class="lead-sub">Your answers are attached, so the doctor starts where you are.</p>
     <form class="lead-form mini" method="post" novalidate>
-        <input type="hidden" name="source" value="lp-nad-plus"><input type="hidden" name="form_position" value="drain"><input type="hidden" name="interest" value="Drain check"><input type="hidden" name="readiness" id="drainCtx" value="">
+        <input type="hidden" name="source" value="lp-nad-plus"><input type="hidden" name="form_position" value="drain"><input type="hidden" name="interest" value="Symptom check"><input type="hidden" name="readiness" id="drainCtx" value="">
         <div class="mini-row">
           <label><span class="sr">Name</span><input name="name" type="text" autocomplete="name" placeholder="Your name" required maxlength="80"></label>
           <label><span class="sr">Phone</span><input name="phone" type="tel" autocomplete="tel" inputmode="numeric" placeholder="10-digit phone" required maxlength="10"></label>
@@ -1005,7 +979,7 @@ footer h2{color:var(--green-700)}
       <p class="gal-addr"><a href="https://www.google.com/maps/search/?api=1&query=ALIV+Regenerative+Wellness,+Kumar+Business+Centre,+Bund+Garden+Road,+Pune+411001" target="_blank" rel="noopener">Pune on Maps</a> · <a href="https://www.google.com/maps/search/?api=1&query=ALIV+Regenerative+Wellness,+K+L+Regalia,+Linking+Road,+Khar+West,+Mumbai+400052" target="_blank" rel="noopener">Mumbai on Maps</a></p>
     
   <h3 style="margin-top:30px;font-family:var(--display)">Our doctors</h3>
-  <div class="team"><figure class="member"><div class="ph"><img src="img/team/Dr-Sunita.webp" alt="Dr. Sunita Tandulwadkar" width="480" height="360" loading="lazy" decoding="async"></div><b>Dr. Sunita Tandulwadkar</b><span>Medical Director &amp; Founder</span><em class="wfor">Reproductive ageing</em></figure><figure class="member"><div class="ph"><img src="img/team/Dr-Rajesh.webp" alt="Dr. Rajesh Tandulwadkar" width="480" height="360" loading="lazy" decoding="async"></div><b>Dr. Rajesh Tandulwadkar</b><span>Medical Director</span><em class="wfor">Liver, gut and metabolism</em></figure><figure class="member"><div class="ph"><img src="img/team/rishi.webp" alt="Rishi Tandulwadkar" width="480" height="360" loading="lazy" decoding="async"></div><b>Rishi Tandulwadkar</b><span>Founder &amp; CEO</span><em class="wfor">Leads ALIV's test-first approach</em></figure><figure class="member"><div class="ph"><img src="img/team/Dr-Ramesh.webp" alt="Dr. Ramesh Bhonde" width="480" height="360" loading="lazy" decoding="async"></div><b>Dr. Ramesh Bhonde</b><span>Scientific Expert</span><em class="wfor">Cell biology and regenerative science</em></figure><figure class="member"><div class="ph"><img src="img/team/Dr-Samta.webp" alt="Dr. Samta Singhania" width="480" height="360" loading="lazy" decoding="async"></div><b>Dr. Samta Singhania</b><span>Obstetrician &amp; Gynaecologist</span><em class="wfor">Hormone and reproductive health</em></figure><figure class="member"><div class="ph"><img src="img/team/Dr-Sonali.webp" alt="Dr. Sonali Dhomane" width="480" height="360" loading="lazy" decoding="async"></div><b>Dr. Sonali Dhomane</b><span>Infertility Specialist</span><em class="wfor">Fertility care alongside NAD+</em></figure></div>
+  <div class="team"><figure class="member"><div class="ph"><img src="img/team/Dr-Sunita.webp" alt="Dr. Sunita Tandulwadkar" width="480" height="360" loading="lazy" decoding="async"></div><b>Dr. Sunita Tandulwadkar</b><span>Medical Director &amp; Founder</span><em class="wfor">Reproductive aging</em></figure><figure class="member"><div class="ph"><img src="img/team/Dr-Rajesh.webp" alt="Dr. Rajesh Tandulwadkar" width="480" height="360" loading="lazy" decoding="async"></div><b>Dr. Rajesh Tandulwadkar</b><span>Medical Director</span><em class="wfor">Liver, gut and metabolism</em></figure><figure class="member"><div class="ph"><img src="img/team/rishi.webp" alt="Rishi Tandulwadkar" width="480" height="360" loading="lazy" decoding="async"></div><b>Rishi Tandulwadkar</b><span>Founder &amp; CEO</span><em class="wfor">Leads ALIV's test-first approach</em></figure><figure class="member"><div class="ph"><img src="img/team/Dr-Samta.webp" alt="Dr. Samta Singhania" width="480" height="360" loading="lazy" decoding="async"></div><b>Dr. Samta Singhania</b><span>Obstetrician &amp; Gynaecologist</span><em class="wfor">Hormone and reproductive health</em></figure><figure class="member"><div class="ph"><img src="img/team/Dr-Sonali.webp" alt="Dr. Sonali Dhomane" width="480" height="360" loading="lazy" decoding="async"></div><b>Dr. Sonali Dhomane</b><span>Infertility Specialist</span><em class="wfor">Fertility care alongside NAD+</em></figure><figure class="member"><div class="ph"><img src="img/team/Dr-Labdhy.webp" alt="Dr. Labhdy Nirmal" width="480" height="360" loading="lazy" decoding="async"></div><b>Dr. Labhdy Nirmal</b><span>Head &amp; Neck Cancer Surgeon</span><em class="wfor">Thyroid and energy</em></figure><figure class="member"><div class="ph"><img src="img/team/Dr-Sattyasheel-Naik.webp" alt="Dr. Sattyasheel Naik" width="480" height="360" loading="lazy" decoding="async"></div><b>Dr. Sattyasheel Naik</b><span>Orthopaedic Surgeon</span><em class="wfor">Recovery, joints and training</em></figure></div>
   <!-- PROOF SLOT: Prerna's NAD+ story in her own words once consent is confirmed, e.g. "I wake up easier, I'm more focused." Labelled: individual experience. Remove hidden. -->
   <p class="proof" hidden></p>
   <div class="press">
@@ -1029,20 +1003,7 @@ footer h2{color:var(--green-700)}
     <div class="glass"><b>02</b><h3>Plan</h3><p>Your results set the route, dose and course length. NAD+ usually sits inside something broader built around the same goal.</p></div>
     <div class="glass"><b>03</b><h3>Review</h3><p>Courses are defined, not open-ended. No signal by the review point means the plan changes, not extends.</p></div>
   </div>
-  <div class="lead-box" style="padding:22px">
-    <h3 style="font-family:var(--display)">Book your consultation and checks.</h3>
-    <p class="lead-sub">Reviewed by a doctor before anything starts.</p>
-    <form class="lead-form mini" method="post" novalidate>
-        <input type="hidden" name="source" value="lp-nad-plus"><input type="hidden" name="form_position" value="checks"><input type="hidden" name="interest" value="Booking the checks">
-        <div class="mini-row">
-          <label><span class="sr">Name</span><input name="name" type="text" autocomplete="name" placeholder="Your name" required maxlength="80"></label>
-          <label><span class="sr">Phone</span><input name="phone" type="tel" autocomplete="tel" inputmode="numeric" placeholder="10-digit phone" required maxlength="10"></label>
-          <label><span class="sr">City</span><select name="city"><option>Pune</option><option>Mumbai</option><option>Other</option></select></label>
-          <button class="btn" type="submit">Book a consultation</button>
-        </div><div class="alert" hidden></div>
-        <p class="fine-sm">Reviewed by a doctor first. A reply within one working day.</p>
-      </form>
-  </div>
+  
 </section>
 
 <!-- 12. FAQ + FORM -->
@@ -1073,7 +1034,7 @@ footer h2{color:var(--green-700)}
         <label>Name<input name="name" type="text" autocomplete="name" required maxlength="80"></label>
         <label>Phone<input name="phone" type="tel" autocomplete="tel" inputmode="numeric" required maxlength="10" placeholder="10-digit phone"></label>
         <label>City<select name="city"><option>Pune</option><option>Mumbai</option><option>Other</option></select></label>
-        <label>Area of interest<select name="interest"><option>Energy that doesn't last the day</option><option>Focus and mental sharpness</option><option>Stress and resilience</option><option>Recovery and training</option><option>General ageing and long-term health</option><option>Reproductive health</option><option>Not sure yet, help me understand</option></select></label>
+        <label>Area of interest<select name="interest"><option>Energy that doesn't last the day</option><option>Focus and mental sharpness</option><option>Stress and resilience</option><option>Recovery and training</option><option>General aging and long-term health</option><option>Reproductive health</option><option>Not sure yet, help me understand</option></select></label>
         <div class="alert" hidden></div>
         <button class="btn" type="submit" style="margin-top:16px">Book a consultation</button>
       </form>
@@ -1084,7 +1045,7 @@ footer h2{color:var(--green-700)}
 </section>
 
 <section class="refs-sec" id="refs">
-  <details class="refs-box"><summary>The publications behind this page</summary><ol class="refs"><li>Massudi H, et al. Age-associated changes in oxidative stress and NAD+ metabolism in human tissue. <i>PLoS One. 2012;7(7):e42357. Human skin.</i> <a href="https://doi.org/10.1371/journal.pone.0042357" target="_blank" rel="noopener">doi:10.1371/journal.pone.0042357</a></li><li>Zhu XH, et al. In vivo NAD assay reveals the intracellular NAD contents and redox state in healthy human brain and their age dependences. <i>PNAS. 2015;112(9):2876-81. Human brain.</i> <a href="https://doi.org/10.1073/pnas.1417921112" target="_blank" rel="noopener">doi:10.1073/pnas.1417921112</a></li><li>Janssens GE, et al. Healthy aging and muscle function are positively associated with NAD+ abundance in humans. <i>Nat Aging. 2022;2(3):254-63. Human muscle.</i> <a href="https://doi.org/10.1038/s43587-022-00174-3" target="_blank" rel="noopener">doi:10.1038/s43587-022-00174-3</a></li><li>Camacho-Pereira J, et al. CD38 dictates age-related NAD decline and mitochondrial dysfunction through an SIRT3-dependent mechanism. <i>Cell Metab. 2016;23(6):1127-39. Preclinical: mouse and cell models.</i> <a href="https://doi.org/10.1016/j.cmet.2016.05.006" target="_blank" rel="noopener">doi:10.1016/j.cmet.2016.05.006</a></li><li>Bertoldo MJ, et al. NAD+ repletion rescues female fertility during reproductive aging. <i>Cell Rep. 2020;30(6):1670-81. Preclinical: animal model.</i> <a href="https://doi.org/10.1016/j.celrep.2020.01.058" target="_blank" rel="noopener">doi:10.1016/j.celrep.2020.01.058</a></li><li>Martens CR, et al. Chronic nicotinamide riboside supplementation is well-tolerated and elevates NAD+ in healthy middle-aged and older adults. <i>Nat Commun. 2018;9:1286. Randomised, placebo-controlled crossover trial.</i> <a href="https://doi.org/10.1038/s41467-018-03421-7" target="_blank" rel="noopener">doi:10.1038/s41467-018-03421-7</a></li><li>de Guia RM, et al. Aerobic and resistance exercise training reverses age-dependent decline in NAD+ salvage capacity in human skeletal muscle. <i>Physiol Rep. 2019;7(12):e14139. Human training study.</i> <a href="https://doi.org/10.14814/phy2.14139" target="_blank" rel="noopener">doi:10.14814/phy2.14139</a></li><li>Covarrubias AJ, Perrone R, Grozio A, Verdin E. NAD+ metabolism and its roles in cellular processes during ageing. <i>Nat Rev Mol Cell Biol. 2021;22(2):119-41. Review.</i> <a href="https://doi.org/10.1038/s41580-020-00313-x" target="_blank" rel="noopener">doi:10.1038/s41580-020-00313-x</a></li><li>Ramsey KM, et al. Circadian clock feedback cycle through NAMPT-mediated NAD+ biosynthesis. <i>Science. 2009;324(5927):651-4. Animal study (mice).</i> <a href="https://doi.org/10.1126/science.1171641" target="_blank" rel="noopener">doi:10.1126/science.1171641</a></li></ol></details>
+  <details class="refs-box"><summary>The publications behind this page</summary><ol class="refs"><li>Massudi H, et al. Age-associated changes in oxidative stress and NAD+ metabolism in human tissue. <i>PLoS One. 2012;7(7):e42357. Human skin.</i> <a href="https://doi.org/10.1371/journal.pone.0042357" target="_blank" rel="noopener">doi:10.1371/journal.pone.0042357</a></li><li>Zhu XH, et al. In vivo NAD assay reveals the intracellular NAD contents and redox state in healthy human brain and their age dependences. <i>PNAS. 2015;112(9):2876-81. Human brain.</i> <a href="https://doi.org/10.1073/pnas.1417921112" target="_blank" rel="noopener">doi:10.1073/pnas.1417921112</a></li><li>Janssens GE, et al. Healthy aging and muscle function are positively associated with NAD+ abundance in humans. <i>Nat Aging. 2022;2(3):254-63. Human muscle.</i> <a href="https://doi.org/10.1038/s43587-022-00174-3" target="_blank" rel="noopener">doi:10.1038/s43587-022-00174-3</a></li><li>Camacho-Pereira J, et al. CD38 dictates age-related NAD decline and mitochondrial dysfunction through an SIRT3-dependent mechanism. <i>Cell Metab. 2016;23(6):1127-39. Preclinical: mouse and cell models.</i> <a href="https://doi.org/10.1016/j.cmet.2016.05.006" target="_blank" rel="noopener">doi:10.1016/j.cmet.2016.05.006</a></li><li>Yoshino M, et al. Nicotinamide mononucleotide increases muscle insulin sensitivity in prediabetic women. <i>Science.</i> 2021;372(6547):1224-9. Randomised controlled trial. <a href="https://doi.org/10.1126/science.abe9985" target="_blank" rel="noopener">doi:10.1126/science.abe9985</a></li><li>Martens CR, et al. Chronic nicotinamide riboside supplementation is well-tolerated and elevates NAD+ in healthy middle-aged and older adults. <i>Nat Commun. 2018;9:1286. Randomised, placebo-controlled crossover trial.</i> <a href="https://doi.org/10.1038/s41467-018-03421-7" target="_blank" rel="noopener">doi:10.1038/s41467-018-03421-7</a></li><li>de Guia RM, et al. Aerobic and resistance exercise training reverses age-dependent decline in NAD+ salvage capacity in human skeletal muscle. <i>Physiol Rep. 2019;7(12):e14139. Human training study.</i> <a href="https://doi.org/10.14814/phy2.14139" target="_blank" rel="noopener">doi:10.14814/phy2.14139</a></li><li>Covarrubias AJ, Perrone R, Grozio A, Verdin E. NAD+ metabolism and its roles in cellular processes during ageing. <i>Nat Rev Mol Cell Biol. 2021;22(2):119-41. Review.</i> <a href="https://doi.org/10.1038/s41580-020-00313-x" target="_blank" rel="noopener">doi:10.1038/s41580-020-00313-x</a></li><li>Ramsey KM, et al. Circadian clock feedback cycle through NAMPT-mediated NAD+ biosynthesis. <i>Science. 2009;324(5927):651-4. Animal study (mice).</i> <a href="https://doi.org/10.1126/science.1171641" target="_blank" rel="noopener">doi:10.1126/science.1171641</a></li><li>Savitz J. The kynurenine pathway: a finger in every pie. <i>Mol Psychiatry.</i> 2020;25(1):131-47. Review, mostly preclinical. <a href="https://doi.org/10.1038/s41380-019-0414-4" target="_blank" rel="noopener">doi:10.1038/s41380-019-0414-4</a></li></ol></details>
   <p class="reviewed">Medically reviewed by [DOCTOR NAME, QUALIFICATION] · Last reviewed [DATE]</p>
 </section>
 </main>
@@ -1098,7 +1059,7 @@ footer h2{color:var(--green-700)}
         <a class="btn" href="#book" style="margin-top:18px">Book a Consultation</a>
       </div>
       <div class="cols">
-        <div><h4>Explore</h4><a href="#what">What NAD+ is</a><a href="#explored">Where it's explored</a><a href="#routes">Oral or injectable</a><a href="#aliv">About ALIV</a><a href="#book">Book a consultation</a></div>
+        <div><h4>Explore</h4><a href="#what">What NAD+ is</a><a href="#benefits">8 benefits</a><a href="#routes">Oral or injectable</a><a href="#aliv">About ALIV</a><a href="#book">Book a consultation</a></div>
         <div><h4>Contact</h4><a href="tel:+917719988811">+91 77199 88811</a><a href="https://wa.me/917719988811" target="_blank" rel="noopener">WhatsApp</a></div>
         <div><h4>Clinics</h4><a href="https://www.google.com/maps/search/?api=1&query=ALIV+Regenerative+Wellness,+Kumar+Business+Centre,+Bund+Garden+Road,+Pune+411001" target="_blank" rel="noopener">Bund Garden Road, Pune</a><a href="https://www.google.com/maps/search/?api=1&query=ALIV+Regenerative+Wellness,+K+L+Regalia,+Linking+Road,+Khar+West,+Mumbai+400052" target="_blank" rel="noopener">Linking Road, Mumbai</a></div>
       </div>
@@ -1119,7 +1080,7 @@ footer h2{color:var(--green-700)}
     <label>Name<input name="name" type="text" autocomplete="name" required maxlength="80"></label>
     <label>Phone<input name="phone" type="tel" autocomplete="tel" inputmode="numeric" required maxlength="10" placeholder="10-digit phone"></label>
     <label>City<select name="city"><option>Pune</option><option>Mumbai</option><option>Other</option></select></label>
-    <label>Area of interest<select name="interest"><option>Energy that doesn't last the day</option><option>Focus and mental sharpness</option><option>Stress and resilience</option><option>Recovery and training</option><option>General ageing and long-term health</option><option>Reproductive health</option><option>Not sure yet, help me understand</option></select></label>
+    <label>Area of interest<select name="interest"><option>Energy that doesn't last the day</option><option>Focus and mental sharpness</option><option>Stress and resilience</option><option>Recovery and training</option><option>General aging and long-term health</option><option>Reproductive health</option><option>Not sure yet, help me understand</option></select></label>
     <div class="alert" hidden></div>
     <button class="btn" type="submit" style="margin-top:16px">Book a consultation</button>
   </form>
@@ -1180,32 +1141,7 @@ footer h2{color:var(--green-700)}
   var CX3D_JS='./explorer/cell-explorer.js', CX3D_CSS='./explorer/cell-explorer.css';
   var o=new IntersectionObserver(function(e){ if(e[0].isIntersecting){ o.disconnect(); load(); } },{rootMargin:'800px 0px'}); o.observe(sec);
 })();
-/* salvage pathway steps */
-(function(){
-  var sv=document.getElementById('sv'); if(!sv) return; var bs=[].slice.call(sv.querySelectorAll('.sv-steps button')), n=1, t=null;
-  function set(k){ n=k; sv.dataset.s=k; bs.forEach(function(b){ b.classList.toggle('on',+b.dataset.s===k); }); }
-  bs.forEach(function(b){ b.addEventListener('click',function(){ clearInterval(t); t=-1; set(+b.dataset.s); }); }); set(1);
-  if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
-    var o=new IntersectionObserver(function(e){ if(e[0].isIntersecting && t===null){ t=setInterval(function(){ set(n%4+1); },4000); } else if(!e[0].isIntersecting && t>0){ clearInterval(t); t=null; } },{threshold:.4}); o.observe(sv); }
-})();
 
-/* drag your age: illustrative decline curve (direction only) */
-(function(){
-  var r=document.getElementById('ageR'), n=document.getElementById('ageN'), m=document.getElementById('ageMsg'),
-      curve=document.getElementById('curve'), area=document.getElementById('area'), pin=document.getElementById('pin'), pl=document.getElementById('pinLine');
-  function X(a){ return 40+(a-20)/55*580; } function Y(a){ var t=(a-20)/55; return 34+130*(0.15*t+0.85*t*t*0.9+0.1*t); }
-  var d=''; for(var a=20;a<=75;a++){ d+=(a===20?'M':'L')+X(a).toFixed(1)+' '+Y(a).toFixed(1); }
-  curve.setAttribute('d',d); area.setAttribute('d',d+'L620 180L40 180Z');
-  var M=[[30,'In your 20s, levels are near their highest. <b>The habits you build now</b> decide how fast they fall.'],
-         [40,'The fall is already under way. <b>Sleep, inflammation and long sitting days</b> spend NAD+ faster.'],
-         [50,'Studies in human skin, brain and muscle find <b>steadily lower NAD+</b> with each decade.'],
-         [60,'This is where many people notice it: <b>slower recovery, flatter energy.</b> Bloodwork shows what else is going on.'],
-         [99,'Levels are well below where they started. <b>A doctor-led plan</b> starts with what your results show.']];
-  function set(){ var a=+r.value; n.textContent=a; r.style.setProperty('--p',((a-20)/55*100)+'%');
-    pin.setAttribute('cx',X(a)); pin.setAttribute('cy',Y(a)); pl.setAttribute('x1',X(a)); pl.setAttribute('x2',X(a));
-    for(var i=0;i<M.length;i++){ if(a<M[i][0]){ m.innerHTML=M[i][1]; break; } } }
-  r.addEventListener('input',set); set();
-})();
 
 /* route bars fill when in view */
 (function(){ var b=document.getElementById('routesBox'); if(!('IntersectionObserver' in window)){ b.classList.add('in'); return; }
@@ -1284,15 +1220,14 @@ footer h2{color:var(--green-700)}
 /* drain check: the cell heals as you tick */
 (function(){
   var cbs=[].slice.call(document.querySelectorAll('#dcheck input')), box=document.getElementById('dmeter'), sc=document.getElementById('dScore'),
-      st=document.getElementById('dState'), msg=document.getElementById('dMsg'), ctx=document.getElementById('drainCtx'), ms=[].slice.call(document.querySelectorAll('#dmeter .dm'));
-  var TIPS=['Start with sleep: the same bedtime most nights.','Add movement: 30 minutes on most days.','Add strength training once or twice a week.','Break up long sitting with short walks.','Cut back on alcohol.','Swap one ultra-processed meal a day.','Get morning daylight.','Ask your doctor about an inflammation marker (hs-CRP).'];
-  function upd(){ var n=cbs.filter(function(c){return c.checked}).length, h=n/8, miss=cbs.filter(function(c){return !c.checked});
-    box.style.setProperty('--h',h.toFixed(3)); sc.textContent=n+' of 8'; box.classList.toggle('ok',n>=6);
-    ms.forEach(function(m,j){ m.classList.toggle('on', j < Math.round(1+h*4) && n>0); });
-    st.textContent = n===0?'Running on empty': n<3?'Struggling': n<6?'Recovering': n<8?'Nearly there':'Thriving';
-    msg.textContent = n===8?'Your base looks strong. Bloodwork shows what else is going on.':'Next: '+TIPS[+miss[0].dataset.i];
-    if(ctx) ctx.value=n+' of 8; missing: '+miss.map(function(c){return c.parentNode.textContent.trim()}).join('; ');
-    try{ if(window.gtag) gtag('event','drain_check',{score:n}); }catch(x){} }
+      st=document.getElementById('dState'), msg=document.getElementById('dMsg'), ctx=document.getElementById('drainCtx');
+  function upd(){ var on=cbs.filter(function(c){return c.checked}), n=on.length;
+    box.style.setProperty('--h',(1-n/8).toFixed(3)); sc.textContent=n+' of 8'; box.classList.toggle('ok',n<=2);
+    st.textContent = n===0?'Running well': n<=2?'A little drained': n<=5?'Running low':'Running on empty';
+    msg.textContent = n===0?'Tick what you notice most weeks. These can have many causes; bloodwork shows what\'s behind yours.'
+      : n<=2?'A few signs. Habits are the first place to look.':'Worth a check. A doctor and your bloodwork can show what\'s behind it.';
+    if(ctx) ctx.value=n+' of 8 symptoms: '+on.map(function(c){return c.parentNode.textContent.trim()}).join('; ');
+    try{ if(window.gtag) gtag('event','symptom_check',{score:n}); }catch(x){} }
   cbs.forEach(function(c){ c.addEventListener('change',upd); });
 })();
 /* floating button from About ALIV */
@@ -1301,6 +1236,27 @@ footer h2{color:var(--green-700)}
 /* citations open the reference list */
 (function(){ var box=document.querySelector('.refs-box'); [].slice.call(document.querySelectorAll('.cite')).forEach(function(a){ a.addEventListener('click',function(){ box.open=true; }); }); })();
 
+
+/* 8 benefits wheel: tap a node or chip; auto-tours until the visitor taps */
+(function(){
+  var box=document.getElementById('bw'); if(!box) return;
+  var D=[["renew", "Cellular renewal", "NAD+ powers the repair of DNA and the clean-up of worn-out parts inside cells. Most of what we know comes from lab and animal work.", "Early", "8"], ["clock", "Body clock", "NAD+ rises and falls on a daily rhythm and feeds back on the body's clock. Shown in mice; human work is still coming.", "Early", "9"], ["age", "Healthy aging", "NAD+ falls with age in human skin, brain and muscle. Whether topping it up prevents age-related conditions is not yet proven.", "Early", "1,2,3"], ["focus", "Focus and clarity", "Brain NAD+ is lower in older adults. Trials on memory and focus are small and early, so this is a question we test, not a promise.", "Early", "2"], ["skin", "Skin", "Skin NAD+ falls with age, alongside more oxidative damage. Effects on visible skin aging have not been proven in large trials.", "Early", "1"], ["shield", "Oxidative stress", "NAD+ helps cells manage the wear from oxidative stress, and its fall tracks with more damage in human tissue.", "Early", "1,8"], ["meta", "Metabolic health", "In a 10-week controlled trial, an NAD+ precursor improved how muscle responded to insulin in women with prediabetes.", "Mixed", "5"], ["mind", "Mental health", "Part of the body's NAD+ is made from tryptophan through a pathway linked to mood and inflammation. Research is mostly preclinical. NAD+ is not a treatment for depression.", "Early", "10"]], nodes=[].slice.call(box.querySelectorAll('.bw-node')), sp=[].slice.call(box.querySelectorAll('.bw-spoke')),
+      lb=[].slice.call(box.querySelectorAll('.bw-lbl')), ch=[].slice.call(box.querySelectorAll('.bw-chips button')),
+      N=document.getElementById('bwN'), T=document.getElementById('bwT'), P=document.getElementById('bwP'), E=document.getElementById('bwE'),
+      cls={Strong:'t-strong',Mixed:'t-mixed',Early:'t-early'}, cur=0, tm=null, calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function cites(c){ return c.split(',').map(function(n){return '<a class="cite" href="#refs">'+n+'</a>'}).join(''); }
+  function show(i,user){ cur=i; var d=D[i];
+    [nodes,sp,lb,ch].forEach(function(g){ g.forEach(function(el){ el.classList.toggle('on', +el.dataset.i===i); }); });
+    N.textContent=('0'+(i+1)).slice(-2)+' / 08'; T.textContent=d[1]; P.innerHTML=d[2]+cites(d[4]);
+    E.className='tier '+cls[d[3]]; E.textContent=d[3]+' evidence';
+    if(user){ clearInterval(tm); tm=null; try{ if(window.gtag) gtag('event','nad_benefit',{benefit:d[0]}); }catch(x){} } }
+  nodes.concat(ch).forEach(function(el){ el.addEventListener('click',function(){ show(+el.dataset.i,true); });
+    el.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); show(+el.dataset.i,true); } }); });
+  show(0);
+  if(!calm) new IntersectionObserver(function(es){ es.forEach(function(e){
+    if(e.isIntersecting && !tm && cur===0) tm=setInterval(function(){ show((cur+1)%8); },5000);
+    else if(!e.isIntersecting && tm){ clearInterval(tm); tm=null; } }); },{threshold:.4}).observe(box);
+})();
 </script>
 </body>
 </html>

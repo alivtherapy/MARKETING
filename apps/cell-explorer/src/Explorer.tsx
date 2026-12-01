@@ -81,10 +81,10 @@ export default function Explorer() {
 
   return (
     <div className="tw:grid tw:gap-[18px] tw:lg:grid-cols-[1.3fr_1fr] tw:lg:items-center tw:lg:gap-8">
-      <div className="glass tw:relative tw:overflow-hidden tw:rounded-[24px] tw:aspect-[640/520] tw:bg-[#020B0C]">
+      <div className="glass tw:relative tw:overflow-hidden tw:rounded-[24px] tw:aspect-[640/520] tw:bg-[#0F3836]">
         <Canvas dpr={[1, lite ? 1.25 : 1.75]} camera={{ position: HOME, fov: 45, near: 0.05, far: 60 }} gl={{ antialias: !lite, powerPreference: 'high-performance' }}
           onCreated={s => { clockRef.current = s.clock }}>
-          <color attach="background" args={['#020B0C']} />
+          <color attach="background" args={['#0F3836']} />
           <ambientLight intensity={0.35} />
           <hemisphereLight args={['#CFF7F0', '#2A140C', 1.1]} />
           <directionalLight position={[2, 3, 6]} intensity={1.6} color="#FFF3E6" />

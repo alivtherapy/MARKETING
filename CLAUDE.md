@@ -274,6 +274,14 @@
   load-failure fallback). Hemisphere + key light added, bloom softened (threshold 0.7). Hotspots moved: Energy (-0.62,-0.9),
   Autophagy (1.28,-0.8) onto real mitochondria. HUD: 'Human cell, cut away to show the inside'.
 - Dec 1: '38% Cell energy' chip, 'Scroll to recharge' cue, nav energy meter and their recharge script REMOVED (per Rish).
+- v1.5 (Dec 1, Rish review): softer palette (midnight #0F3836, glow #93DCD2, mito #E9A27E, ambient dimmed; explorer bg
+  matched). REMOVED: drag-your-age graph (#age), Where explored (#explored), salvage pathway (#pathway), horizontal checks
+  form in #how. NEW #benefits after #what: '8 benefits' wheel (NAD+ drop centre, 8 nodes + chips, auto-tour, card with
+  evidence tier + cite): cellular renewal 8, body clock 9, healthy aging 1-3, focus 2, skin 1, oxidative stress 1,8,
+  metabolic 5 (Yoshino 2021 RCT, replaced Bertoldo), mental health 10 (Savitz 2020, mostly preclinical; 'not a treatment for
+  depression'). Drain check = 'Tick your symptoms' (8 symptoms; more ticks = sicker cell; result -> readiness). 'Power to
+  turn fuel into energy'. Spelling 'aging' (reference titles keep journal spelling). Team: Sunita (MD & Founder), Rajesh
+  (MD), Rishi, Samta, Sonali, Labhdy (thyroid and energy), Dr Sattyasheel Naik (recovery, joints); Bhonde removed.
 - Dec 1: salvage pathway section REVERTED to v1.0 (simple animated SVG: broken down outside -> carried in -> rebuilt
   inside, 3 steps) per Rish. The detailed enzyme version (ENPP1/CD73/CD38/NRK/NAMPT/NMNAT stepper) is in git 9b31d2d.
 - Rish's knowledge base is in Obsidian on his Mac. Not reachable yet (Remote Control from cloud showed no folders,
