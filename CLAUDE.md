@@ -207,6 +207,8 @@
 - Never name or promote prescription drugs in copy (Indian ad rules + Meta/Google policy);
   medication = "doctor decides after assessment".
 - No body-shaming / negative self-image hooks in weight-loss copy (Meta policy).
+- NAD+ (Rish, Dec 1): NEVER say NAD+ drops/declines/falls with age (no 'levels fall with age', 'lower in older adults',
+  'decline in your sixties'). Frame it as what SPENDS NAD+: inflammation, poor sleep, long sitting, alcohol, stress.
 
 ## Photo library (Google Drive "Ambiance Images", reviewed Nov 2026)
 - All photos are the Pune clinic: 603/604 Kumar Business Centre, Bund Garden Rd, Pune 411001 (shared floor with
