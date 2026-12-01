@@ -83,8 +83,8 @@ function Fibres() {
   return <lineSegments geometry={geo}><lineBasicMaterial color={COL.green} transparent opacity={0.22} toneMapped={false} /></lineSegments>
 }
 
-/* The overview: one human cell as a fluorescence microscope would show it. */
-export function Cell({ lite }: { lite: boolean }) {
+/* Hand-built fluorescence-style cell: used only if the 3D cell model fails to load. */
+function Procedural({ lite }: { lite: boolean }) {
   return (
     <group>
       <mesh scale={[3.6, 2.6, 0.9]}><sphereGeometry args={[1, 64, 48]} /><Rim /></mesh>
@@ -101,6 +101,17 @@ export function Cell({ lite }: { lite: boolean }) {
       <mesh position={[0.35, 0.25, 0.3]}><sphereGeometry args={[0.2, 32, 24]} /><meshStandardMaterial color="#9FE0FF" emissive="#9FE0FF" emissiveIntensity={1.4} toneMapped={false} /></mesh>
       <Points n={lite ? 220 : 420} spread={[1.05, 0.8, 0.5]} color="#BFE9FF" size={0.03} seed={5} drift={0.2} />
       <Points n={lite ? 160 : 300} spread={[3.3, 2.4, 0.6]} color={COL.teal} size={0.035} seed={9} />
+    </group>
+  )
+}
+
+/* The overview: a realistic cut-away human cell (Hunyuan3D-2 model) with the hotspots on its cut face. */
+export function Cell({ lite }: { lite: boolean }) {
+  return (
+    <group>
+      <group rotation={[0, 0, 0]}>
+        <GLB file="cell" size={6.4} frontZ={0.15} light={0.7} fallback={<Procedural lite={lite} />} />
+      </group>
       {/* senescent neighbour (top right) and an immune cell (bottom left) */}
       <group position={[4.6, 2.5, -0.2]}>
         <mesh scale={[1.6, 1.1, 0.35]}><sphereGeometry args={[1, 48, 32]} /><Rim color={COL.grey} pow={1.8} alpha={0.55} /></mesh>

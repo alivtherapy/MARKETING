@@ -257,6 +257,9 @@
   fades in over the canvas (poster = FLUX still), plays 2x (8 s), procedural scene + labels hidden while video plays,
   HUD says 'illustration'. Assets via asset(): window.CX3D_ASSETS (preview data URLs) or CX3D_BASE (default ./explorer/).
   vite emptyOutDir=false (it wiped explorer/assets once). Preview builder now in repo: tools/build_preview_nad.py (6.8 MB).
+- Dec 1: explorer overview = realistic cut-away cell (cell.glb, 6.4 wide, cut face at z 0.15; drawn cell kept only as
+  load-failure fallback). Hemisphere + key light added, bloom softened (threshold 0.7). Hotspots moved: Energy (-0.62,-0.9),
+  Autophagy (1.28,-0.8) onto real mitochondria. HUD: 'Human cell, cut away to show the inside'.
 - Dec 1: salvage pathway section REVERTED to v1.0 (simple animated SVG: broken down outside -> carried in -> rebuilt
   inside, 3 steps) per Rish. The detailed enzyme version (ENPP1/CD73/CD38/NRK/NAMPT/NMNAT stepper) is in git 9b31d2d.
 - Rish's knowledge base is in Obsidian on his Mac. Not reachable yet (Remote Control from cloud showed no folders,

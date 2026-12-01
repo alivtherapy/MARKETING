@@ -76,7 +76,7 @@ export default function Explorer() {
   function zoomOut() { clear(); setPhase('out'); timers.current.push(window.setTimeout(() => { setPhase('idle'); setActive(null) }, ZOOM_MS)) }
 
   const n = job ? JOBS.indexOf(job) + 1 : 0
-  const hud = phase === 'idle' ? (active ? '' : 'Live view · human cell, fluorescence style · drag to look around')
+  const hud = phase === 'idle' ? (active ? '' : 'Human cell, cut away to show the inside · drag to look around')
     : phase === 'in' ? 'Zooming in…' : phase === 'play' ? `${job!.title} · illustration, plays twice` : 'Zooming out…'
 
   return (
@@ -85,7 +85,9 @@ export default function Explorer() {
         <Canvas dpr={[1, lite ? 1.25 : 1.75]} camera={{ position: HOME, fov: 45, near: 0.05, far: 60 }} gl={{ antialias: !lite, powerPreference: 'high-performance' }}
           onCreated={s => { clockRef.current = s.clock }}>
           <color attach="background" args={['#020B0C']} />
-          <ambientLight intensity={0.25} />
+          <ambientLight intensity={0.35} />
+          <hemisphereLight args={['#CFF7F0', '#2A140C', 1.1]} />
+          <directionalLight position={[2, 3, 6]} intensity={1.6} color="#FFF3E6" />
           <pointLight position={[3, 4, 6]} intensity={30} color="#BFF5EE" />
           <pointLight position={[-4, -3, 4]} intensity={18} color="#FF8A4C" />
           <Cell lite={lite} />
@@ -95,7 +97,7 @@ export default function Explorer() {
           {phase === 'idle' && <OrbitControls enableZoom={false} enablePan={false} minPolarAngle={Math.PI / 2 - 0.45} maxPolarAngle={Math.PI / 2 + 0.45}
             minAzimuthAngle={-0.5} maxAzimuthAngle={0.5} rotateSpeed={0.5} autoRotate autoRotateSpeed={0.35} />}
           <EffectComposer multisampling={0}>
-            <Bloom mipmapBlur intensity={lite ? 0.9 : 1.25} luminanceThreshold={0.25} luminanceSmoothing={0.3} />
+            <Bloom mipmapBlur intensity={lite ? 0.55 : 0.7} luminanceThreshold={0.7} luminanceSmoothing={0.25} />
             <Vignette eskil={false} offset={0.25} darkness={0.85} />
           </EffectComposer>
         </Canvas>
