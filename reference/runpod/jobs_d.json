@@ -1,0 +1,47 @@
+[
+ {
+  "name": "v_overview",
+  "image": "c/c_overview_s2_00001_.png",
+  "prompt": "very slow drift, mitochondria gently wriggle and shimmer, subtle focus breathing, loopable, smooth slow cinematic motion, scientific 3D medical animation, stable camera, consistent lighting"
+ },
+ {
+  "name": "v_energy",
+  "image": "c/c_energy_s2_00001_.png",
+  "prompt": "electrons flow along the membrane chain, ATP synthase rotor spins, bright ATP particles pop out, loopable, smooth slow cinematic motion, scientific 3D medical animation, stable camera, consistent lighting"
+ },
+ {
+  "name": "v_dna",
+  "image": "c/c_dna_s3_00001_.png",
+  "prompt": "glowing branched chains grow from the enzyme, repair proteins dock, the broken strand rejoins, loopable, smooth slow cinematic motion, scientific 3D medical animation, stable camera, consistent lighting"
+ },
+ {
+  "name": "v_sirtuins",
+  "image": "c/c_sirtuins_s3_00001_.png",
+  "prompt": "the enzyme moves along the spools plucking off glowing tags, the chromatin tightens slightly, loopable, smooth slow cinematic motion, scientific 3D medical animation, stable camera, consistent lighting"
+ },
+ {
+  "name": "v_autophagy",
+  "image": "c/c_autophagy_s2_00001_.png",
+  "prompt": "the membrane closes around the damaged mitochondrion, the bubble fuses with the lysosome and the contents dissolve into small particles, loopable, smooth slow cinematic motion, scientific 3D medical animation, stable camera, consistent lighting"
+ },
+ {
+  "name": "v_senescence",
+  "image": "c/c_senescence_s4_00001_.png",
+  "prompt": "inflammatory particles seep out of the grey cell toward neighbours, the healthy cells' glow flickers, loopable, smooth slow cinematic motion, scientific 3D medical animation, stable camera, consistent lighting"
+ },
+ {
+  "name": "v_redox",
+  "image": "c/c_redox_s4_00001_.png",
+  "prompt": "cyan molecules turn orange as they pass the sugar breakdown, orange turn back to cyan entering the mitochondrion, loopable, smooth slow cinematic motion, scientific 3D medical animation, stable camera, consistent lighting"
+ },
+ {
+  "name": "v_clock",
+  "image": "c/c_clock_s1_00001_.png",
+  "prompt": "light sweeps around the cell like a clock hand, the cell's glow rises and falls with it, loopable, smooth slow cinematic motion, scientific 3D medical animation, stable camera, consistent lighting"
+ },
+ {
+  "name": "v_inflammation",
+  "image": "c/c_inflam2_s5_00001_.png",
+  "prompt": "glowing particles drift toward the immune cell and are broken apart at its surface, loopable, smooth slow cinematic motion, scientific 3D medical animation, stable camera, consistent lighting"
+ }
+]

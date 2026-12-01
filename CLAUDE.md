@@ -242,6 +242,14 @@
   (aliv-nad-comfyui, L40S US-TX-3, $1.09/hr) + network volume glorious_apricot_wildfowl (btkpvph4z8, 150 GB) at
   /workspace; ComfyUI at /workspace/runpod-slim/ComfyUI. Global volumes (strict_jade_swallow) crash the template: never
   attach. Model: FLUX.1-schnell fp8 (Apache 2.0, commercial OK; FLUX.1-dev is non-commercial). Estimate A-E ~2.5 h GPU.
+  RUN A-E DONE Dec 1 (pod stopped 05:45 UTC; 124 min GPU = $2.26). Assets in landing-pages/lp-nad/explorer/assets/:
+  models/*.glb (Hunyuan3D-2, meshopt+webp, ~220-330 KB each: mito, nucleus, cell, dna, senescent, atpsynthase;
+  lysosome + immune dropped = code-drawn), scenes/<job>-1536|900.webp (FLUX picks), loops/<job>.mp4 (Wan 2.2 TI2V-5B,
+  4 s 960x600, 90-220 KB; weak: redox, inflammation). img/ai/hero-1536|768.webp, cell-sick|mid|healthy.webp.
+  Scripts: reference/runpod/ (gen.py FLUX, hy3d.py Hunyuan, vid.py Wan, setup_hy3d.sh + fixes: CPATH nvidia/cu13/include,
+  torchvision cu132, transformers 4.48.3, diffusers 0.32.2, pymeshlab 2023.12.post3). File transfer: python http.server on
+  pod port 8080 under a random path (ComfyUI password via network secret returned 401). Hunyuan licence: commercial OK
+  <1M MAU, not EU/UK/KR. NEXT: wire GLBs + loops into apps/cell-explorer, hero + healing cell into lp-nad, rebuild preview.
 - Rish's knowledge base is in Obsidian on his Mac. Not reachable yet (Remote Control from cloud showed no folders,
   Nov 30). Options: run session on the Mac in ~/ALIV, or copy vault to Google Drive / GitHub (Obsidian Git).
 - Forms post to the page itself: works only when hosted on alivtherapy.in beside the /lp-nad-plus/ form handler.

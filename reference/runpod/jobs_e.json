@@ -1,0 +1,49 @@
+[
+ {
+  "name": "e_hero",
+  "prompt": "a cluster of three glowing mitochondria floating on the right side of the frame, bean-shaped with visible inner cristae folds, warm orange inner glow and brand teal rim light, tiny cyan energy particles drifting, the whole left half of the image is empty dark teal negative space for a headline, scientific 3D medical visualisation, photoreal, cinematic macro, volumetric light, shallow depth of field, deep teal and midnight background, ultra detailed, no text, no labels, no watermark, no logos",
+  "w": 1536,
+  "h": 896,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ]
+ },
+ {
+  "name": "e_cell_sick",
+  "prompt": "a single shrunken wrinkled human cell, dull grey membrane, broken fragmented dim mitochondria inside, scattered debris particles around it, tired and depleted, centred, scientific 3D medical visualisation, photoreal, cinematic macro, volumetric light, shallow depth of field, deep teal and midnight background, ultra detailed, no text, no labels, no watermark, no logos",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   1,
+   2,
+   3
+  ]
+ },
+ {
+  "name": "e_cell_mid",
+  "prompt": "a single human cell recovering, rounding out, half of its mitochondria softly glowing orange, membrane regaining a faint teal sheen, fewer debris particles, centred, scientific 3D medical visualisation, photoreal, cinematic macro, volumetric light, shallow depth of field, deep teal and midnight background, ultra detailed, no text, no labels, no watermark, no logos",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   1,
+   2,
+   3
+  ]
+ },
+ {
+  "name": "e_cell_healthy",
+  "prompt": "a single plump healthy human cell, smooth glowing teal membrane, bright orange glowing mitochondria network inside, clean surroundings, radiant, centred, scientific 3D medical visualisation, photoreal, cinematic macro, volumetric light, shallow depth of field, deep teal and midnight background, ultra detailed, no text, no labels, no watermark, no logos",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   1,
+   2,
+   3
+  ]
+ }
+]
