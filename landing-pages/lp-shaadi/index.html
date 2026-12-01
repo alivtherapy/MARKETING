@@ -15,7 +15,7 @@
 :root{--ink:#3B1F14;--ink-soft:#6E4E3F;--green:#075330;--teal:#17766B;--yellow:#F2C200;--gold:#C8902E;--rose:#B4415A;--cream:#FFF6E8;
   --display:"Avenir Heavy",system-ui,sans-serif;--body:"Gordita",system-ui,sans-serif;--ease:cubic-bezier(.22,1,.36,1)}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-snap-type:y proximity;scroll-behavior:smooth}
+html{scroll-snap-type:y mandatory;scroll-behavior:smooth}
 body{font-family:var(--body);font-kerning:none;color:var(--ink);background:var(--cream);line-height:1.55;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
 h1,h2,h3,b{font-kerning:normal;font-family:var(--display)}
 a{color:var(--teal)}
@@ -30,18 +30,20 @@ button{font:inherit;cursor:pointer;touch-action:manipulation}
 .film i b{position:absolute;inset:0;background:var(--gold);transform-origin:left;transform:scaleX(var(--p,0))}
 .film-lbl{position:fixed;top:calc(max(10px,env(safe-area-inset-top)) + 62px);background:rgba(255,246,232,.85);border-radius:6px;padding:2px 6px;left:16px;z-index:40;font-family:var(--display);font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft)}
 /* scenes */
-.scene{position:relative;min-height:100svh;scroll-snap-align:start;scroll-margin-top:86px;display:grid;align-items:end;padding:150px 16px 48px;overflow:hidden;isolation:isolate}
+.scene{position:relative;height:100vh;height:100svh;scroll-snap-align:start;scroll-snap-stop:always;display:flex;align-items:center;padding:calc(max(10px,env(safe-area-inset-top)) + 90px) 16px calc(18px + env(safe-area-inset-bottom));overflow:hidden;isolation:isolate}
+.scene>.in{max-height:100%;overflow-y:auto;scrollbar-width:none}.scene>.in::-webkit-scrollbar{display:none}
+.scene.off{display:none}
 .scene .bg{position:absolute;inset:0;z-index:-2}
 .scene .bg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,246,232,0) 30%,rgba(255,246,232,.75) 72%,rgba(255,246,232,.96))}
 .scene.dark .bg:after{background:linear-gradient(180deg,rgba(20,8,4,0) 25%,rgba(20,8,4,.55) 65%,rgba(20,8,4,.85))}
-.scene.dark,.scene.dark h2,.scene.dark .cap{color:#FFF3E2}.scene.dark .sub{color:#F2DCC6}
-.ph-tag{position:absolute;top:132px;right:16px;max-width:60%;z-index:2;font:600 .62rem var(--display);letter-spacing:.12em;text-transform:uppercase;background:rgba(255,255,255,.75);color:#7A5A44;border:1px dashed #C9A27E;border-radius:8px;padding:5px 8px}
+.scene.dark,.scene.dark h2,.scene.dark .cap{color:#FFF3E2}.scene.dark h2 em{color:#FFC266}.scene.dark .sub{color:#F2DCC6}
+.ph-tag{position:absolute;bottom:calc(8px + env(safe-area-inset-bottom));right:12px;max-width:70%;opacity:.8;z-index:2;font:600 .62rem var(--display);letter-spacing:.12em;text-transform:uppercase;background:rgba(255,255,255,.75);color:#7A5A44;border:1px dashed #C9A27E;border-radius:8px;padding:5px 8px}
 .in{max-width:640px;width:100%;margin:0 auto}
 .chap{font:600 .72rem var(--display);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:10px}
 .chap:before{content:"";width:22px;height:2px;background:var(--gold)}
-h1,h2{font-size:clamp(2rem,7.5vw,3.4rem);line-height:1.06;margin:12px 0 10px;color:var(--ink)}
+h1,h2{font-size:clamp(1.75rem,6.8vw,3.2rem);line-height:1.06;margin:10px 0 8px;color:var(--ink)}
 h1 em,h2 em{font-style:normal;color:var(--rose)}
-.cap{font-size:1.05rem;color:var(--ink-soft);max-width:520px}
+.cap{font-size:clamp(.95rem,3.6vw,1.05rem);color:var(--ink-soft);max-width:520px}
 .sub{font-size:.92rem;color:var(--ink-soft);margin-top:10px}
 .cite{font-size:.7em;vertical-align:super;color:var(--teal);text-decoration:none}
 /* subtitle-style reveal: lines appear like captions (no hiding of content at rest) */
@@ -53,9 +55,9 @@ h1 em,h2 em{font-style:normal;color:var(--rose)}
   .glowpulse{animation:pulse 5s ease-in-out infinite}
 }
 .no-js .scene .line{opacity:1;transform:none}
-@keyframes fall{from{transform:translate3d(0,-10vh,0) rotate(0)}to{transform:translate3d(30px,110vh,0) rotate(320deg)}}
+@keyframes fall{0%{transform:translate3d(0,-10vh,0) rotate(0);opacity:0}8%{opacity:.85}70%{opacity:.7}100%{transform:translate3d(30px,95vh,0) rotate(320deg);opacity:0}}
 @keyframes pulse{50%{opacity:.6;transform:scale(1.06)}}
-.petals{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.petals{position:absolute;inset:0;z-index:-1;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 45%,transparent 88%);mask-image:linear-gradient(180deg,#000 0%,#000 45%,transparent 88%)}
 .petals i{position:absolute;top:-6vh;width:14px;height:10px;border-radius:60% 40% 60% 40%;background:#F3A83B;opacity:.85}
 /* scene palettes (placeholders for video loops) */
 .s-invite .bg{background:radial-gradient(70% 50% at 50% 30%,#FFE3B0,transparent 70%),linear-gradient(160deg,#FFF1D9,#F7D9C0 60%,#F2C7B3)}
@@ -66,15 +68,17 @@ h1 em,h2 em{font-style:normal;color:var(--rose)}
 .s-phere .bg{background:radial-gradient(45% 35% at 50% 40%,#FFB347,transparent 70%),linear-gradient(170deg,#8E1B2B,#5E0F1C 60%,#3A0912)}
 .s-family .bg{background:radial-gradient(60% 45% at 70% 20%,#FFD9B8,transparent 70%),linear-gradient(170deg,#FCE3D2,#F2CFC0)}
 .s-reception .bg{background:radial-gradient(60% 40% at 50% 15%,rgba(255,224,160,.7),transparent 70%),linear-gradient(170deg,#173B37,#0F2B28)}
-.s-rsvp .bg{background:linear-gradient(170deg,#FFF6E8,#FBEBD7)}
+
 .motif{position:absolute;z-index:-1;opacity:.5}
 /* 1 invite */
 .invite-card{background:#fff;border:1px solid #EAD7BE;border-radius:22px;padding:22px;box-shadow:0 30px 60px rgba(120,60,20,.15);max-width:460px}
 .count{display:flex;gap:10px;align-items:baseline;margin-top:6px}.count b{font-size:3rem;color:var(--rose);line-height:1}
 /* 2 builder */
-.q{margin-top:18px}.q h3{font-size:1rem;margin-bottom:10px;color:var(--ink)}
-.goals{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.goal{background:#fff;border:2px solid #EAD7BE;border-radius:18px;padding:14px 10px;text-align:center;transition:transform .16s var(--ease),border-color .2s,background .2s}
+.q{margin-top:12px}.q h3{font-size:1rem;margin-bottom:10px;color:var(--ink)}
+.goals{display:grid;grid-template-columns:1fr;gap:10px}
+.goal{display:grid;grid-template-columns:44px 1fr;align-items:center;text-align:left!important;column-gap:12px}.goal .ic{grid-row:span 2}
+@media (min-width:700px){.goals{grid-template-columns:repeat(3,1fr)}.goal{display:block;text-align:center!important}}
+.goal{background:#fff;border:2px solid #EAD7BE;border-radius:18px;padding:10px 8px;text-align:center;transition:transform .16s var(--ease),border-color .2s,background .2s}
 .goal:active{transform:scale(.97)}
 .goal .ic{font-size:1.6rem;display:block}.goal b{display:block;font-size:.95rem;margin-top:4px;color:var(--ink)}.goal span{font-size:.74rem;color:var(--ink-soft)}
 .goal[aria-pressed=true]{border-color:var(--rose);background:#FFF0F2;box-shadow:0 10px 24px rgba(180,65,90,.18)}
@@ -84,33 +88,27 @@ h1 em,h2 em{font-style:normal;color:var(--rose)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{background:#fff;border:1.5px solid #EAD7BE;border-radius:999px;padding:9px 14px;font-size:.9rem;color:var(--ink);transition:transform .16s var(--ease)}
 .chip:active{transform:scale(.97)}.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#FFF6E8}
-.go{margin-top:22px}
-/* goal scenes: collapse when not picked */
-.scene.off{min-height:auto;padding:28px 16px;scroll-snap-align:none}
-.scene.off .full{display:none}.scene .mini{display:none}.scene.off .mini{display:flex}
-.mini{align-items:center;justify-content:space-between;gap:12px;background:rgba(255,255,255,.85);border:1px dashed #C9A27E;border-radius:16px;padding:14px 16px;max-width:640px;width:100%;margin:0 auto;color:var(--ink)}
-.mini button{background:var(--ink);color:#FFF6E8;border:0;border-radius:999px;padding:8px 14px;font-family:var(--display);font-size:.82rem}
-.help{display:grid;gap:10px;margin-top:16px}
-.help div{background:rgba(255,255,255,.88);border-radius:16px;padding:14px 16px;color:var(--ink)}
+.go{margin-top:16px}
+.help{display:grid;gap:8px;margin-top:12px}
+.help div{background:rgba(255,255,255,.88);border-radius:14px;padding:11px 14px;color:var(--ink)}
 .scene.dark .help div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#FFF3E2}
 .help b{display:block;font-size:.98rem}.help p{font-size:.88rem;margin-top:2px;opacity:.9}
 .tier{display:inline-block;font:600 .62rem var(--display);letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:3px 8px;margin-top:6px;background:#FFF1CC;color:#7A5A00}
 /* 6 seven steps */
-.steps{list-style:none;display:grid;gap:8px;margin-top:16px;counter-reset:s}
-.steps li{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.1);border:1px solid rgba(255,214,150,.3);border-radius:14px;padding:12px 14px;color:#FFF3E2}
-.steps li:before{counter-increment:s;content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#FFB347;color:#3A0912;font-family:var(--display);font-size:.85rem}
-.steps li b{display:block}.steps li span{font-size:.86rem;opacity:.9}
-.when{font:600 .7rem var(--display);letter-spacing:.12em;text-transform:uppercase;color:#FFD18A;display:block;margin-bottom:2px}
+.steps{list-style:none;display:grid;gap:6px;margin-top:12px;counter-reset:s}
+.steps li{display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,214,150,.3);border-radius:12px;padding:8px 12px;color:#FFF3E2}
+.steps li:before{counter-increment:s;content:counter(s);flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#FFB347;color:#3A0912;font-family:var(--display);font-size:.85rem}
+.steps li b{display:inline}.steps li span.d{display:block;font-size:.82rem;opacity:.85}
+@media (max-height:900px){.steps li span.d{display:none}}
+.addon{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.addon button{background:rgba(255,255,255,.12);border:1px dashed rgba(255,214,150,.6);color:#FFE3B5;border-radius:999px;padding:7px 12px;font:600 .8rem var(--display)}
+.when{font:600 .66rem var(--display);letter-spacing:.1em;text-transform:uppercase;color:#FFD18A;margin-right:6px}
 /* 8 doctors */
-.docs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
-.doc{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:10px;color:#FFF3E2;font-size:.78rem}
-.doc i{display:block;aspect-ratio:1;border-radius:10px;background:rgba(255,255,255,.14);margin-bottom:6px}
-.doc b{display:block;font-size:.8rem}
+.docs{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}
+.doc{display:flex;gap:8px;align-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:7px 9px;color:#E9D6C2;font-size:.72rem;line-height:1.3}
+.doc i{flex:none;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.18)}
+.doc b{display:block;font-size:.76rem;color:#FFF3E2}
 .press{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:14px;font:600 .72rem var(--display);letter-spacing:.06em;color:#F2DCC6;opacity:.8}
 /* 9 rsvp */
-.rsvp{background:#fff;border:1px solid #EAD7BE;border-radius:24px;padding:22px;box-shadow:0 30px 60px rgba(120,60,20,.12);position:relative}
-.rsvp:before{content:"";position:absolute;inset:8px;border:1px solid #F0DFC6;border-radius:18px;pointer-events:none}
-.rsvp h2{font-size:clamp(1.7rem,6vw,2.4rem);margin-top:4px}
 .summary{background:#FFF6E8;border-radius:12px;padding:10px 12px;font-size:.88rem;color:var(--ink-soft);margin:10px 0 4px}
 form{display:grid;gap:6px;position:relative}
 label{font:600 .84rem var(--display);color:var(--ink);margin-top:8px}
@@ -126,9 +124,41 @@ form .btn{width:100%;margin-top:14px}
 .faq summary::-webkit-details-marker{display:none}.faq summary:after{content:"+";float:right;color:var(--rose)}.faq details[open] summary:after{content:"–"}.faq p{font-size:.92rem;color:var(--ink-soft);margin-top:6px}
 .disc{font-size:.76rem;color:var(--ink-soft);margin-top:16px}
 footer{padding:28px 16px 40px;text-align:center;font-size:.8rem;color:var(--ink-soft)}
+
+/* RSVP: shaadi invitation card */
+.s-rsvp .bg{background:radial-gradient(60% 45% at 50% 0%,rgba(242,194,0,.25),transparent 70%),linear-gradient(170deg,#7A1426,#4A0A16)}
+.s-rsvp .bg:after{display:none}
+.s-rsvp .in{max-width:520px}
+.card{position:relative;background:#FFF8EC;color:#4A0A16;border-radius:6px;padding:24px 22px 16px;text-align:center;
+  box-shadow:0 0 0 6px #7A1426,0 0 0 8px #D4A24C,0 30px 70px rgba(0,0,0,.4);
+  background-image:radial-gradient(circle at 50% 0%,rgba(212,162,76,.18),transparent 60%),repeating-linear-gradient(45deg,rgba(212,162,76,.05) 0 2px,transparent 2px 12px)}
+.card:before{content:"";position:absolute;inset:8px;border:1px solid #D4A24C;border-radius:3px;pointer-events:none}
+.corner{position:absolute;width:42px;height:42px;color:#B98A34}.corner.tl{top:4px;left:4px}.corner.tr{top:4px;right:4px;transform:scaleX(-1)}
+.corner.bl{bottom:4px;left:4px;transform:scaleY(-1)}.corner.br{bottom:4px;right:4px;transform:scale(-1)}
+.crest{width:120px;height:30px;color:#B98A34;margin:0 auto;display:block}
+.kick{font:600 .66rem var(--display);letter-spacing:.28em;text-transform:uppercase;color:#B98A34;margin-top:4px}
+.card h2{font-size:clamp(1.8rem,7vw,2.4rem);margin:4px 0 0;color:#7A1426;font-style:italic;letter-spacing:.01em}
+.for{font-size:.88rem;color:#6E3A2A}
+.card .summary{background:rgba(212,162,76,.14);border:1px dashed #D4A24C;border-radius:8px;padding:7px 10px;font-size:.82rem;color:#5A2A1A;margin:8px 0 2px}
+.card form{text-align:left;gap:2px}.card label{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:#8A5A2E;margin-top:6px}
+.card input,.card select{border:0;border-bottom:1.5px solid #D4A24C;border-radius:0;background:transparent;padding:7px 2px;color:#4A0A16}
+.card input:focus,.card select:focus{outline:none;border-bottom-color:#7A1426}
+.card .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card .check{text-transform:none;letter-spacing:0;font-size:.82rem;color:#5A2A1A;margin-top:8px}
+.card .btn{background:linear-gradient(180deg,#F5CF5B,#D4A24C);color:#3A0912;margin-top:10px}
+.card .wa{color:#7A1426;font-size:.84rem;margin-top:6px}
+.venue{font-size:.7rem;color:#8A5A2E;margin-top:6px;letter-spacing:.02em}
+.s-rsvp .disc{color:#F2DCC6;text-align:center;margin-top:12px;font-size:.72rem}
+@media (max-height:720px){
+  .scene{padding-top:calc(max(10px,env(safe-area-inset-top)) + 82px)}
+  h1,h2{font-size:clamp(1.55rem,6.2vw,2.6rem)}
+  .steps{gap:4px}.steps li{padding:6px 10px}.steps li:before{width:22px;height:22px;font-size:.75rem}
+  .crest,.for,.venue{display:none}.card{padding:18px 18px 12px}.card .btn{padding:12px 20px}.card .check{margin-top:4px}
+  .help div{padding:9px 12px}.help p{font-size:.82rem}.press{display:none}
+}
 @media (hover:hover){.goal:hover,.chip:hover{border-color:#D9B48A}.btn:hover{filter:brightness(1.04)}.skip:hover{border-color:#C9A27E}}
 @media (min-width:960px){.scene{align-items:center;padding:120px 8vw 60px}.in{margin:0}.goals{max-width:520px}.docs{grid-template-columns:repeat(6,1fr)}.help{grid-template-columns:repeat(3,1fr)}
-  .steps{grid-template-columns:1fr 1fr}.s-rsvp .in{display:grid;grid-template-columns:1fr 1fr;gap:40px;max-width:1040px;margin:0 auto}}
+  .steps{grid-template-columns:1fr 1fr}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -162,10 +192,21 @@ footer{padding:28px 16px 40px;text-align:center;font-size:.8rem;color:var(--ink-
         <button class="goal" type="button" data-goal="energy" aria-pressed="false"><span class="ic">⚡</span><b>Energy</b><span>For every function</span></button>
         <button class="goal" type="button" data-goal="weight" aria-pressed="false"><span class="ic">💪</span><b>Weight</b><span>Feel strong, fit right</span></button>
       </div><button class="all" type="button" id="all">I want all three</button></div>
-    <div class="q line"><h3>2. When is the wedding?</h3>
+    <a class="btn go line" href="#date" id="next1">Next: the date &darr;</a>
+  </div>
+</section>
+
+<!-- 2b. THE DATE: when + who -->
+<section class="scene s-plan" id="date" data-chap="The date" data-video="calendar.mp4">
+  <div class="bg"></div><span class="ph-tag">Video loop: a wedding calendar, date circled in red</span>
+  <div class="in">
+    <span class="chap line">The date</span>
+    <h2 class="line">When is it, <em>and who's getting ready?</em></h2>
+    <p class="cap line">This times your plan, so the last session lands before the first function.</p>
+    <div class="q line"><h3>1. When is the wedding?</h3>
       <div class="chips" role="group" aria-label="Weeks to the wedding" data-q="when">
         <button class="chip" type="button" data-v="lt4" aria-pressed="false">Under 4 weeks</button><button class="chip" type="button" data-v="1to3" aria-pressed="false">1 to 3 months</button><button class="chip" type="button" data-v="3plus" aria-pressed="false">3+ months</button></div></div>
-    <div class="q line"><h3>3. Who is it for?</h3>
+    <div class="q line"><h3>2. Who is it for?</h3>
       <div class="chips" role="group" aria-label="Who it is for" data-q="who">
         <button class="chip" type="button" data-v="Bride" aria-pressed="false">Bride</button><button class="chip" type="button" data-v="Groom" aria-pressed="false">Groom</button><button class="chip" type="button" data-v="Family" aria-pressed="false">Family or bridal party</button></div></div>
     <a class="btn go line" href="#haldi" id="see">See my plan &darr;</a>
@@ -175,8 +216,7 @@ footer{padding:28px 16px 40px;text-align:center;font-size:.8rem;color:var(--ink-
 <!-- 3. HALDI = glow -->
 <section class="scene s-haldi" id="haldi" data-chap="Haldi" data-goal="glow" data-video="haldi.mp4">
   <div class="bg"></div><span class="ph-tag">Video loop: haldi, turmeric paste, morning light, laughter</span>
-  <div class="mini"><span>✨ Glow isn't in your plan.</span><button type="button" data-add="glow">Add glow</button></div>
-  <div class="in full">
+  <div class="in">
     <span class="chap line">Haldi · Glow</span>
     <h2 class="line">Skin that's ready <em>before the haldi.</em></h2>
     <p class="cap line">Glow comes from what's underneath: sleep, water, food and the levels your skin runs on. We check those first, then add what helps.</p>
@@ -191,8 +231,7 @@ footer{padding:28px 16px 40px;text-align:center;font-size:.8rem;color:var(--ink-
 <!-- 4. MEHENDI = energy -->
 <section class="scene s-mehendi dark" id="mehendi" data-chap="Mehendi" data-goal="energy" data-video="mehendi.mp4">
   <div class="bg"></div><span class="ph-tag">Video loop: mehendi being applied, fairy lights, late night</span>
-  <div class="mini"><span>⚡ Energy isn't in your plan.</span><button type="button" data-add="energy">Add energy</button></div>
-  <div class="in full">
+  <div class="in">
     <span class="chap line">Mehendi · Energy</span>
     <h2 class="line">Hours of sitting. <em>Then the sangeet.</em></h2>
     <p class="cap line">Late nights back to back drain you fast. We look for what's running low, then plan around the functions.</p>
@@ -207,8 +246,7 @@ footer{padding:28px 16px 40px;text-align:center;font-size:.8rem;color:var(--ink-
 <!-- 5. SANGEET = weight management (confidence, never body pressure) -->
 <section class="scene s-sangeet dark" id="sangeet" data-chap="Sangeet" data-goal="weight" data-video="sangeet.mp4">
   <div class="bg"></div><span class="ph-tag">Video loop: sangeet dance floor, coloured lights, friends dancing</span>
-  <div class="mini"><span>💪 Weight management isn't in your plan.</span><button type="button" data-add="weight">Add it</button></div>
-  <div class="in full">
+  <div class="in">
     <span class="chap line">Sangeet · Weight management</span>
     <h2 class="line">Dance all night. <em>Feel strong in every outfit.</em></h2>
     <p class="cap line">Weight management done steadily, measured in inches and energy, with checks before anything is added.</p>
@@ -230,6 +268,7 @@ footer{padding:28px 16px 40px;text-align:center;font-size:.8rem;color:var(--ink-
     <h2 class="line">Seven steps, <em>timed to your date.</em></h2>
     <p class="cap line" id="planFor">Pick your goals and the date above, and this becomes your plan.</p>
     <ol class="steps line" id="stepList"></ol>
+    <div class="addon line" id="addon"></div>
   </div>
 </section>
 
@@ -239,8 +278,8 @@ footer{padding:28px 16px 40px;text-align:center;font-size:.8rem;color:var(--ink-
   <div class="in">
     <span class="chap line">The family</span>
     <h2 class="line">Safe first. <em>Bring the whole family.</em></h2>
+    <p class="cap line">Weddings are a family affair, and so is getting ready for one.</p>
     <div class="help line">
-      <div><b>Planning a pregnancy?</b><p>Tell your doctor first. Some drips and checks change.</p></div>
       <div><b>Nothing new in the last week</b><p>We finish 5 to 7 days before the first function, so there are no surprises.</p></div>
       <div><b>Booking for a group?</b><p>Bride, groom, parents, the bridal party. [Group or bridal package to confirm]</p></div>
     </div>
@@ -255,54 +294,59 @@ footer{padding:28px 16px 40px;text-align:center;font-size:.8rem;color:var(--ink-
     <h2 class="line">Doctors first. <em>Then the drips.</em></h2>
     <p class="cap line">ALIV Regenerative Wellness: super-specialised doctors, ICU-trained nurses, clinics in Pune and Mumbai.</p>
     <div class="docs line">
-      <div class="doc"><i></i><b>Dr. Sunita Tandulwadkar</b>Medical Director &amp; Founder</div>
-      <div class="doc"><i></i><b>Dr. Rajesh Tandulwadkar</b>Medical Director</div>
-      <div class="doc"><i></i><b>Rishi Tandulwadkar</b>Founder &amp; CEO</div>
-      <div class="doc"><i></i><b>Dr. Samta Singhania</b>ObGyn</div>
-      <div class="doc"><i></i><b>[Skin lead]</b>[To confirm]</div>
-      <div class="doc"><i></i><b>Dr. Labhdy Nirmal</b>Thyroid</div>
+      <div class="doc"><i></i><div><b>Dr. Sunita Tandulwadkar</b>Medical Director &amp; Founder</div></div>
+      <div class="doc"><i></i><div><b>Dr. Rajesh Tandulwadkar</b>Medical Director</div></div>
+      <div class="doc"><i></i><div><b>Rishi Tandulwadkar</b>Founder &amp; CEO</div></div>
+      <div class="doc"><i></i><div><b>Dr. Samta Singhania</b>ObGyn</div></div>
+      <div class="doc"><i></i><div><b>[Skin lead]</b>[To confirm]</div></div>
+      <div class="doc"><i></i><div><b>Dr. Labhdy Nirmal</b>Thyroid</div></div>
     </div>
     <div class="press line"><span>As featured in</span><span>Femina</span><span>Mid-day</span><span>Pune Times</span><span>Pune Mirror</span><span>Sakal</span></div>
   </div>
 </section>
 
-<!-- 9. RSVP = form + FAQ -->
-<section class="scene s-rsvp" id="rsvp" data-chap="RSVP" data-video="">
+<!-- 9. QUESTIONS -->
+<section class="scene s-family" id="faq" data-chap="Questions" data-video="">
   <div class="bg"></div>
   <div class="in">
-    <div>
-      <span class="chap line">RSVP</span>
-      <h2 class="line">Save the date <em>with your doctor.</em></h2>
-      <p class="cap line">A doctor's team calls you back to plan your first visit.</p>
-      <div class="faq line">
+    <span class="chap line">Before you RSVP</span>
+    <h2 class="line">The questions <em>every couple asks.</em></h2>
+    <div class="faq line">
         <details><summary>How early should I start?</summary><p>Two to three months gives the most room. Glow and energy can still help with less, and real weight change needs the most time.</p></details>
         <details><summary>The wedding is in 2 weeks. Is it too late?</summary><p>Not for checks, basics and energy. Your doctor will tell you honestly what fits the time left.</p></details>
         <details><summary>Can the groom or family join?</summary><p>Yes. Tell us who is coming and we'll plan visits together.</p></details>
         <details><summary>Is it safe right before the wedding?</summary><p>We finish 5 to 7 days before the first function and never start anything new in the last week.</p></details>
       </div>
-    </div>
-    <div class="rsvp line">
-      <span class="chap">RSVP card</span><h2>Your shaadi plan</h2>
+  </div>
+</section>
+
+<!-- 10. RSVP = a shaadi invitation card -->
+<section class="scene s-rsvp" id="rsvp" data-chap="RSVP" data-video="">
+  <div class="bg"></div>
+  <div class="in">
+    <div class="card line"><svg class="corner tl" viewBox="0 0 80 80" aria-hidden="true"><path d="M4 76V30C4 15 15 4 30 4h46" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 76V34c0-12 10-22 22-22h42" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="22" cy="22" r="5" fill="currentColor"/><path d="M22 10c3 5 3 7 0 12-3-5-3-7 0-12zM10 22c5-3 7-3 12 0-5 3-7 3-12 0z" fill="currentColor"/></svg><svg class="corner tr" viewBox="0 0 80 80" aria-hidden="true"><path d="M4 76V30C4 15 15 4 30 4h46" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 76V34c0-12 10-22 22-22h42" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="22" cy="22" r="5" fill="currentColor"/><path d="M22 10c3 5 3 7 0 12-3-5-3-7 0-12zM10 22c5-3 7-3 12 0-5 3-7 3-12 0z" fill="currentColor"/></svg><svg class="corner bl" viewBox="0 0 80 80" aria-hidden="true"><path d="M4 76V30C4 15 15 4 30 4h46" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 76V34c0-12 10-22 22-22h42" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="22" cy="22" r="5" fill="currentColor"/><path d="M22 10c3 5 3 7 0 12-3-5-3-7 0-12zM10 22c5-3 7-3 12 0-5 3-7 3-12 0z" fill="currentColor"/></svg><svg class="corner br" viewBox="0 0 80 80" aria-hidden="true"><path d="M4 76V30C4 15 15 4 30 4h46" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 76V34c0-12 10-22 22-22h42" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="22" cy="22" r="5" fill="currentColor"/><path d="M22 10c3 5 3 7 0 12-3-5-3-7 0-12zM10 22c5-3 7-3 12 0-5 3-7 3-12 0z" fill="currentColor"/></svg>
+      <svg class="crest" viewBox="0 0 120 40" aria-hidden="true"><path d="M2 20h40M78 20h40" stroke="currentColor" stroke-width="1"/><circle cx="60" cy="20" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M60 6c4 7 4 9 0 14-4-5-4-7 0-14zM60 34c4-7 4-9 0-14-4 5-4 7 0 14zM46 20c7-4 9-4 14 0-5 4-7 4-14 0zM74 20c-7-4-9-4-14 0 5 4 7 4 14 0z" fill="currentColor"/></svg>
+      <p class="kick">Shubh Vivah · RSVP</p>
+      <h2>You're invited</h2>
+      <p class="for">to a shaadi-prep consultation with ALIV's doctors</p>
       <p class="summary" id="sum">Goals and date from above appear here.</p>
       <form method="post" class="lead-form" id="fm" novalidate>
         <input type="hidden" name="source" value="lp-shaadi"><input type="hidden" name="form_position" value="rsvp">
         <input type="hidden" name="interest" id="hInterest" value=""><input type="hidden" name="readiness" id="hPlan" value="">
         <input type="hidden" name="goal" id="hGoal" value=""><input type="hidden" name="utm_source" value=""><input type="hidden" name="utm_campaign" value=""><input type="hidden" name="utm_content" value="">
-        <label for="n">Name</label><input id="n" name="name" type="text" autocomplete="name" required maxlength="80">
-        <label for="p">Phone</label><input id="p" name="phone" type="tel" autocomplete="tel" inputmode="numeric" required maxlength="10">
-        <label for="d">Wedding date</label><input id="d" name="wedding_date" type="date">
-        <label for="c">City</label><select id="c" name="city"><option>Pune</option><option>Mumbai</option><option>Other</option></select>
+        <div class="row"><div><label for="n">Name</label><input id="n" name="name" type="text" autocomplete="name" required maxlength="80" placeholder="Your name"></div><div><label for="p">Phone</label><input id="p" name="phone" type="tel" autocomplete="tel" inputmode="numeric" required maxlength="10" placeholder="10-digit mobile"></div></div>
+        <div class="row"><div><label for="d">Wedding date</label><input id="d" name="wedding_date" type="date"></div><div><label for="c">City</label><select id="c" name="city"><option>Pune</option><option>Mumbai</option><option>Other</option></select></div></div>
         <label class="check"><input type="checkbox" name="group" value="yes"> I'm booking for more than one person</label>
         <div class="alert" hidden></div>
-        <button class="btn" type="submit">Send my RSVP</button>
+        <button class="btn" type="submit">Accept the invitation</button>
       </form>
       <a class="wa" href="https://wa.me/917719988811?text=Hi%20ALIV%2C%20I%27d%20like%20a%20shaadi%20plan." target="_blank" rel="noopener">Prefer WhatsApp? Message us &rarr;</a>
-      <p class="disc">Information, not a diagnosis. Drips and medicines only after a doctor's assessment. No result is guaranteed.</p>
+      <p class="venue">Venue: ALIV, Bund Garden Rd, Pune · Linking Rd, Khar West, Mumbai</p>
     </div>
+    <p class="disc line">Information, not a diagnosis. Drips and medicines only after a doctor's assessment. No result is guaranteed.</p>
   </div>
 </section>
 </main>
-<footer>ALIV Regenerative Wellness by Dr. Tandulwadkar · 6th Floor, Kumar Business Centre, Bund Garden Rd, Pune 411001 · 7th Floor, K L Regalia, Linking Rd, Khar West, Mumbai 400052</footer>
 
 <script>
 (function(){
@@ -312,9 +356,10 @@ footer{padding:28px 16px 40px;text-align:center;font-size:.8rem;color:var(--ink-
   var NAMES={glow:'Glow',energy:'Energy',weight:'Weight management'};
 
   /* film timeline: one tick per scene, fills as you scroll through it */
-  var scenes=$$('.scene'), film=$('#film'), lbl=$('#filmLbl');
-  scenes.forEach(function(){var i=document.createElement('i');i.appendChild(document.createElement('b'));film.appendChild(i);});
-  var ticks=$$('#film i b');
+  var all=$$('.scene'), scenes=all, film=$('#film'), lbl=$('#filmLbl'), ticks=[];
+  function buildFilm(){ scenes=all.filter(function(s){return !s.classList.contains('off')}); film.innerHTML='';
+    scenes.forEach(function(){var i=document.createElement('i');i.appendChild(document.createElement('b'));film.appendChild(i);}); ticks=$$('#film i b'); }
+  buildFilm();
   function onScroll(){ var vh=innerHeight, cur=0;
     scenes.forEach(function(s,i){ var r=s.getBoundingClientRect(), p=Math.min(1,Math.max(0,(vh*.6-r.top)/Math.max(1,r.height)));
       ticks[i].style.setProperty('--p',p.toFixed(3)); if(r.top<vh*.6) cur=i; });
@@ -335,7 +380,7 @@ footer{padding:28px 16px 40px;text-align:center;font-size:.8rem;color:var(--ink-
   $('#all').addEventListener('click',function(){ ['glow','energy','weight'].forEach(function(g){setGoal(g,true)}); track('shaadi_goal',{goal:'all'}); render(); });
   $$('.chips').forEach(function(grp){ $$('.chip',grp).forEach(function(c){ c.addEventListener('click',function(){
     $$('.chip',grp).forEach(function(x){x.setAttribute('aria-pressed',x===c)}); S[grp.dataset.q]=c.dataset.v; track('shaadi_'+grp.dataset.q,{v:c.dataset.v}); render(); }); }); });
-  $$('[data-add]').forEach(function(b){ b.addEventListener('click',function(){ setGoal(b.dataset.add,true); render(); }); });
+  $('#addon').addEventListener('click',function(e){ var b=e.target.closest('[data-add]'); if(!b) return; setGoal(b.dataset.add,true); track('shaadi_goal',{goal:b.dataset.add,on:true,from:'plan'}); render(); });
   ['glow','energy','weight'].forEach(function(g){ if(q.get('goal')===g||q.get('goal')==='all') setGoal(g,true); });
   if(q.get('who')) { var w=$('.chips[data-q=who] .chip[data-v="'+q.get('who')+'"]'); if(w){w.click();} }
 
@@ -360,9 +405,12 @@ footer{padding:28px 16px 40px;text-align:center;font-size:.8rem;color:var(--ink-
   function render(){
     var g=Object.keys(S.goals).filter(function(k){return S.goals[k]});
     $$('.scene[data-goal]').forEach(function(s){ s.classList.toggle('off', g.length>0 && !S.goals[s.dataset.goal]); });
+    buildFilm(); onScroll();
+    var miss=['glow','energy','weight'].filter(function(k){return g.length&&!S.goals[k]});
+    $('#addon').innerHTML=miss.map(function(k){return '<button type="button" data-add="'+k+'">+ Add '+NAMES[k].toLowerCase()+'</button>'}).join('');
     $('#wtNote').hidden=!(S.when==='lt4');
     var wk={lt4:'<4','1to3':'4-12','3plus':'12+'}[S.when]; $('#wk').textContent=wk||'—'; $('#wkTxt').textContent=wk?'weeks to go.':'weeks to go. Tell us the date below.';
-    $('#stepList').innerHTML=plan().map(function(s){return '<li><div><span class="when">'+s.when+'</span><b>'+s.t+'</b><span>'+s.p+'</span></div></li>'}).join('');
+    $('#stepList').innerHTML=plan().map(function(s){return '<li><div><span class="when">'+s.when+'</span><b>'+s.t+'</b><span class="d">'+s.p+'</span></div></li>'}).join('');
     var who=S.who?S.who+', ':'', sumTxt=who+(g.length?g.map(function(x){return NAMES[x]}).join(' + '):'No goals picked yet')+(S.when?', wedding in '+WEEKS[S.when]:'');
     $('#planFor').textContent=g.length?'Your plan for '+g.map(function(x){return NAMES[x].toLowerCase()}).join(', ')+(S.when?', with the wedding in '+WEEKS[S.when]:'')+'.':'Pick your goals and the date above, and this becomes your plan.';
     $('#sum').textContent=sumTxt; $('#hInterest').value=g.map(function(x){return NAMES[x]}).join(', '); $('#hGoal').value=g.join(',');
@@ -370,6 +418,7 @@ footer{padding:28px 16px 40px;text-align:center;font-size:.8rem;color:var(--ink-
   }
   render();
   $('#skip').addEventListener('click',function(){ $('#steps').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}); track('shaadi_skip'); });
+  $('#next1').addEventListener('click',function(e){ e.preventDefault(); $('#date').scrollIntoView({behavior:'smooth'}); });
   $('#see').addEventListener('click',function(e){ var first=$('.scene[data-goal]:not(.off)')||$('#steps'); e.preventDefault(); first.scrollIntoView({behavior:'smooth'}); });
 
   /* form: utm, validation, Lead */

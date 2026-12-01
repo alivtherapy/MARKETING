@@ -146,6 +146,11 @@
   -> 4 Mehendi = Energy -> 5 Sangeet = Weight management (feel strong, never body pressure; <4 weeks note: real weight change
   takes longer) -> 6 Saat phere = 7-step plan timed to the date -> 7 Family (safety, last session 5-7 days before, group
   booking) -> 8 Reception (Why ALIV) -> 9 RSVP card form + FAQ. Unpicked goal scenes collapse to one line ('Add glow').
+- v0.2 (Rish): every scene = exactly one screen (100svh, snap mandatory + snap-stop, content centred, checked to fit at
+  360x640, 390x664, 1366x768). 11 scenes: Invite, Planning (goals only), The date (when + who), Haldi, Mehendi, Sangeet,
+  Saat phere (compact 7 rows, details hidden under 900px tall), Family (pregnancy line removed), Reception, Questions (FAQ),
+  RSVP = maroon/gold shaadi invitation card ('Shubh Vivah · RSVP', 'You're invited', underline fields). Unpicked goal scenes
+  are removed from the film (not collapsed); '+ Add glow' chips sit in Saat phere. Petals fade out (mask + keyframe opacity).
 - landing-pages/lp-shaadi/index.html (32 KB) + preview/wireframe-shaadi.html. ?goal=glow|energy|weight|all, ?who=Bride.
   Hidden: source lp-shaadi, form_position rsvp, interest, readiness (plan summary), goal, utm_*; fields wedding_date, group.
   Placeholders: scene backgrounds = gradients (data-video slot per scene), [Glow drip]/[Energy drip] names + ingredients,
