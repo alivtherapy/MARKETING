@@ -139,6 +139,18 @@
   2018, Makki 2018, Wastyk 2021, Halmos 2014, Imhann 2016, Allen 2018, Cryan 2019). Team: Sunita, Rajesh (gut/liver lead),
   Rishi, Ramesh Bhonde. Gut test panel marked '[ALIV to confirm]'. Proof slot empty.
 
+## Shaadi campaign LP (WIREFRAME v0.1, Dec 1)
+- Concept: 'your shaadi, in scenes': one page = a scroll-through wedding film. 9 full-screen scenes (scroll-snap proximity,
+  film-timeline bar with chapter ticks, 'Skip to my plan'): 1 Invite (problem only, countdown) -> 2 Planning table (MULTI-select
+  goal cards Glow/Energy/Weight + 'I want all three', weeks-to-wedding <4w/1-3m/3m+, who Bride/Groom/Family) -> 3 Haldi = Glow
+  -> 4 Mehendi = Energy -> 5 Sangeet = Weight management (feel strong, never body pressure; <4 weeks note: real weight change
+  takes longer) -> 6 Saat phere = 7-step plan timed to the date -> 7 Family (safety, last session 5-7 days before, group
+  booking) -> 8 Reception (Why ALIV) -> 9 RSVP card form + FAQ. Unpicked goal scenes collapse to one line ('Add glow').
+- landing-pages/lp-shaadi/index.html (32 KB) + preview/wireframe-shaadi.html. ?goal=glow|energy|weight|all, ?who=Bride.
+  Hidden: source lp-shaadi, form_position rsvp, interest, readiness (plan summary), goal, utm_*; fields wedding_date, group.
+  Placeholders: scene backgrounds = gradients (data-video slot per scene), [Glow drip]/[Energy drip] names + ingredients,
+  evidence labels, group/bridal package, skin lead doctor, scene names need Rish's OK (cultural fit). No tracking block yet.
+
 ## Design skills + tools (ingested Dec 1)
 - Project skills in .claude/skills/ (load at session start; MIT):
   - design-taste-frontend = leonxlnx/taste-skill 2.5.1 (anti-template frontend: layout, copy, photos, motion, checker scripts in

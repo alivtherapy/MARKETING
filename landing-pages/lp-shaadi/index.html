@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Your shaadi, in scenes | ALIV Regenerative Wellness</title>
+<meta name="description" content="Glow, energy and feeling your best for every function. Pick what you want, tell us the date, and ALIV's doctors build one plan around it.">
+<meta name="theme-color" content="#FFF6E8">
+<link rel="preload" as="font" type="font/woff2" href="fonts/avenir_heavy-webfont.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/gordita-regular-webfont.woff2" crossorigin>
+<!-- WIREFRAME v0.1: placeholder scenes. Each .scene has data-video="<file>" where its 4-6 s loop + poster will go. Tracking block is added at build. -->
+<style>
+@font-face{font-family:"Avenir Heavy";src:url(fonts/avenir_heavy-webfont.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Gordita";src:url(fonts/gordita-regular-webfont.woff2) format("woff2");font-display:swap}
+:root{--ink:#3B1F14;--ink-soft:#6E4E3F;--green:#075330;--teal:#17766B;--yellow:#F2C200;--gold:#C8902E;--rose:#B4415A;--cream:#FFF6E8;
+  --display:"Avenir Heavy",system-ui,sans-serif;--body:"Gordita",system-ui,sans-serif;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-snap-type:y proximity;scroll-behavior:smooth}
+body{font-family:var(--body);font-kerning:none;color:var(--ink);background:var(--cream);line-height:1.55;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,b{font-kerning:normal;font-family:var(--display)}
+a{color:var(--teal)}
+button{font:inherit;cursor:pointer;touch-action:manipulation}
+/* top bar + film timeline */
+.bar{position:fixed;inset:0 0 auto;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:10px 16px;padding-top:max(10px,env(safe-area-inset-top));
+  background:rgba(255,246,232,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(201,162,126,.25)}
+.bar img{height:44px;width:auto}
+.skip{background:#fff;border:1px solid #EAD7BE;border-radius:999px;padding:8px 14px;font-family:var(--display);font-size:.82rem;color:var(--ink)}
+.film{position:fixed;left:16px;right:16px;top:calc(max(10px,env(safe-area-inset-top)) + 54px);z-index:40;display:flex;gap:4px}
+.film i{flex:1;height:3px;border-radius:3px;background:rgba(59,31,20,.15);overflow:hidden;position:relative}
+.film i b{position:absolute;inset:0;background:var(--gold);transform-origin:left;transform:scaleX(var(--p,0))}
+.film-lbl{position:fixed;top:calc(max(10px,env(safe-area-inset-top)) + 62px);background:rgba(255,246,232,.85);border-radius:6px;padding:2px 6px;left:16px;z-index:40;font-family:var(--display);font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft)}
+/* scenes */
+.scene{position:relative;min-height:100svh;scroll-snap-align:start;scroll-margin-top:86px;display:grid;align-items:end;padding:150px 16px 48px;overflow:hidden;isolation:isolate}
+.scene .bg{position:absolute;inset:0;z-index:-2}
+.scene .bg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,246,232,0) 30%,rgba(255,246,232,.75) 72%,rgba(255,246,232,.96))}
+.scene.dark .bg:after{background:linear-gradient(180deg,rgba(20,8,4,0) 25%,rgba(20,8,4,.55) 65%,rgba(20,8,4,.85))}
+.scene.dark,.scene.dark h2,.scene.dark .cap{color:#FFF3E2}.scene.dark .sub{color:#F2DCC6}
+.ph-tag{position:absolute;top:132px;right:16px;max-width:60%;z-index:2;font:600 .62rem var(--display);letter-spacing:.12em;text-transform:uppercase;background:rgba(255,255,255,.75);color:#7A5A44;border:1px dashed #C9A27E;border-radius:8px;padding:5px 8px}
+.in{max-width:640px;width:100%;margin:0 auto}
+.chap{font:600 .72rem var(--display);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:10px}
+.chap:before{content:"";width:22px;height:2px;background:var(--gold)}
+h1,h2{font-size:clamp(2rem,7.5vw,3.4rem);line-height:1.06;margin:12px 0 10px;color:var(--ink)}
+h1 em,h2 em{font-style:normal;color:var(--rose)}
+.cap{font-size:1.05rem;color:var(--ink-soft);max-width:520px}
+.sub{font-size:.92rem;color:var(--ink-soft);margin-top:10px}
+.cite{font-size:.7em;vertical-align:super;color:var(--teal);text-decoration:none}
+/* subtitle-style reveal: lines appear like captions (no hiding of content at rest) */
+@media (prefers-reduced-motion:no-preference){
+  .scene .line{opacity:.001;transform:translateY(10px)}
+  .scene.on .line{opacity:1;transform:none;transition:opacity .7s var(--ease),transform .7s var(--ease)}
+  .scene.on .line:nth-child(2){transition-delay:.12s}.scene.on .line:nth-child(3){transition-delay:.24s}.scene.on .line:nth-child(4){transition-delay:.36s}.scene.on .line:nth-child(5){transition-delay:.48s}
+  .petals i{animation:fall linear infinite}
+  .glowpulse{animation:pulse 5s ease-in-out infinite}
+}
+.no-js .scene .line{opacity:1;transform:none}
+@keyframes fall{from{transform:translate3d(0,-10vh,0) rotate(0)}to{transform:translate3d(30px,110vh,0) rotate(320deg)}}
+@keyframes pulse{50%{opacity:.6;transform:scale(1.06)}}
+.petals{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.petals i{position:absolute;top:-6vh;width:14px;height:10px;border-radius:60% 40% 60% 40%;background:#F3A83B;opacity:.85}
+/* scene palettes (placeholders for video loops) */
+.s-invite .bg{background:radial-gradient(70% 50% at 50% 30%,#FFE3B0,transparent 70%),linear-gradient(160deg,#FFF1D9,#F7D9C0 60%,#F2C7B3)}
+.s-plan .bg{background:radial-gradient(60% 40% at 80% 20%,#FFE9C7,transparent 70%),linear-gradient(170deg,#FFF7EC,#F5E6D3)}
+.s-haldi .bg{background:radial-gradient(60% 45% at 70% 25%,#FFE27A,transparent 70%),linear-gradient(170deg,#FFD84D,#F6B42C 55%,#E8962A)}
+.s-mehendi .bg{background:radial-gradient(60% 45% at 30% 20%,#B8D98B,transparent 70%),linear-gradient(170deg,#7FA65A,#4F7A3A 60%,#2F5228)}
+.s-sangeet .bg{background:radial-gradient(50% 40% at 20% 15%,rgba(255,120,180,.6),transparent 70%),radial-gradient(50% 40% at 85% 25%,rgba(130,110,255,.55),transparent 70%),linear-gradient(170deg,#3A1240,#1E0B2A)}
+.s-phere .bg{background:radial-gradient(45% 35% at 50% 40%,#FFB347,transparent 70%),linear-gradient(170deg,#8E1B2B,#5E0F1C 60%,#3A0912)}
+.s-family .bg{background:radial-gradient(60% 45% at 70% 20%,#FFD9B8,transparent 70%),linear-gradient(170deg,#FCE3D2,#F2CFC0)}
+.s-reception .bg{background:radial-gradient(60% 40% at 50% 15%,rgba(255,224,160,.7),transparent 70%),linear-gradient(170deg,#173B37,#0F2B28)}
+.s-rsvp .bg{background:linear-gradient(170deg,#FFF6E8,#FBEBD7)}
+.motif{position:absolute;z-index:-1;opacity:.5}
+/* 1 invite */
+.invite-card{background:#fff;border:1px solid #EAD7BE;border-radius:22px;padding:22px;box-shadow:0 30px 60px rgba(120,60,20,.15);max-width:460px}
+.count{display:flex;gap:10px;align-items:baseline;margin-top:6px}.count b{font-size:3rem;color:var(--rose);line-height:1}
+/* 2 builder */
+.q{margin-top:18px}.q h3{font-size:1rem;margin-bottom:10px;color:var(--ink)}
+.goals{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.goal{background:#fff;border:2px solid #EAD7BE;border-radius:18px;padding:14px 10px;text-align:center;transition:transform .16s var(--ease),border-color .2s,background .2s}
+.goal:active{transform:scale(.97)}
+.goal .ic{font-size:1.6rem;display:block}.goal b{display:block;font-size:.95rem;margin-top:4px;color:var(--ink)}.goal span{font-size:.74rem;color:var(--ink-soft)}
+.goal[aria-pressed=true]{border-color:var(--rose);background:#FFF0F2;box-shadow:0 10px 24px rgba(180,65,90,.18)}
+.goal[aria-pressed=true]:after{content:"✓";position:absolute;top:8px;right:10px;color:var(--rose);font-weight:700}
+.goal{position:relative}
+.all{margin-top:10px;background:none;border:0;color:var(--rose);font-family:var(--display);text-decoration:underline;text-underline-offset:3px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:#fff;border:1.5px solid #EAD7BE;border-radius:999px;padding:9px 14px;font-size:.9rem;color:var(--ink);transition:transform .16s var(--ease)}
+.chip:active{transform:scale(.97)}.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#FFF6E8}
+.go{margin-top:22px}
+/* goal scenes: collapse when not picked */
+.scene.off{min-height:auto;padding:28px 16px;scroll-snap-align:none}
+.scene.off .full{display:none}.scene .mini{display:none}.scene.off .mini{display:flex}
+.mini{align-items:center;justify-content:space-between;gap:12px;background:rgba(255,255,255,.85);border:1px dashed #C9A27E;border-radius:16px;padding:14px 16px;max-width:640px;width:100%;margin:0 auto;color:var(--ink)}
+.mini button{background:var(--ink);color:#FFF6E8;border:0;border-radius:999px;padding:8px 14px;font-family:var(--display);font-size:.82rem}
+.help{display:grid;gap:10px;margin-top:16px}
+.help div{background:rgba(255,255,255,.88);border-radius:16px;padding:14px 16px;color:var(--ink)}
+.scene.dark .help div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#FFF3E2}
+.help b{display:block;font-size:.98rem}.help p{font-size:.88rem;margin-top:2px;opacity:.9}
+.tier{display:inline-block;font:600 .62rem var(--display);letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:3px 8px;margin-top:6px;background:#FFF1CC;color:#7A5A00}
+/* 6 seven steps */
+.steps{list-style:none;display:grid;gap:8px;margin-top:16px;counter-reset:s}
+.steps li{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.1);border:1px solid rgba(255,214,150,.3);border-radius:14px;padding:12px 14px;color:#FFF3E2}
+.steps li:before{counter-increment:s;content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#FFB347;color:#3A0912;font-family:var(--display);font-size:.85rem}
+.steps li b{display:block}.steps li span{font-size:.86rem;opacity:.9}
+.when{font:600 .7rem var(--display);letter-spacing:.12em;text-transform:uppercase;color:#FFD18A;display:block;margin-bottom:2px}
+/* 8 doctors */
+.docs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.doc{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:10px;color:#FFF3E2;font-size:.78rem}
+.doc i{display:block;aspect-ratio:1;border-radius:10px;background:rgba(255,255,255,.14);margin-bottom:6px}
+.doc b{display:block;font-size:.8rem}
+.press{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:14px;font:600 .72rem var(--display);letter-spacing:.06em;color:#F2DCC6;opacity:.8}
+/* 9 rsvp */
+.rsvp{background:#fff;border:1px solid #EAD7BE;border-radius:24px;padding:22px;box-shadow:0 30px 60px rgba(120,60,20,.12);position:relative}
+.rsvp:before{content:"";position:absolute;inset:8px;border:1px solid #F0DFC6;border-radius:18px;pointer-events:none}
+.rsvp h2{font-size:clamp(1.7rem,6vw,2.4rem);margin-top:4px}
+.summary{background:#FFF6E8;border-radius:12px;padding:10px 12px;font-size:.88rem;color:var(--ink-soft);margin:10px 0 4px}
+form{display:grid;gap:6px;position:relative}
+label{font:600 .84rem var(--display);color:var(--ink);margin-top:8px}
+input,select{font:inherit;font-size:16px;padding:13px 14px;border-radius:12px;border:1.5px solid #E2CDB2;background:#fff;width:100%;color:var(--ink)}
+.is-err{border-color:#C8102E}
+.alert{background:#FFF5F5;border:1px solid #F3C5CB;color:#8E0B20;border-radius:12px;padding:10px 12px;font-size:.9rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--yellow);color:#2A1D04;border:0;border-radius:999px;padding:15px 26px;font-family:var(--display);font-size:1rem;text-decoration:none;box-shadow:0 10px 24px rgba(242,194,0,.32);transition:transform .16s var(--ease)}
+.btn:active{transform:scale(.97)}
+form .btn{width:100%;margin-top:14px}
+.check{display:flex;gap:10px;align-items:center;font-family:var(--body);font-weight:400;font-size:.9rem}.check input{width:20px;height:20px;accent-color:var(--rose)}
+.wa{display:block;text-align:center;margin-top:12px;font-family:var(--display);color:var(--teal);text-decoration:none}
+.faq{margin-top:22px}.faq details{border-top:1px solid #EAD7BE;padding:12px 2px}.faq summary{cursor:pointer;font-family:var(--display);list-style:none}
+.faq summary::-webkit-details-marker{display:none}.faq summary:after{content:"+";float:right;color:var(--rose)}.faq details[open] summary:after{content:"–"}.faq p{font-size:.92rem;color:var(--ink-soft);margin-top:6px}
+.disc{font-size:.76rem;color:var(--ink-soft);margin-top:16px}
+footer{padding:28px 16px 40px;text-align:center;font-size:.8rem;color:var(--ink-soft)}
+@media (hover:hover){.goal:hover,.chip:hover{border-color:#D9B48A}.btn:hover{filter:brightness(1.04)}.skip:hover{border-color:#C9A27E}}
+@media (min-width:960px){.scene{align-items:center;padding:120px 8vw 60px}.in{margin:0}.goals{max-width:520px}.docs{grid-template-columns:repeat(6,1fr)}.help{grid-template-columns:repeat(3,1fr)}
+  .steps{grid-template-columns:1fr 1fr}.s-rsvp .in{display:grid;grid-template-columns:1fr 1fr;gap:40px;max-width:1040px;margin:0 auto}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="no-js">
+<script>document.body.classList.remove('no-js')</script>
+<div class="bar"><img src="img/logo/aliv-green.webp" alt="ALIV Regenerative Wellness by Dr. Tandulwadkar" width="360" height="214"><button class="skip" type="button" id="skip">Skip to my plan</button></div>
+<div class="film" id="film" aria-hidden="true"></div><div class="film-lbl" id="filmLbl" aria-hidden="true"></div>
+<main>
+
+<!-- 1. INVITE: the problem only -->
+<section class="scene s-invite" data-chap="The invite" data-video="invite.mp4">
+  <div class="bg"></div><div class="petals" id="petals"></div><span class="ph-tag">Video loop: an invite opens, marigold petals fall</span>
+  <div class="in">
+    <span class="chap line">You're invited</span>
+    <h1 class="line">Months of planning. <em>A week of functions.</em> Every photo, every night.</h1>
+    <p class="cap line">Haldi in the morning, sangeet till 2 am, the pheras the next day. The wedding asks a lot of you, and it starts weeks before.</p>
+    <div class="invite-card line" style="margin-top:18px"><span class="chap">The countdown</span><div class="count"><b id="wk">—</b><span id="wkTxt">weeks to go. Tell us the date below.</span></div></div>
+  </div>
+</section>
+
+<!-- 2. PLANNING TABLE: build your plan (multi-select) -->
+<section class="scene s-plan" id="plan" data-chap="Planning" data-video="planning.mp4">
+  <div class="bg"></div><span class="ph-tag">Video loop: invitation cards on a table, hands picking</span>
+  <div class="in">
+    <span class="chap line">The planning table</span>
+    <h2 class="line">What do you want for <em>the big week?</em></h2>
+    <p class="cap line">Pick as many as you like. Your plan builds around all of them.</p>
+    <div class="q line"><h3>1. What you'd like</h3>
+      <div class="goals" role="group" aria-label="Goals">
+        <button class="goal" type="button" data-goal="glow" aria-pressed="false"><span class="ic">✨</span><b>Glow</b><span>Skin that holds up</span></button>
+        <button class="goal" type="button" data-goal="energy" aria-pressed="false"><span class="ic">⚡</span><b>Energy</b><span>For every function</span></button>
+        <button class="goal" type="button" data-goal="weight" aria-pressed="false"><span class="ic">💪</span><b>Weight</b><span>Feel strong, fit right</span></button>
+      </div><button class="all" type="button" id="all">I want all three</button></div>
+    <div class="q line"><h3>2. When is the wedding?</h3>
+      <div class="chips" role="group" aria-label="Weeks to the wedding" data-q="when">
+        <button class="chip" type="button" data-v="lt4" aria-pressed="false">Under 4 weeks</button><button class="chip" type="button" data-v="1to3" aria-pressed="false">1 to 3 months</button><button class="chip" type="button" data-v="3plus" aria-pressed="false">3+ months</button></div></div>
+    <div class="q line"><h3>3. Who is it for?</h3>
+      <div class="chips" role="group" aria-label="Who it is for" data-q="who">
+        <button class="chip" type="button" data-v="Bride" aria-pressed="false">Bride</button><button class="chip" type="button" data-v="Groom" aria-pressed="false">Groom</button><button class="chip" type="button" data-v="Family" aria-pressed="false">Family or bridal party</button></div></div>
+    <a class="btn go line" href="#haldi" id="see">See my plan &darr;</a>
+  </div>
+</section>
+
+<!-- 3. HALDI = glow -->
+<section class="scene s-haldi" id="haldi" data-chap="Haldi" data-goal="glow" data-video="haldi.mp4">
+  <div class="bg"></div><span class="ph-tag">Video loop: haldi, turmeric paste, morning light, laughter</span>
+  <div class="mini"><span>✨ Glow isn't in your plan.</span><button type="button" data-add="glow">Add glow</button></div>
+  <div class="in full">
+    <span class="chap line">Haldi · Glow</span>
+    <h2 class="line">Skin that's ready <em>before the haldi.</em></h2>
+    <p class="cap line">Glow comes from what's underneath: sleep, water, food and the levels your skin runs on. We check those first, then add what helps.</p>
+    <div class="help line">
+      <div><b>Check</b><p>Iron, B12 and vitamin D, which show up in skin and hair.</p></div>
+      <div><b>Basics</b><p>Sleep before midnight, 3 litres of water, protein at every meal.</p></div>
+      <div><b>[Glow drip name]</b><p>[Ingredients to confirm]. Your doctor decides if it fits.</p><span class="tier">Evidence label to add</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. MEHENDI = energy -->
+<section class="scene s-mehendi dark" id="mehendi" data-chap="Mehendi" data-goal="energy" data-video="mehendi.mp4">
+  <div class="bg"></div><span class="ph-tag">Video loop: mehendi being applied, fairy lights, late night</span>
+  <div class="mini"><span>⚡ Energy isn't in your plan.</span><button type="button" data-add="energy">Add energy</button></div>
+  <div class="in full">
+    <span class="chap line">Mehendi · Energy</span>
+    <h2 class="line">Hours of sitting. <em>Then the sangeet.</em></h2>
+    <p class="cap line">Late nights back to back drain you fast. We look for what's running low, then plan around the functions.</p>
+    <div class="help line">
+      <div><b>Check</b><p>Iron, B12, vitamin D and thyroid, the usual reasons for running on empty.</p></div>
+      <div><b>Basics</b><p>A steady bedtime in the weeks before, light dinners on function nights, water through the day.</p></div>
+      <div><b>[Energy drip name]</b><p>[Ingredients to confirm]. Your doctor decides if it fits.</p><span class="tier">Evidence label to add</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. SANGEET = weight management (confidence, never body pressure) -->
+<section class="scene s-sangeet dark" id="sangeet" data-chap="Sangeet" data-goal="weight" data-video="sangeet.mp4">
+  <div class="bg"></div><span class="ph-tag">Video loop: sangeet dance floor, coloured lights, friends dancing</span>
+  <div class="mini"><span>💪 Weight management isn't in your plan.</span><button type="button" data-add="weight">Add it</button></div>
+  <div class="in full">
+    <span class="chap line">Sangeet · Weight management</span>
+    <h2 class="line">Dance all night. <em>Feel strong in every outfit.</em></h2>
+    <p class="cap line">Weight management done steadily, measured in inches and energy, with checks before anything is added.</p>
+    <div class="help line">
+      <div><b>Check</b><p>Body composition, thyroid and blood sugar, so the plan fits your body.</p></div>
+      <div><b>Basics</b><p>Protein first, zone 2 walks, a 10 to 11 hour eating window.</p></div>
+      <div><b>Medical support</b><p>Only if your doctor advises it after the checks.</p></div>
+    </div>
+    <p class="sub line" id="wtNote" hidden>With under 4 weeks to go, we'll focus on energy, glow and feeling good. Real weight change takes longer.</p>
+  </div>
+</section>
+
+<!-- 6. SAAT PHERE = 7-step plan, timed to the date -->
+<section class="scene s-phere dark" id="steps" data-chap="Saat phere" data-video="phere.mp4">
+  <div class="bg"></div><div class="motif glowpulse" style="left:50%;top:30%;width:240px;height:240px;margin-left:-120px;border-radius:50%;background:radial-gradient(#FFC266,transparent 70%)"></div>
+  <span class="ph-tag">Video loop: sacred fire, close-up, slow circles</span>
+  <div class="in">
+    <span class="chap line">Saat phere · Your plan</span>
+    <h2 class="line">Seven steps, <em>timed to your date.</em></h2>
+    <p class="cap line" id="planFor">Pick your goals and the date above, and this becomes your plan.</p>
+    <ol class="steps line" id="stepList"></ol>
+  </div>
+</section>
+
+<!-- 7. FAMILY = safety + group -->
+<section class="scene s-family" id="family" data-chap="Family" data-video="family.mp4">
+  <div class="bg"></div><span class="ph-tag">Video loop: family getting ready together, mirror, smiles</span>
+  <div class="in">
+    <span class="chap line">The family</span>
+    <h2 class="line">Safe first. <em>Bring the whole family.</em></h2>
+    <div class="help line">
+      <div><b>Planning a pregnancy?</b><p>Tell your doctor first. Some drips and checks change.</p></div>
+      <div><b>Nothing new in the last week</b><p>We finish 5 to 7 days before the first function, so there are no surprises.</p></div>
+      <div><b>Booking for a group?</b><p>Bride, groom, parents, the bridal party. [Group or bridal package to confirm]</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. RECEPTION = why ALIV -->
+<section class="scene s-reception dark" id="aliv" data-chap="Reception" data-video="reception.mp4">
+  <div class="bg"></div><span class="ph-tag">Video loop: reception lights, stage, slow pan</span>
+  <div class="in">
+    <span class="chap line">Reception · Who's looking after you</span>
+    <h2 class="line">Doctors first. <em>Then the drips.</em></h2>
+    <p class="cap line">ALIV Regenerative Wellness: super-specialised doctors, ICU-trained nurses, clinics in Pune and Mumbai.</p>
+    <div class="docs line">
+      <div class="doc"><i></i><b>Dr. Sunita Tandulwadkar</b>Medical Director &amp; Founder</div>
+      <div class="doc"><i></i><b>Dr. Rajesh Tandulwadkar</b>Medical Director</div>
+      <div class="doc"><i></i><b>Rishi Tandulwadkar</b>Founder &amp; CEO</div>
+      <div class="doc"><i></i><b>Dr. Samta Singhania</b>ObGyn</div>
+      <div class="doc"><i></i><b>[Skin lead]</b>[To confirm]</div>
+      <div class="doc"><i></i><b>Dr. Labhdy Nirmal</b>Thyroid</div>
+    </div>
+    <div class="press line"><span>As featured in</span><span>Femina</span><span>Mid-day</span><span>Pune Times</span><span>Pune Mirror</span><span>Sakal</span></div>
+  </div>
+</section>
+
+<!-- 9. RSVP = form + FAQ -->
+<section class="scene s-rsvp" id="rsvp" data-chap="RSVP" data-video="">
+  <div class="bg"></div>
+  <div class="in">
+    <div>
+      <span class="chap line">RSVP</span>
+      <h2 class="line">Save the date <em>with your doctor.</em></h2>
+      <p class="cap line">A doctor's team calls you back to plan your first visit.</p>
+      <div class="faq line">
+        <details><summary>How early should I start?</summary><p>Two to three months gives the most room. Glow and energy can still help with less, and real weight change needs the most time.</p></details>
+        <details><summary>The wedding is in 2 weeks. Is it too late?</summary><p>Not for checks, basics and energy. Your doctor will tell you honestly what fits the time left.</p></details>
+        <details><summary>Can the groom or family join?</summary><p>Yes. Tell us who is coming and we'll plan visits together.</p></details>
+        <details><summary>Is it safe right before the wedding?</summary><p>We finish 5 to 7 days before the first function and never start anything new in the last week.</p></details>
+      </div>
+    </div>
+    <div class="rsvp line">
+      <span class="chap">RSVP card</span><h2>Your shaadi plan</h2>
+      <p class="summary" id="sum">Goals and date from above appear here.</p>
+      <form method="post" class="lead-form" id="fm" novalidate>
+        <input type="hidden" name="source" value="lp-shaadi"><input type="hidden" name="form_position" value="rsvp">
+        <input type="hidden" name="interest" id="hInterest" value=""><input type="hidden" name="readiness" id="hPlan" value="">
+        <input type="hidden" name="goal" id="hGoal" value=""><input type="hidden" name="utm_source" value=""><input type="hidden" name="utm_campaign" value=""><input type="hidden" name="utm_content" value="">
+        <label for="n">Name</label><input id="n" name="name" type="text" autocomplete="name" required maxlength="80">
+        <label for="p">Phone</label><input id="p" name="phone" type="tel" autocomplete="tel" inputmode="numeric" required maxlength="10">
+        <label for="d">Wedding date</label><input id="d" name="wedding_date" type="date">
+        <label for="c">City</label><select id="c" name="city"><option>Pune</option><option>Mumbai</option><option>Other</option></select>
+        <label class="check"><input type="checkbox" name="group" value="yes"> I'm booking for more than one person</label>
+        <div class="alert" hidden></div>
+        <button class="btn" type="submit">Send my RSVP</button>
+      </form>
+      <a class="wa" href="https://wa.me/917719988811?text=Hi%20ALIV%2C%20I%27d%20like%20a%20shaadi%20plan." target="_blank" rel="noopener">Prefer WhatsApp? Message us &rarr;</a>
+      <p class="disc">Information, not a diagnosis. Drips and medicines only after a doctor's assessment. No result is guaranteed.</p>
+    </div>
+  </div>
+</section>
+</main>
+<footer>ALIV Regenerative Wellness by Dr. Tandulwadkar · 6th Floor, Kumar Business Centre, Bund Garden Rd, Pune 411001 · 7th Floor, K L Regalia, Linking Rd, Khar West, Mumbai 400052</footer>
+
+<script>
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+  var q=new URLSearchParams(location.search), S={goals:{},when:'',who:''};
+  function track(n,d){try{if(window.gtag)gtag('event',n,d||{});if(window.fbq)fbq('trackCustom',n,d||{});}catch(x){}}
+  var NAMES={glow:'Glow',energy:'Energy',weight:'Weight management'};
+
+  /* film timeline: one tick per scene, fills as you scroll through it */
+  var scenes=$$('.scene'), film=$('#film'), lbl=$('#filmLbl');
+  scenes.forEach(function(){var i=document.createElement('i');i.appendChild(document.createElement('b'));film.appendChild(i);});
+  var ticks=$$('#film i b');
+  function onScroll(){ var vh=innerHeight, cur=0;
+    scenes.forEach(function(s,i){ var r=s.getBoundingClientRect(), p=Math.min(1,Math.max(0,(vh*.6-r.top)/Math.max(1,r.height)));
+      ticks[i].style.setProperty('--p',p.toFixed(3)); if(r.top<vh*.6) cur=i; });
+    lbl.textContent=(cur+1)+' / '+scenes.length+' · '+scenes[cur].dataset.chap; }
+  addEventListener('scroll',onScroll,{passive:true}); addEventListener('resize',onScroll); onScroll();
+
+  /* captions appear when a scene comes into view (content is never hidden without JS or with reduced motion) */
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('on'); track('scene_view',{scene:e.target.dataset.chap}); io.unobserve(e.target);} });},{threshold:.25});
+  scenes.forEach(function(s){io.observe(s)});
+
+  /* falling marigold petals (placeholder for the invite video) */
+  var pet=$('#petals'); if(pet && !matchMedia('(prefers-reduced-motion: reduce)').matches){ for(var i=0;i<18;i++){var e=document.createElement('i');e.style.left=(Math.random()*100)+'%';e.style.animationDuration=(7+Math.random()*7)+'s';e.style.animationDelay=(-Math.random()*12)+'s';e.style.background=['#F3A83B','#F07A2B','#F9C74F'][i%3];pet.appendChild(e);} }
+
+  /* builder: multi-select goals, one answer for when + who */
+  var goalBtns=$$('.goal');
+  function setGoal(g,on){ S.goals[g]=on; goalBtns.forEach(function(b){ if(b.dataset.goal===g) b.setAttribute('aria-pressed',on); }); }
+  goalBtns.forEach(function(b){ b.addEventListener('click',function(){ setGoal(b.dataset.goal,!S.goals[b.dataset.goal]); track('shaadi_goal',{goal:b.dataset.goal,on:!!S.goals[b.dataset.goal]}); render(); }); });
+  $('#all').addEventListener('click',function(){ ['glow','energy','weight'].forEach(function(g){setGoal(g,true)}); track('shaadi_goal',{goal:'all'}); render(); });
+  $$('.chips').forEach(function(grp){ $$('.chip',grp).forEach(function(c){ c.addEventListener('click',function(){
+    $$('.chip',grp).forEach(function(x){x.setAttribute('aria-pressed',x===c)}); S[grp.dataset.q]=c.dataset.v; track('shaadi_'+grp.dataset.q,{v:c.dataset.v}); render(); }); }); });
+  $$('[data-add]').forEach(function(b){ b.addEventListener('click',function(){ setGoal(b.dataset.add,true); render(); }); });
+  ['glow','energy','weight'].forEach(function(g){ if(q.get('goal')===g||q.get('goal')==='all') setGoal(g,true); });
+  if(q.get('who')) { var w=$('.chips[data-q=who] .chip[data-v="'+q.get('who')+'"]'); if(w){w.click();} }
+
+  /* the 7-step plan, timed to the date */
+  var WEEKS={lt4:'under 4 weeks','1to3':'1 to 3 months','3plus':'3+ months'};
+  function plan(){
+    var g=Object.keys(S.goals).filter(function(k){return S.goals[k]}), w=S.when||'1to3', short=w==='lt4';
+    var t= w==='3plus' ? ['Week 1','Weeks 1-2','Weeks 2-10','Every 4 weeks','5-7 days before','During the functions','After the wedding']
+         : short ? ['This week','Day 1','Days 3-20','Weekly','5-7 days before','During the functions','After the wedding']
+                 : ['Week 1','Week 1','Weeks 2-8','Every 2 weeks','5-7 days before','During the functions','After the wedding'];
+    var drips=g.filter(function(x){return x!=='weight'}).map(function(x){return '['+NAMES[x]+' drip]'}).join(' + ')||'the drips your doctor advises';
+    return [
+      ['Doctor consult and checks','Bloods matched to '+(g.length?g.map(function(x){return NAMES[x].toLowerCase()}).join(', '):'your goals')+'.'],
+      ['Your written plan','One plan for everything you picked, not '+(g.length||'three')+' separate ones.'],
+      ['Basics, every day','Sleep, water, protein'+(S.goals.weight?', zone 2 walks':'')+'. The part that makes everything else work.'],
+      [short?'Sessions':'Sessions, spaced out', drips+(S.goals.weight&&!short?', plus weight management support if your doctor advises it':'')+'.'],
+      ['Last session','Finished 5 to 7 days before the first function. Nothing new in the final week.'],
+      ['Touch-ups','Only if your doctor plans one between functions.'],
+      ['After the wedding','A review, and a maintenance plan if you want to keep going.']
+    ].map(function(s,i){return {when:t[i],t:s[0],p:s[1]}});
+  }
+  function render(){
+    var g=Object.keys(S.goals).filter(function(k){return S.goals[k]});
+    $$('.scene[data-goal]').forEach(function(s){ s.classList.toggle('off', g.length>0 && !S.goals[s.dataset.goal]); });
+    $('#wtNote').hidden=!(S.when==='lt4');
+    var wk={lt4:'<4','1to3':'4-12','3plus':'12+'}[S.when]; $('#wk').textContent=wk||'—'; $('#wkTxt').textContent=wk?'weeks to go.':'weeks to go. Tell us the date below.';
+    $('#stepList').innerHTML=plan().map(function(s){return '<li><div><span class="when">'+s.when+'</span><b>'+s.t+'</b><span>'+s.p+'</span></div></li>'}).join('');
+    var who=S.who?S.who+', ':'', sumTxt=who+(g.length?g.map(function(x){return NAMES[x]}).join(' + '):'No goals picked yet')+(S.when?', wedding in '+WEEKS[S.when]:'');
+    $('#planFor').textContent=g.length?'Your plan for '+g.map(function(x){return NAMES[x].toLowerCase()}).join(', ')+(S.when?', with the wedding in '+WEEKS[S.when]:'')+'.':'Pick your goals and the date above, and this becomes your plan.';
+    $('#sum').textContent=sumTxt; $('#hInterest').value=g.map(function(x){return NAMES[x]}).join(', '); $('#hGoal').value=g.join(',');
+    $('#hPlan').value=sumTxt;
+  }
+  render();
+  $('#skip').addEventListener('click',function(){ $('#steps').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}); track('shaadi_skip'); });
+  $('#see').addEventListener('click',function(e){ var first=$('.scene[data-goal]:not(.off)')||$('#steps'); e.preventDefault(); first.scrollIntoView({behavior:'smooth'}); });
+
+  /* form: utm, validation, Lead */
+  var f=$('#fm'); ['utm_source','utm_campaign','utm_content'].forEach(function(k){ f.querySelector('[name='+k+']').value=q.get(k)||''; });
+  var ph=$('#p'); ph.addEventListener('input',function(){ var c=this.value.replace(/\D/g,'').slice(0,10); if(this.value!==c) this.value=c; });
+  f.addEventListener('submit',function(e){ var m=[], n=$('#n'), err=$('.alert',f); [n,ph].forEach(function(x){x.classList.remove('is-err')});
+    if(!n.value.trim()){m.push('Please enter your name.');n.classList.add('is-err');}
+    if(!/^[0-9]{10}$/.test(ph.value)){m.push('Please enter a 10-digit phone number.');ph.classList.add('is-err');}
+    if(m.length){e.preventDefault();err.innerHTML='<strong>Almost there.</strong> '+m.join(' ');err.hidden=false;return;}
+    try{ if(window.fbq) fbq('track','Lead',{form_position:'rsvp',goals:$('#hGoal').value}); if(window.gtag) gtag('event','lead_submit',{form_position:'rsvp'}); }catch(x){} });
+})();
+</script>
+</body>
+</html>
