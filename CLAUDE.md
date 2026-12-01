@@ -126,6 +126,19 @@
   spot, scene (lifted 0.6 in front, dark lens behind) plays cycle x2 -> flies home. Preview inlines the bundle as data URLs.
   Awaiting: channel (Google/Meta), ALIV's pre-NAD+ blood panel, Prerna consent/quote.
 
+## Service LP template (BUILT Dec 1) + Gut sample
+- One template for every ALIV service page: template/lp/ (shell.html, base.css, base.js, art/*.svg) + one content file per
+  service (content/<slug>.json). Build: `python3 tools/build_lp.py content/gut.json` -> landing-pages/lp-<slug>/ (copies only
+  the images it uses from lp-weight-management) + preview/lp-<slug>-preview.html (tracking stripped, gtag/fbq stubbed).
+- 10 sections: hero (problem only, ?loop= swaps line 2) -> 30-sec self-check (score -> hidden `readiness`) -> what's going on
+  (ONE visual, tabs) -> research cards (Strong/Mixed/Early + refs) -> basics first (3 habits) -> How ALIV (4 pillars, Listen.
+  Plan. Review., tests) -> safety (red flags) -> Why ALIV (creds, team tied to the condition, gallery, press, proof slot) ->
+  form (walk-away list, WhatsApp, clinics) -> FAQ + refs + footer. 2 forms only (main + floating pop-up from #aliv).
+  Hidden fields: source, form_position, readiness, loop, utm_source/campaign/content. First load ~48 KB HTML + 77 KB fonts/logo.
+- lp-gut sample: hook 'Same bloating. Same antacid. Same result.' (?loop=antacid|bloating), 7 PubMed-verified refs (McDonald
+  2018, Makki 2018, Wastyk 2021, Halmos 2014, Imhann 2016, Allen 2018, Cryan 2019). Team: Sunita, Rajesh (gut/liver lead),
+  Rishi, Ramesh Bhonde. Gut test panel marked '[ALIV to confirm]'. Proof slot empty.
+
 ## Brand facts (from alivtherapy.in, Nov 2026)
 - Homepage: "Pioneering Regenerative Medicine & Longevity Since 2016" (therapy pages say "since 2015": unresolved).
 - Panel (about-us): Rishi Tandulwadkar (Founder & CEO), Dr Rajesh Tandulwadkar (Gastro Surgeon & Liver Expert),
