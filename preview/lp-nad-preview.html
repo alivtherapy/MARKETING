@@ -839,33 +839,37 @@ footer h2{color:var(--green-700)}
 </section>
 <!-- 3. SALVAGE PATHWAY (scientifically accurate, step by step) -->
 <section class="light" id="pathway">
-  <div class="sec-h"><span class="eyebrow">"NAD+ can't enter a cell"</span><h2 style="margin-top:12px">Correct, and incomplete. Here's what actually happens.</h2>
-  <p>Intact NAD+ barely crosses the cell membrane. Instead, the body takes it apart outside the cell, carries the pieces in, and rebuilds it. It's called the salvage pathway<a class="cite" href="#refs">8</a>.</p></div>
-  <div class="sv" id="sv" data-s="1">
-    <svg class="sv-svg" viewBox="0 0 900 470" role="img" aria-label="Salvage pathway: outside the cell ENPP1 and CD73 break NAD+ down to NR, and CD38 releases nicotinamide; both enter the cell, NRK and NAMPT turn them into NMN, NMNAT rebuilds NAD+, and NAD+ used by sirtuins and PARPs is recycled as nicotinamide.">
-      <defs><marker id="arrH" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
-      <rect x="0" y="0" width="350" height="470" rx="22" class="zone-out"/><rect x="350" y="0" width="550" height="470" rx="22" class="zone-in"/><rect x="340" y="0" width="30" height="470" class="zone-in"/>
-      <text x="24" y="36" class="zl">Outside the cell</text><text x="392" y="36" class="zl">Inside the cell</text>
-      <path d="M355 10v450" class="mem"/>
-      <g class="tp s2"><rect x="341" y="117" width="28" height="46" rx="10"/><text x="355" y="108" text-anchor="middle" class="tpl">ENT</text></g>
-      <g class="tp s2"><rect x="341" y="307" width="28" height="46" rx="10"/><text x="355" y="298" text-anchor="middle" class="tpl">entry</text></g>
-      <g class="nd s1 nad" transform="translate(80 140)"><rect x="-32.0" y="-17" width="64" height="34" rx="17"/><text y="5" text-anchor="middle">NAD+</text></g><g class="nd s1" transform="translate(180 140)"><rect x="-32.0" y="-17" width="64" height="34" rx="17"/><text y="5" text-anchor="middle">NMN</text></g><g class="nd s1 s2" transform="translate(280 140)"><rect x="-32.0" y="-17" width="64" height="34" rx="17"/><text y="5" text-anchor="middle">NR</text></g><g class="nd s1 s2" transform="translate(180 330)"><rect x="-32.0" y="-17" width="64" height="34" rx="17"/><text y="5" text-anchor="middle">NAM</text></g>
-      <path d="M112 140h30" class="fl s1" marker-end="url(#arrH)"/><text x="104" y="118" class="enz s1">ENPP1</text><path d="M212 140h34" class="fl s1" marker-end="url(#arrH)"/><text x="208" y="118" class="enz s1">CD73</text><path d="M80 160q0 170 66 170" class="fl s1" marker-end="url(#arrH)"/><text x="30" y="260" class="enz s1">CD38</text>
-      <path d="M312 140h96" class="fl s2" marker-end="url(#arrH)"/><path d="M212 330h196" class="fl s2" marker-end="url(#arrH)"/>
-      <g class="nd s2 s3" transform="translate(440 140)"><rect x="-32.0" y="-17" width="64" height="34" rx="17"/><text y="5" text-anchor="middle">NR</text></g><g class="nd s2 s3 s4" transform="translate(440 330)"><rect x="-32.0" y="-17" width="64" height="34" rx="17"/><text y="5" text-anchor="middle">NAM</text></g><g class="nd s3" transform="translate(600 235)"><rect x="-32.0" y="-17" width="64" height="34" rx="17"/><text y="5" text-anchor="middle">NMN</text></g><g class="nd s3 s4 nad" transform="translate(760 235)"><rect x="-32.0" y="-17" width="64" height="34" rx="17"/><text y="5" text-anchor="middle">NAD+</text></g>
-      <path d="M472 148l96 70" class="fl s3" marker-end="url(#arrH)"/><text x="500" y="166" class="enz s3">NRK1/2</text><path d="M472 322l96-70" class="fl s3" marker-end="url(#arrH)"/><text x="474" y="300" class="enz s3">NAMPT</text><path d="M632 235h94" class="fl s3" marker-end="url(#arrH)"/><text x="652" y="222" class="enz s3">NMNAT</text>
-      <g class="nd s4 use" transform="translate(760 380)"><rect x="-84" y="-22" width="168" height="44" rx="14"/><text y="-2" text-anchor="middle">Sirtuins · PARPs</text><text y="13" text-anchor="middle" class="sub">spend NAD+</text></g>
-      <path d="M760 257v98" class="fl s4" marker-end="url(#arrH)"/><path d="M676 384q-150 40-204-34" class="fl s4" marker-end="url(#arrH)"/><text x="540" y="430" class="enz s4">recycled as NAM</text>
-      <text x="474" y="314" class="enz s3 note">(slowest step)</text>
+  <span class="eyebrow">"NAD+ can't enter a cell"</span>
+  <h2 style="margin-top:12px;max-width:680px">Correct, and incomplete. Your cells rebuild it inside.</h2>
+  <div class="path-grid">
+    <svg class="pw" viewBox="0 0 520 300" role="img" aria-label="NAD+ is broken into smaller parts outside the cell, carried in, and rebuilt inside">
+      <rect class="outside" x="0" y="0" width="260" height="300" rx="22"/>
+      <rect class="inside" x="260" y="0" width="260" height="300" rx="22"/>
+      <rect x="250" y="0" width="20" height="300" fill="#E2F2EE"/>
+      <path class="membrane" d="M260 10v280"/>
+      <rect class="gate" x="252" y="128" width="16" height="44" rx="8"/>
+      <text class="t" x="24" y="34">Outside the cell</text><text class="t" x="290" y="34">Inside the cell</text>
+      <g class="molbig"><g transform="translate(80 150)">
+        <circle class="mol" r="16"/><circle class="mol" cx="26" cy="-10" r="12"/><circle class="mol" cx="22" cy="16" r="11"/><circle class="mol" cx="-22" cy="12" r="10"/>
+        <text x="-14" y="44" class="ts">NAD+</text></g></g>
+      <g transform="translate(150 150)">
+        <g class="piece"><circle class="mol" r="9"/></g>
+        <g class="piece p2"><circle class="mol" cx="0" cy="-18" r="7"/></g>
+        <g class="piece p3"><circle class="mol" cx="0" cy="18" r="7"/></g>
+      </g>
+      <text x="120" y="246" class="ts">Broken into smaller parts</text>
+      <g transform="translate(410 150)">
+        <circle class="spark" r="40" fill="rgba(95,242,223,.35)"/>
+        <g class="rebuilt"><circle class="mol" r="16"/><circle class="mol" cx="26" cy="-10" r="12"/><circle class="mol" cx="22" cy="16" r="11"/><circle class="mol" cx="-22" cy="12" r="10"/></g>
+      </g>
+      <text x="360" y="246" class="ts">Rebuilt as NAD+</text>
     </svg>
-    <ol class="sv-steps">
-      <li><button type="button" data-s="1"><b>1</b><span><strong>Trimmed outside the cell</strong>Surface enzymes take NAD+ apart: ENPP1 and CD73 trim it to NR, and CD38 releases nicotinamide (NAM).</span></button></li>
-      <li><button type="button" data-s="2"><b>2</b><span><strong>Small pieces cross in</strong>NR enters through nucleoside transporters (ENT). Nicotinamide crosses the membrane easily.</span></button></li>
-      <li><button type="button" data-s="3"><b>3</b><span><strong>Rebuilt inside</strong>NRK turns NR into NMN, and NAMPT turns nicotinamide into NMN. NMNAT then rebuilds NAD+.</span></button></li>
-      <li><button type="button" data-s="4"><b>4</b><span><strong>Spent, then recycled</strong>Sirtuins and PARPs use NAD+ and release nicotinamide, which loops back. NAMPT is the slowest step, and exercise raises it in muscle<a class="cite" href="#refs">7</a>.</span></button></li>
-    </ol>
+    <div class="steps3">
+      <div class="st"><b>1</b><div><h3>Broken down outside</h3><p>The intact molecule doesn't cross the membrane. It doesn't need to.</p></div></div>
+      <div class="st"><b>2</b><div><h3>Carried in as smaller parts</h3><p>A built-in salvage pathway moves the pieces across.</p></div></div>
+      <div class="st"><b>3</b><div><h3>Rebuilt inside</h3><p>How efficiently you rebuild it differs between people. That's what your consultation looks at.</p></div></div>
+    </div>
   </div>
-  <p class="sv-note">That's also why oral NMN and NR work: they join the same pathway at step 2. How much infused NAD+ reaches tissue intact, rather than as these pieces, is still being studied. Your consultation looks at how well your rebuild is likely to run.</p>
 </section>
 
 <!-- 4. ORAL VS INJECTABLE (replaces the pyramid) -->

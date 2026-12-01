@@ -257,6 +257,8 @@
   fades in over the canvas (poster = FLUX still), plays 2x (8 s), procedural scene + labels hidden while video plays,
   HUD says 'illustration'. Assets via asset(): window.CX3D_ASSETS (preview data URLs) or CX3D_BASE (default ./explorer/).
   vite emptyOutDir=false (it wiped explorer/assets once). Preview builder now in repo: tools/build_preview_nad.py (6.8 MB).
+- Dec 1: salvage pathway section REVERTED to v1.0 (simple animated SVG: broken down outside -> carried in -> rebuilt
+  inside, 3 steps) per Rish. The detailed enzyme version (ENPP1/CD73/CD38/NRK/NAMPT/NMNAT stepper) is in git 9b31d2d.
 - Rish's knowledge base is in Obsidian on his Mac. Not reachable yet (Remote Control from cloud showed no folders,
   Nov 30). Options: run session on the Mac in ~/ALIV, or copy vault to Google Drive / GitHub (Obsidian Git).
 - Forms post to the page itself: works only when hosted on alivtherapy.in beside the /lp-nad-plus/ form handler.
