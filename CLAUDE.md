@@ -151,6 +151,10 @@
   Saat phere (compact 7 rows, details hidden under 900px tall), Family (pregnancy line removed), Reception, Questions (FAQ),
   RSVP = maroon/gold shaadi invitation card ('Shubh Vivah · RSVP', 'You're invited', underline fields). Unpicked goal scenes
   are removed from the film (not collapsed); '+ Add glow' chips sit in Saat phere. Petals fade out (mask + keyframe opacity).
+- v0.3 (phone pass): all targets >=44px, text >=12px, user-select off on buttons, overscroll none; fits one screen per
+  scene on iPhone SE (568 tall), iPhone 13, Pixel 7 (max-height:620/720 compact rules); phones sideways = normal scroll
+  (no snap). Disclaimer also on the Questions scene. Placeholder 'Video loop' tags sit top-right. Imagery brief + prompts:
+  reference/shaadi-image-plan.md (9:16 first, subject in top 40%, joyful candid, no medical props, ~$1.60 on RunPod).
 - landing-pages/lp-shaadi/index.html (32 KB) + preview/wireframe-shaadi.html. ?goal=glow|energy|weight|all, ?who=Bride.
   Hidden: source lp-shaadi, form_position rsvp, interest, readiness (plan summary), goal, utm_*; fields wedding_date, group.
   Placeholders: scene backgrounds = gradients (data-video slot per scene), [Glow drip]/[Energy drip] names + ingredients,
