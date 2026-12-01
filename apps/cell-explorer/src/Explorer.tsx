@@ -6,6 +6,9 @@ import * as THREE from 'three'
 import { Cell } from './Cell'
 import { OnCtx, SCENES } from './Details'
 import { HOME, JOBS, type Job, type JobKey } from './data'
+import { loopOf, posterOf, LOOP_MS } from './assets'
+
+const playMs = (j: Job) => Math.max(j.cycle * 2000, LOOP_MS * 2)
 
 type Phase = 'idle' | 'in' | 'play' | 'out'
 const ZOOM_MS = 1300
@@ -55,6 +58,7 @@ function Hotspots({ onPick, show }: { onPick: (k: JobKey) => void; show: boolean
 export default function Explorer() {
   const [active, setActive] = useState<JobKey | null>(null)
   const [phase, setPhase] = useState<Phase>('idle')
+  const [vid, setVid] = useState(false)
   const timers = useRef<number[]>([]), start = useRef(0), clockRef = useRef<THREE.Clock | null>(null)
   const lite = useMemo(() => typeof window !== 'undefined' && (window.innerWidth < 760 || (navigator.hardwareConcurrency ?? 8) <= 4), [])
   const job = JOBS.find(j => j.key === active) ?? null
@@ -63,17 +67,17 @@ export default function Explorer() {
 
   function pick(k: JobKey) {
     clear(); const j = JOBS.find(x => x.key === k)!
-    setActive(k); setPhase('in')
+    setActive(k); setPhase('in'); setVid(false)
     timers.current.push(window.setTimeout(() => { start.current = clockRef.current?.elapsedTime ?? 0; setPhase('play') }, ZOOM_MS))
-    timers.current.push(window.setTimeout(() => setPhase('out'), ZOOM_MS + j.cycle * 2000))
-    timers.current.push(window.setTimeout(() => { setPhase('idle'); setActive(null) }, ZOOM_MS * 2 + j.cycle * 2000))
+    timers.current.push(window.setTimeout(() => setPhase('out'), ZOOM_MS + playMs(j)))
+    timers.current.push(window.setTimeout(() => { setPhase('idle'); setActive(null) }, ZOOM_MS * 2 + playMs(j)))
     try { (window as any).gtag?.('event', 'cell_job', { job: k }); (window as any).fbq?.('trackCustom', 'cell_job', { job: k }) } catch { /* tracking is optional */ }
   }
   function zoomOut() { clear(); setPhase('out'); timers.current.push(window.setTimeout(() => { setPhase('idle'); setActive(null) }, ZOOM_MS)) }
 
   const n = job ? JOBS.indexOf(job) + 1 : 0
   const hud = phase === 'idle' ? (active ? '' : 'Live view · human cell, fluorescence style · drag to look around')
-    : phase === 'in' ? 'Zooming in…' : phase === 'play' ? `${job!.title} · playing twice` : 'Zooming out…'
+    : phase === 'in' ? 'Zooming in…' : phase === 'play' ? `${job!.title} · illustration, plays twice` : 'Zooming out…'
 
   return (
     <div className="tw:grid tw:gap-[18px] tw:lg:grid-cols-[1.3fr_1fr] tw:lg:items-center tw:lg:gap-8">
@@ -85,7 +89,7 @@ export default function Explorer() {
           <pointLight position={[3, 4, 6]} intensity={30} color="#BFF5EE" />
           <pointLight position={[-4, -3, 4]} intensity={18} color="#FF8A4C" />
           <Cell lite={lite} />
-          {JOBS.map(j => <Scene key={j.key} job={j} active={active === j.key && phase === 'play'} start={start} />)}
+          {JOBS.map(j => <Scene key={j.key} job={j} active={active === j.key && phase === 'play' && !vid} start={start} />)}
           <Hotspots onPick={pick} show={phase === 'idle'} />
           <Rig job={job} phase={phase} />
           {phase === 'idle' && <OrbitControls enableZoom={false} enablePan={false} minPolarAngle={Math.PI / 2 - 0.45} maxPolarAngle={Math.PI / 2 + 0.45}
@@ -95,6 +99,11 @@ export default function Explorer() {
             <Vignette eskil={false} offset={0.25} darkness={0.85} />
           </EffectComposer>
         </Canvas>
+        {job && (phase === 'play' || phase === 'out') && (
+          <video key={job.key} src={loopOf(job.key)} poster={posterOf(job.key)} muted playsInline autoPlay loop preload="auto" aria-hidden="true"
+            onPlaying={() => setVid(true)} onError={() => setVid(false)}
+            className="tw:pointer-events-none tw:absolute tw:inset-0 tw:size-full tw:object-cover tw:transition-opacity tw:duration-700"
+            style={{ opacity: vid && phase === 'play' ? 1 : 0 }} />)}
         <div className="cxz-hud tw:pointer-events-none">
           <span>{hud}</span>
           {phase !== 'idle' && <button type="button" className="cxz-out tw:pointer-events-auto" onClick={zoomOut}>Zoom out</button>}
@@ -104,7 +113,7 @@ export default function Explorer() {
         <div className="cx-tabs" role="group" aria-label="What NAD+ does">
           {JOBS.map((j, i) => (
             <button key={j.key} type="button" onClick={() => pick(j.key)} className={active === j.key ? 'on' : ''}
-              style={{ ['--run' as string]: `${(ZOOM_MS * 2 + j.cycle * 2000) / 1000}s` }}>
+              style={{ ['--run' as string]: `${(ZOOM_MS * 2 + playMs(j)) / 1000}s` }}>
               <i>{String(i + 1).padStart(2, '0')}</i>{j.title}<span className="pg" />
             </button>))}
         </div>

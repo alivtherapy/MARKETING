@@ -9,7 +9,7 @@ export default defineConfig(({ command }) => ({
   publicDir: command === 'serve' ? 'public' : false,
   build: {
     outDir: '../../landing-pages/lp-nad/explorer',
-    emptyOutDir: true,
+    emptyOutDir: false, // explorer/assets holds the RunPod models, stills and loops
     target: 'es2020',
     cssCodeSplit: false,
     rolldownOptions: {

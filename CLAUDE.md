@@ -249,7 +249,14 @@
   Scripts: reference/runpod/ (gen.py FLUX, hy3d.py Hunyuan, vid.py Wan, setup_hy3d.sh + fixes: CPATH nvidia/cu13/include,
   torchvision cu132, transformers 4.48.3, diffusers 0.32.2, pymeshlab 2023.12.post3). File transfer: python http.server on
   pod port 8080 under a random path (ComfyUI password via network secret returned 401). Hunyuan licence: commercial OK
-  <1M MAU, not EU/UK/KR. NEXT: wire GLBs + loops into apps/cell-explorer, hero + healing cell into lp-nad, rebuild preview.
+  <1M MAU, not EU/UK/KR. Pod ohs6lm217gbvr0 TERMINATED Dec 1 (volume btkpvph4z8 kept: holds all outputs + models).
+- v1.4 (Dec 1, assets wired): hero = render of mito.glb (three bean-shaped mitochondria, teal bg; the FLUX hero looked like
+  red blood cells, rejected) img/ai/hero-mito-900|520.webp, preloaded, radial mask, still dims/recharges via --e.
+  Drain check = 3 AI cells (sick/mid/healthy) cross-faded by --h (old SVG .dm parts gone). Explorer: mito.glb = the Energy
+  mitochondrion, senescent.glb = top-right neighbour (procedural fallback if load fails); tap a job -> fly in -> Wan loop
+  fades in over the canvas (poster = FLUX still), plays 2x (8 s), procedural scene + labels hidden while video plays,
+  HUD says 'illustration'. Assets via asset(): window.CX3D_ASSETS (preview data URLs) or CX3D_BASE (default ./explorer/).
+  vite emptyOutDir=false (it wiped explorer/assets once). Preview builder now in repo: tools/build_preview_nad.py (6.8 MB).
 - Rish's knowledge base is in Obsidian on his Mac. Not reachable yet (Remote Control from cloud showed no folders,
   Nov 30). Options: run session on the Mac in ~/ALIV, or copy vault to Google Drive / GitHub (Obsidian Git).
 - Forms post to the page itself: works only when hosted on alivtherapy.in beside the /lp-nad-plus/ form handler.

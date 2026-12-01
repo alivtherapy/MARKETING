@@ -2,6 +2,7 @@ import { useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { MeshDistortMaterial } from '@react-three/drei'
 import * as THREE from 'three'
+import { GLB } from './Models'
 
 export const COL = { teal: '#5FF2DF', orange: '#FF7A45', blue: '#3AA0FF', green: '#7BE39A', grey: '#8E8A7C' }
 
@@ -91,7 +92,10 @@ export function Cell({ lite }: { lite: boolean }) {
       <Fibres />
       <Mitochondria count={lite ? 46 : 72} />
       {/* the named mitochondrion for "Energy" and the worn-out one for "Autophagy" */}
-      <mesh position={[-1.7, -0.95, 0.2]} rotation={[0, 0, 0.6]} scale={1.6}><capsuleGeometry args={[0.07, 0.3, 4, 12]} /><meshStandardMaterial color={COL.orange} emissive={COL.orange} emissiveIntensity={2.6} toneMapped={false} /></mesh>
+      <group position={[-1.7, -0.95, 0.2]} rotation={[0.5, -0.4, 0.6]}>
+        <GLB file="mito" size={0.78} glow={0.9}
+          fallback={<mesh scale={1.6}><capsuleGeometry args={[0.07, 0.3, 4, 12]} /><meshStandardMaterial color={COL.orange} emissive={COL.orange} emissiveIntensity={2.6} toneMapped={false} /></mesh>} />
+      </group>
       <mesh position={[1.75, -0.85, 0.2]} rotation={[0, 0, -0.4]} scale={1.5}><capsuleGeometry args={[0.07, 0.3, 4, 12]} /><meshStandardMaterial color="#6A3A2A" emissive="#5A2A1A" emissiveIntensity={0.6} /></mesh>
       <mesh scale={[1.15, 0.88, 0.55]}><sphereGeometry args={[1, 64, 48]} /><MeshDistortMaterial color="#1E6FB0" emissive={COL.blue} emissiveIntensity={1.3} distort={0.22} speed={1.2} transparent opacity={0.85} toneMapped={false} /></mesh>
       <mesh position={[0.35, 0.25, 0.3]}><sphereGeometry args={[0.2, 32, 24]} /><meshStandardMaterial color="#9FE0FF" emissive="#9FE0FF" emissiveIntensity={1.4} toneMapped={false} /></mesh>
@@ -100,7 +104,10 @@ export function Cell({ lite }: { lite: boolean }) {
       {/* senescent neighbour (top right) and an immune cell (bottom left) */}
       <group position={[4.6, 2.5, -0.2]}>
         <mesh scale={[1.6, 1.1, 0.35]}><sphereGeometry args={[1, 48, 32]} /><Rim color={COL.grey} pow={1.8} alpha={0.55} /></mesh>
-        <mesh scale={[0.5, 0.4, 0.25]}><sphereGeometry args={[1, 32, 24]} /><meshStandardMaterial color="#7A8A96" transparent opacity={0.6} /></mesh>
+        <group rotation={[0.9, 0, 0]} scale={[1, 1, 0.45]}>
+          <GLB file="senescent" size={2.6}
+            fallback={<mesh scale={[0.5, 0.4, 0.55]}><sphereGeometry args={[1, 32, 24]} /><meshStandardMaterial color="#7A8A96" transparent opacity={0.6} /></mesh>} />
+        </group>
       </group>
       <group position={[-4.4, -2.6, 0]}>
         <mesh><sphereGeometry args={[0.55, 48, 32]} /><Rim color={COL.green} pow={2} alpha={0.8} /></mesh>
