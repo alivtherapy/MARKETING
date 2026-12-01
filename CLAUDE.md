@@ -284,6 +284,10 @@
   depression'). Drain check = 'Tick your symptoms' (8 symptoms; more ticks = sicker cell; result -> readiness). 'Power to
   turn fuel into energy'. Spelling 'aging' (reference titles keep journal spelling). Team: Sunita (MD & Founder), Rajesh
   (MD), Rishi, Samta, Sonali, Labhdy (thyroid and energy), Dr Sattyasheel Naik (recovery, joints); Bhonde removed.
+- v1.6 (Dec 1, Rish: 'brighter, a ray of hope'): bright theme layered on top (cream #FFFAF0 + sunrise ambient: gold top-right,
+  peach, mint), dark green text, white glass cards, gold-to-teal h1 em, green logo on light nav (58px desktop / 48px phone),
+  hero + drain cells cut out to transparent WebP (no dark square), symptom meter + lead boxes + booking card light with
+  readable text. 3D explorer window stays dark teal (microscope view).
 - Dec 1: salvage pathway section REVERTED to v1.0 (simple animated SVG: broken down outside -> carried in -> rebuilt
   inside, 3 steps) per Rish. The detailed enzyme version (ENPP1/CD73/CD38/NRK/NAMPT/NMNAT stepper) is in git 9b31d2d.
 - Rish's knowledge base is in Obsidian on his Mac. Not reachable yet (Remote Control from cloud showed no folders,

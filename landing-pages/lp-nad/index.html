@@ -748,13 +748,61 @@ body{color:#EEF6F3}
 @media(prefers-reduced-motion:reduce){.bw-spoke.on{animation:none}}
 .team{grid-template-columns:repeat(2,1fr)}
 @media(min-width:960px){.team{grid-template-columns:repeat(4,1fr)}}
+
+/* ===== v1.6: bright, hopeful theme (sunrise on cream; dark green text) ===== */
+:root{--ink:#14382F;--ink-soft:#4F6B64;--glow:#17766B;--glow-soft:rgba(23,118,107,.12);--sun:#FFC34D;--peach:#FFB48A;--line:#DCEBE6}
+body{background:#FFFAF0;color:var(--ink)}
+.ambient{opacity:1;background:radial-gradient(55% 42% at 88% 0%,rgba(255,195,77,.42),transparent 70%),radial-gradient(45% 38% at 0% 22%,rgba(255,180,138,.22),transparent 72%),radial-gradient(60% 45% at 50% 100%,rgba(120,210,190,.22),transparent 72%),linear-gradient(180deg,#FFF6E4 0%,#F6FBF7 40%,#EEF8F4 100%)}
+.ambient i{background:var(--sun)!important;box-shadow:0 0 10px rgba(255,195,77,.8)!important;opacity:.55}
+nav{background:rgba(255,250,240,.9);border-bottom:1px solid var(--line)}
+.nav-in{min-height:76px}.nav-in img{height:58px}
+@media(max-width:600px){.nav-in{min-height:64px}.nav-in img{height:48px}}
+main h1,main h2,main h3,main h4{color:var(--green-700)}
+h1 em{background:linear-gradient(90deg,#17766B 0%,#2E9187 45%,#D9921F 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead,.sec-h p,main p{color:var(--ink-soft)}
+.eyebrow{color:var(--teal-600)}
+.cite{color:var(--teal-600)}
+.glass{background:rgba(255,255,255,.82);border:1px solid var(--line);box-shadow:0 18px 50px rgba(20,56,47,.08)}
+.callout .rate,.tag-note{color:var(--teal-600)}
+.mito-img{-webkit-mask-image:none;mask-image:none;filter:drop-shadow(0 24px 40px rgba(23,118,107,.22))}
+.hero-art,.mito-wrap{position:relative}
+.mito-wrap:before{content:"";position:absolute;inset:6% 4%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,206,110,.55),rgba(255,206,110,0));z-index:-1}
+/* explorer side panel on light */
+.cx-tabs button{background:#fff;border-color:var(--line);color:var(--ink)}
+.cx-tabs button.on,.cx-tabs button[aria-selected=true]{background:var(--teal-600);border-color:var(--teal-600);color:#fff}
+.cx-card h3{color:var(--green-700)}.cx-card p{color:var(--ink-soft)}
+/* routes bars */
+.bar .bt{background:rgba(20,56,47,.08)}
+/* symptom check: light meter */
+.dmeter{background:linear-gradient(180deg,#FFF3D6,#EAF7F2);color:var(--ink)}
+.dmeter b{color:var(--green-700)}.dmeter p{color:var(--ink-soft)}.d-state{color:#C77712}
+.dcell-ai img{-webkit-mask-image:none;mask-image:none;border-radius:0}
+/* folded form + other lead boxes: white card, readable text */
+.lead-box{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:0 14px 40px rgba(20,56,47,.08)}
+.lead-box h3,.lead-fold > summary span{color:var(--green-700)}
+.lead-fold > summary b{color:var(--teal-600)}
+.lead-box .lead-sub,.lead-box .fine-sm,.lead-sub,.fine-sm{color:var(--ink-soft)!important}
+.mini input,.mini select{border-color:#CFE2DC}
+#faq details.q summary,.please b,.book .mini.stack label{color:var(--ink)}
+.light{background:#F1FAF6;box-shadow:0 0 0 100vmax #F1FAF6}
+
+/* v1.6 contrast fixes */
+.ghost{color:var(--green-700);border-bottom:2px solid var(--yellow)}
+.route .k,.bl{color:var(--ink-soft)}
+.please{color:var(--ink-soft);background:#FFF6DA}.please b{color:var(--ink)}
+.reviewed{color:var(--ink-soft)}
+.book{background:linear-gradient(170deg,#FFF1CF 0%,#FFFFFF 38%);border:1px solid var(--line);box-shadow:0 24px 60px rgba(20,56,47,.10)}
+.book h2{color:var(--green-700)}.book label,.book p,.book small,.book .points li{color:var(--ink-soft)}
+.book label{color:var(--ink)}.book .points li::before{background:var(--teal-600)}
+.book .wa{border-color:var(--teal-600);color:var(--teal-600)}
+.book input,.book select{border:1px solid #CFE2DC}
 </style>
 </head>
 <body>
 
 <div class="ambient" aria-hidden="true" id="ambient"></div>
 <nav><div class="nav-in">
-  <img src="img/logo/aliv-white.webp" alt="ALIV Regenerative Wellness by Dr. Tandulwadkar" width="360" height="214">
+  <img src="img/logo/aliv-green.webp" alt="ALIV Regenerative Wellness by Dr. Tandulwadkar" width="360" height="214">
 </div></nav>
 <main class="wrap">
 <!-- 1. HERO: the problem only. A glowing mitochondrion dims to 38% on load and recharges as you scroll. -->
