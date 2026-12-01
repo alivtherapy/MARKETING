@@ -220,6 +220,9 @@
 - labs/r3f-test: Vite 8 + React 19 + Tailwind v4 (@tailwindcss/vite) + React Three Fiber 9 / drei 10 test scene
   (spinning torus knot, OrbitControls, local Lightformer studio lights, Tailwind colour toggle). npm run dev.
 
+## Working style (Rish)
+- Report every task in money and time: est. minutes/hours + $ cost (GPU $/hr x time) before and after.
+
 ## Open items
 - REMINDER (next RunPod session): generate medical-grade cell images for the NAD+ LP (Rish found the SVG cells
   "amateurish"). Full plan, prompts, specs and backup models: reference/nad-image-plan.md. Primary FLUX + Kontext;
@@ -235,6 +238,10 @@
   Pod 5ue9thvd9zmkpo is a `runpod-slim` template with NO ComfyUI: don't reuse it. Next time: new pod, L40S/RTX 6000
   Ada 48 GB, a ComfyUI template with FLUX preinstalled, 150 GB+ network volume, HTTP 8188 exposed; allow the new
   <podid>-8188.proxy.runpod.net host, check /system_stats + /object_info for models, then run A-E.
+  Dec 1: Runpod MCP plugin connected (exec-pod runs commands inside pods, no SSH needed). Pod ohs6lm217gbvr0
+  (aliv-nad-comfyui, L40S US-TX-3, $1.09/hr) + network volume glorious_apricot_wildfowl (btkpvph4z8, 150 GB) at
+  /workspace; ComfyUI at /workspace/runpod-slim/ComfyUI. Global volumes (strict_jade_swallow) crash the template: never
+  attach. Model: FLUX.1-schnell fp8 (Apache 2.0, commercial OK; FLUX.1-dev is non-commercial). Estimate A-E ~2.5 h GPU.
 - Rish's knowledge base is in Obsidian on his Mac. Not reachable yet (Remote Control from cloud showed no folders,
   Nov 30). Options: run session on the Mac in ~/ALIV, or copy vault to Google Drive / GitHub (Obsidian Git).
 - Forms post to the page itself: works only when hosted on alivtherapy.in beside the /lp-nad-plus/ form handler.
