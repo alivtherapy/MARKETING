@@ -165,6 +165,15 @@
   parrot, mogra/rose garlands, jaali railing, misty watercolour hills, gold line-art motif top centre, a red bird flying in.
   Layered illustration animated in the page (parallax, birds, petals, sway), NOT photo/AI video. Proposed per-slide
   concepts pending Rish's OK; Ganesha motif = team decision (clinic brand).
+- v0.4 BUILT (Dec 1): whole page in the miniature style. Builder tools/build_shaadi_mini.py writes lp-shaadi/index.html +
+  preview/wireframe-shaadi.html (edit the builder, not index.html). v0.3 gradient wireframe = git 4dfafad. Fixed palace frame
+  (sandstone pillars + jasmine corners) slides in on load and narrows to thin edges on content scenes (data-frame=thin).
+  Scenes: Invite (garden, peacock, mogra garlands, kalash + red bird lands) -> Lanterns (jharokha, 3 lantern goal buttons,
+  parrot hops, 'Light all three') -> Date (marigold toran, diyas) -> Haldi (yellow, toran, petals, brass urlis) -> Mehendi
+  (night, lit lanterns, fireflies, henna border) -> Sangeet (plum, string lights, confetti, dhol) -> Saat phere (maroon,
+  sacred fire + embers, step numbers light up like diyas) -> Family (jhula, tulsi) -> Reception (teal night, palace
+  silhouette, fireworks) -> Questions (chhatri) -> RSVP (maroon/gold card). Kalash used instead of Ganesha (pending).
+  Same copy/logic/form/hidden fields as v0.3. Fits 320x568, 390x844, 1366x768. 150 KB HTML (SVG art), placeholder art.
 
 ## Design skills + tools (ingested Dec 1)
 - Project skills in .claude/skills/ (load at session start; MIT):
