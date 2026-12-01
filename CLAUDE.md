@@ -177,6 +177,16 @@
   wide art variants (widen(): .ph phone / .wd desktop SVGs), cards in 3 columns, steps 2 columns. 362 KB HTML / 48 KB gzip. Placeholder art;
   Rish wants MORE DETAIL like the reference (Dec 1) -> needs illustrated layers (AI or illustrator), not more hand SVG.
 
+- 3D FILM v0.1 (Dec 1, Rish: 'three.js + react + vite, 3d motion graphic video'): apps/shaadi-film (Vite 8 + React 19 + R3F 9
+  + drei + postprocessing Bloom/Vignette). 9 scenes x 4.6 s = 41.4 s, 9:16: invite (bird lands by kalash) -> lanterns light up
+  (Glow/Energy/Weight chips) -> haldi -> mehendi -> sangeet -> saat phere (7 diya dots light) -> family -> reception (logo,
+  fireworks) -> RSVP end card (CTA + disclaimer). Camera flies through each scene's carved-pillar gateway into the next;
+  scenes cross-fade; particles (petals, marigold, confetti, fireflies, embers, fireworks) are pure functions of time.
+  Script/copy in src/scenes.ts; captions = DOM overlay (src/Overlay.tsx) driven from the render loop. Art layers exported
+  from the LP builder by tools/export_shaadi_layers.py -> public/layers/*.svg. Record: npm run build + npm run preview (port
+  4174), then node tools/record_shaadi_film.mjs preview/shaadi-film-v0.1.mp4 (?capture=1 -> window.__frame(t), 1080x1920 30fps).
+  Same placeholder art as the LP; better art = swap the SVG layers. No audio yet.
+
 ## Design skills + tools (ingested Dec 1)
 - Project skills in .claude/skills/ (load at session start; MIT):
   - design-taste-frontend = leonxlnx/taste-skill 2.5.1 (anti-template frontend: layout, copy, photos, motion, checker scripts in
