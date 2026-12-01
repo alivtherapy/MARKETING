@@ -139,6 +139,19 @@
   2018, Makki 2018, Wastyk 2021, Halmos 2014, Imhann 2016, Allen 2018, Cryan 2019). Team: Sunita, Rajesh (gut/liver lead),
   Rishi, Ramesh Bhonde. Gut test panel marked '[ALIV to confirm]'. Proof slot empty.
 
+## Design skills + tools (ingested Dec 1)
+- Project skills in .claude/skills/ (load at session start; MIT):
+  - design-taste-frontend = leonxlnx/taste-skill 2.5.1 (anti-template frontend: layout, copy, photos, motion, checker scripts in
+    scripts/ e.g. `node .claude/skills/design-taste-frontend/scripts/gate.mjs page.html`, Node 22 + Chrome). Its automatic Stop
+    hook was REMOVED (it blocks replies until its own checks pass). ALIV rules WIN over it: keep real clinic addresses, phone
+    and WhatsApp numbers (it says .example / no postcodes), evidence labels + refs, hero = problem only, our section order.
+  - Emil Kowalski skills (emilkowalski/skills): animate, choreograph, review-animations, improve-animations,
+    find-animation-opportunities, remove-animations, animation-performance, animation-vocabulary, apple-design, gestures,
+    mobile-native, break-ui, emil-design-eng, learn-taste, prototype, pick-ui-library, ask-emil (router), plus animate-expo,
+    ask-sonner, write-swift (not relevant to LPs). Cheatsheets: reference/design/ui-cheatsheet.md, performance-cheatsheet.md.
+- Playwright MCP: .mcp.json (npx @playwright/mcp@latest) for browser control; approve it when Claude Code asks. In cloud
+  sessions the built-in Playwright + Chromium (/opt/pw-browsers/chromium) already works without it.
+
 ## Brand facts (from alivtherapy.in, Nov 2026)
 - Homepage: "Pioneering Regenerative Medicine & Longevity Since 2016" (therapy pages say "since 2015": unresolved).
 - Panel (about-us): Rishi Tandulwadkar (Founder & CEO), Dr Rajesh Tandulwadkar (Gastro Surgeon & Liver Expert),
