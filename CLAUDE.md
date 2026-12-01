@@ -173,7 +173,9 @@
   (night, lit lanterns, fireflies, henna border) -> Sangeet (plum, string lights, confetti, dhol) -> Saat phere (maroon,
   sacred fire + embers, step numbers light up like diyas) -> Family (jhula, tulsi) -> Reception (teal night, palace
   silhouette, fireworks) -> Questions (chhatri) -> RSVP (maroon/gold card). Kalash used instead of Ganesha (pending).
-  Same copy/logic/form/hidden fields as v0.3. Fits 320x568, 390x844, 1366x768. 150 KB HTML (SVG art), placeholder art.
+  Same copy/logic/form/hidden fields as v0.3. Fits 320x568, 390x844, 1366x768. Desktop (>=960px): 1280 frame on dark wood bg,
+  wide art variants (widen(): .ph phone / .wd desktop SVGs), cards in 3 columns, steps 2 columns. 362 KB HTML / 48 KB gzip. Placeholder art;
+  Rish wants MORE DETAIL like the reference (Dec 1) -> needs illustrated layers (AI or illustrator), not more hand SVG.
 
 ## Design skills + tools (ingested Dec 1)
 - Project skills in .claude/skills/ (load at session start; MIT):

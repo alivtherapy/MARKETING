@@ -54,7 +54,7 @@ def garland(x, y0, y1, white=True):
     s += f'<circle cx="{x}" cy="{y1+2}" r="2.4" fill="#C0283C"/>'
     return f'<g class="sw" style="animation-delay:-{rf(0,3)}s">{s}</g>'
 
-def toran(w=400, h=70, dense=False):
+def toran(w=400, h=70, dense=False, cls=''):
     s = f'<path d="M0 8Q{w/2} 26 {w} 8" stroke="#7A5A2E" stroke-width="1.2" fill="none"/>'
     for i in range(int(w / 14)):
         x = 7 + i * 14; y = 8 + 18 * (1 - ((x - w / 2) / (w / 2)) ** 2)
@@ -63,7 +63,7 @@ def toran(w=400, h=70, dense=False):
     for i in range(int(w / step)):
         x = step / 2 + i * step; y = 8 + 18 * (1 - ((x - w / 2) / (w / 2)) ** 2)
         s += garland(x, y, y + rf(22, h - 16), white=False)
-    return f'<svg class="art top toran" viewBox="0 0 {w} {h}" preserveAspectRatio="xMidYMin slice" aria-hidden="true">{s}</svg>'
+    return f'<svg class="art top toran {cls}" viewBox="0 0 {w} {h}" preserveAspectRatio="xMidYMin slice" aria-hidden="true">{s}</svg>'
 
 def shrub(cx, cy):
     s = ''
@@ -146,9 +146,10 @@ HENNA = ('<svg class="art bot henna" viewBox="0 0 400 70" preserveAspectRatio="x
          '<path d="M0 14H400" stroke="#C9A15A" stroke-width="2"/><g fill="none" stroke="#C9A15A" stroke-width="1" opacity=".8">' +
          ''.join(f'<circle cx="{x}" cy="42" r="14"/><circle cx="{x}" cy="42" r="8"/><path d="M{x-14} 42h28M{x} 28v28"/>' + ''.join(f'<ellipse cx="{x}" cy="24" rx="2.5" ry="6" transform="rotate({k*45} {x} 42)"/>' for k in range(8)) for x in range(20, 420, 46)) + '</g></svg>')
 
-LIGHTS = ('<svg class="art top lights" viewBox="0 0 400 80" preserveAspectRatio="xMidYMin slice" aria-hidden="true">' +
-          ''.join(f'<path d="M0 {y0}Q200 {y0+34} 400 {y0}" stroke="#5A3A20" stroke-width=".8" fill="none"/>' +
-                  ''.join(f'<circle class="bulb" cx="{x}" cy="{y0 + 34*0.5*(1-((x-200)/200)**2)*2:.0f}" r="3" fill="{random.choice(["#FFD36B","#FF9A5A","#FF6FA0","#FFF3B0"])}" style="animation-delay:-{rf(0,2)}s"/>' for x in range(10, 400, 22))
+def lights(W=400, cls=''):
+    return (f'<svg class="art top lights {cls}" viewBox="0 0 {W} 80" preserveAspectRatio="xMidYMin slice" aria-hidden="true">' +
+          ''.join(f'<path d="M0 {y0}Q{W/2} {y0+34} {W} {y0}" stroke="#5A3A20" stroke-width=".8" fill="none"/>' +
+                  ''.join(f'<circle class="bulb" cx="{x}" cy="{y0 + 34*0.5*(1-((x-W/2)/(W/2))**2)*2:.0f}" r="3" fill="{random.choice(["#FFD36B","#FF9A5A","#FF6FA0","#FFF3B0"])}" style="animation-delay:-{rf(0,2)}s"/>' for x in range(10, W, 22))
                   for y0 in [6, 26]) + '</svg>')
 
 DHOL = base(110, False, '''<g transform="translate(200 52)"><ellipse cx="-38" cy="0" rx="10" ry="24" fill="#B23A2E"/><rect x="-38" y="-24" width="76" height="48" fill="#C9483A"/>
@@ -183,6 +184,40 @@ CHHATRI = base(150, True, '''<g transform="translate(200 98)"><path d="M-44 0H44
 <rect x="-3" y="-40" width="6" height="40" fill="#E3C99A"/><path d="M-48-40H48L40-48H-40Z" fill="#D9C08E"/><path d="M-36-48Q0-96 36-48Z" fill="#EAD8AE" stroke="#C9A15A"/><path d="M0-84V-96" stroke="#B8892E" stroke-width="2"/><circle cy="-98" r="3" fill="#B8892E"/></g>''')
 
 FAN_DOC = lambda n, r: f'<div class="doc"><i></i><div><b>{n}</b>{r}</div></div>'
+
+def widen(svg, kind, W=1200):
+    m = re.match(r'<svg class="([^"]+)" viewBox="0 0 400 (\d+)"([^>]*)>(.*)</svg>$', svg, re.S)
+    cls, h, rest, inner = m.group(1), int(m.group(2)), m.group(3), m.group(4)
+    off = (W - 400) / 2; side = ''
+    if kind == 'garden':
+        side = ('<g filter="url(#wc)"><path d="M-10 236C120 170 260 150 380 190C520 120 700 120 820 175C940 140 1080 150 1210 185V262H-10Z" fill="#CFE0D6" opacity=".85"/>'
+                '<path d="M-10 248C160 205 330 198 520 222C700 185 900 190 1210 220V262H-10Z" fill="#AFCDBC" opacity=".8"/></g>'
+                '<rect x="-10" y="232" width="1220" height="38" fill="url(#jl)"/><rect x="-10" y="228" width="1220" height="5" fill="#E3D8BE"/>'
+                f'<path d="M1080 300C1078 262 1084 232 1074 204" stroke="#6B4A2B" stroke-width="6" fill="none"/><g>{canopy(1072, 165, 66, 80)}</g>'
+                + ''.join(garland(x, 136, y) for x, y in [(1030, 214), (1052, 228), (1092, 228), (1114, 214)]) +
+                f'<g>{shrub(120, 274)}{shrub(980, 276)}</g><g>{leafbed(1200, 276, 298, 44)}</g>' + ''.join(rose(rf(0, 1200, 0), rf(282, 294, 0)) for _ in range(10)) +
+                ''.join(f'<g transform="translate({x} 300) rotate({r})"><path d="M0 0C-12-48-7-96 7-132C21-96 19-48 0 0Z" fill="{c}"/><path d="M0 0C2-48 5-96 7-132" stroke="#4F7E45" fill="none"/></g>'
+                        for x, r, c in [(16, 20, '#7FA65A'), (30, 42, '#6A9A50'), (1186, -24, '#7FA65A'), (1170, -48, '#6A9A50')]))
+    elif kind == 'base':
+        side = (f'<rect y="{h-50}" width="{W}" height="50" fill="url(#jl)"/><rect y="{h-54}" width="{W}" height="5" fill="#E3D8BE"/>'
+                f'{leafbed(W, h-24, h-2, 40)}' + ''.join(rose(rf(0, W, 0), h - rf(4, 10, 0)) for _ in range(8)) +
+                ''.join(f'<g transform="translate({x} {h})">' + canopy(0, -34, 24, 22) + '</g>' for x in [110, W - 110]))
+    elif kind == 'henna':
+        side = (f'<rect y="14" width="{W}" height="56" fill="#1D3A2A"/><path d="M0 14H{W}" stroke="#C9A15A" stroke-width="2"/><g fill="none" stroke="#C9A15A" opacity=".8">' +
+                ''.join(f'<circle cx="{x}" cy="42" r="14"/><circle cx="{x}" cy="42" r="8"/><path d="M{x-14} 42h28M{x} 28v28"/>' for x in range(20, W + 20, 46)) + '</g>')
+        off = 0; inner = ''
+    elif kind == 'fire':
+        side = f'<rect y="96" width="{W}" height="24" fill="#4A0A16"/><path d="M0 96H{W}" stroke="#C9A15A" stroke-width="2"/>' + ''.join(marigold(x, 106, .9) for x in range(10, W, 18)) + \
+               ''.join(f'<use href="#diya" x="{x}" y="92"/>' for x in [120, 260, W - 260, W - 120])
+    elif kind == 'palace':
+        side = ('<path d="M0 140V100H60V84Q80 60 100 84V100H160V90H240V100H330V86Q350 60 370 86V100H400V140Z" fill="#0B2321"/>'
+                f'<g transform="translate({W} 0) scale(-1 1)"><path d="M0 140V100H60V84Q80 60 100 84V100H160V90H240V100H330V86Q350 60 370 86V100H400V140Z" fill="#0B2321"/></g>'
+                '<g class="win" fill="#FFD27A">' + ''.join(f'<rect x="{x}" y="{rf(104,118,0)}" width="6" height="9" rx="3" style="animation-delay:-{rf(0,4)}s"/>' for x in [76, 130, 200, 280, 348, W-76, W-130, W-200, W-280, W-348]) + '</g>'
+                f'<path d="M0 140V128H{W}V140Z" fill="#071917"/>')
+    ph = f'<svg class="{cls} ph" viewBox="0 0 400 {h}"{rest}>{inner}</svg>'
+    wd = f'<svg class="{cls} wd" viewBox="0 0 {W} {h}"{rest}>{side}<g transform="translate({off:.0f} 0)">{inner}</g></svg>'
+    return ph + wd
+
 
 CSS = r'''
 @font-face{font-family:"Avenir Heavy";src:url(fonts/avenir_heavy-webfont.woff2) format("woff2");font-display:swap}
@@ -396,6 +431,27 @@ input:focus,select:focus{outline:none;border-bottom-color:#7A1426}
  .s-date,.s-haldi,.s-mehendi,.s-sangeet{padding-top:calc(var(--top) + 4svh)}.s-family{--band:17svh}.s-family .base{height:17svh}.s-faq{--band:12svh}.s-faq .base{height:13svh}}
 @media (orientation:landscape) and (max-height:500px){html{scroll-snap-type:none}.scene{height:auto;min-height:100svh}.scene>.in{max-height:none;overflow:visible}.film,.film-lbl{display:none}.art.bot{position:relative;margin-top:16px}}
 @media (hover:hover){.chip:hover{border-color:var(--gold)}.btn:hover{filter:brightness(1.04)}}
+.wd{display:none}
+@media (min-width:960px){
+ :root{--pw:96px;--top:112px}
+ .frame,.bar{width:min(100vw,1280px)}main{max-width:1280px;box-shadow:0 0 60px rgba(60,30,10,.18)}
+ body,html{background:#3A2414 radial-gradient(80% 60% at 50% 0%,#5A3A22,#2A170C)}
+ .corner{width:300px}.ph{display:none}.wd{display:block}
+ .logo img{height:46px}.film{top:72px;width:min(640px,calc(100vw - 2*var(--pw) - 40px))}.film-lbl{top:81px}
+ .scene>.in{max-width:780px}
+ h1,h2{font-size:clamp(2.2rem,3.4vw,3.2rem)}.cap{max-width:52ch;font-size:1.08rem}
+ .help{grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}.help div{padding:16px 18px}
+ .s-family .help{grid-template-columns:repeat(2,1fr);max-width:640px;margin-left:auto;margin-right:auto}
+ .docs{grid-template-columns:repeat(3,1fr);gap:10px}.doc{padding:10px 12px;font-size:13px}.doc b{font-size:14px}.doc i{width:42px;height:42px}
+ .steps{grid-template-columns:1fr 1fr;gap:8px}.steps li:last-child{grid-column:1/-1;max-width:50%;justify-self:center;width:100%}
+ .faq{max-width:640px;margin-left:auto;margin-right:auto}
+ .s-rsvp .in{max-width:560px}.card{padding:26px 30px 18px}
+ .jharokha{max-width:460px}.lan b{font-size:15px}.lan small{font-size:12.5px}
+ .hang{padding:0 160px}.hang svg{width:34px}
+ .chip{padding:0 20px}.q{margin-top:18px}
+ .s-invite .in{max-width:820px}
+}
+@media (min-width:960px) and (max-height:820px){:root{--top:104px}h1,h2{font-size:clamp(2rem,3vw,2.7rem)}.help div{padding:12px 16px}.steps li span.d{display:none}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
 '''
 
@@ -408,12 +464,12 @@ SCENES = ''.join([
 <span class="chap line">You're invited</span>
 <h1 class="line">Months of planning. A week of functions. <em>Every photo, every night.</em></h1>
 <p class="cap line">Haldi in the morning, sangeet till 2 am, the pheras the next day. The wedding asks a lot of you, and it starts weeks before.</p>
-<div class="line"><span class="count"><b id="wk">&mdash;</b><span id="wkTxt">weeks to go. Tell us the date ahead.</span></span></div>''', GARDEN, frame='full'),
+<div class="line"><span class="count"><b id="wk">&mdash;</b><span id="wkTxt">weeks to go. Tell us the date ahead.</span></span></div>''', widen(GARDEN, 'garden'), frame='full'),
  scene('s-pick', 'plan', 'Lanterns', f'''<span class="chap line">Light your lanterns</span>
 <h2 class="line">What do you want for <em>the big week?</em></h2>
 <p class="cap line">Tap as many as you like. Your plan builds around all of them.</p>
 <div class="line">{JHAROKHA}</div>
-<div class="actions line"><button class="all" type="button" id="all" aria-pressed="false">Light all three</button><a class="btn" href="#date" id="next1">Next: the date &darr;</a></div>''', base(80), frame='full'),
+<div class="actions line"><button class="all" type="button" id="all" aria-pressed="false">Light all three</button><a class="btn" href="#date" id="next1">Next: the date &darr;</a></div>''', widen(base(80), 'base'), frame='full'),
  scene('s-date', 'date', 'The date', '''<span class="chap line">The date</span>
 <h2 class="line">When is it, <em>and who's getting ready?</em></h2>
 <p class="cap line">This times your plan, so the last session lands before the first function.</p>
@@ -421,21 +477,21 @@ SCENES = ''.join([
 <button class="chip" type="button" data-v="lt4" aria-pressed="false">Under 4 weeks</button><button class="chip" type="button" data-v="1to3" aria-pressed="false">1 to 3 months</button><button class="chip" type="button" data-v="3plus" aria-pressed="false">3+ months</button></div></div>
 <div class="q line"><h3>Who is it for?</h3><div class="chips" role="group" aria-label="Who it is for" data-q="who">
 <button class="chip" type="button" data-v="Bride" aria-pressed="false">Bride</button><button class="chip" type="button" data-v="Groom" aria-pressed="false">Groom</button><button class="chip" type="button" data-v="Family" aria-pressed="false">Family or bridal party</button></div></div>
-<a class="btn go line" href="#haldi" id="see">See my plan &darr;</a>''', toran() + DIYAS, frame='full'),
+<a class="btn go line" href="#haldi" id="see">See my plan &darr;</a>''', toran(cls='ph') + toran(1200, cls='wd') + widen(DIYAS, 'base'), frame='full'),
  scene('s-haldi', 'haldi', 'Haldi', '''<span class="chap line">Haldi &middot; Glow</span>
 <h2 class="line">Skin that's ready <em>before the haldi.</em></h2>
 <p class="cap line">Glow comes from what's underneath: sleep, water, food and the levels your skin runs on. We check those first, then add what helps.</p>
 <div class="help line"><div><b>Check</b><p>Iron, B12 and vitamin D, which show up in skin and hair.</p></div>
 <div><b>Basics</b><p>Sleep before midnight, 3 litres of water, protein at every meal.</p></div>
 <div><b>[Glow drip name]</b><p>[Ingredients to confirm]. Your doctor decides if it fits.</p><span class="tier">Evidence label to add</span></div></div>''',
-  toran(dense=True) + '<div class="petals" data-kind="marigold"></div>' + URLIS, ' data-goal="glow"'),
+  toran(dense=True, cls='ph') + toran(1200, dense=True, cls='wd') + '<div class="petals" data-kind="marigold"></div>' + widen(URLIS, 'base'), ' data-goal="glow"'),
  scene('s-mehendi dark', 'mehendi', 'Mehendi', '''<span class="chap line">Mehendi &middot; Energy</span>
 <h2 class="line">Hours of sitting. <em>Then the sangeet.</em></h2>
 <p class="cap line">Late nights back to back drain you fast. We look for what's running low, then plan around the functions.</p>
 <div class="help line"><div><b>Check</b><p>Iron, B12, vitamin D and thyroid, the usual reasons for running on empty.</p></div>
 <div><b>Basics</b><p>A steady bedtime in the weeks before, light dinners on function nights, water through the day.</p></div>
 <div><b>[Energy drip name]</b><p>[Ingredients to confirm]. Your doctor decides if it fits.</p><span class="tier">Evidence label to add</span></div></div>''',
-  NIGHT_LANTERNS + '<div class="flies"></div>' + HENNA, ' data-goal="energy"'),
+  NIGHT_LANTERNS + '<div class="flies"></div>' + widen(HENNA, 'henna'), ' data-goal="energy"'),
  scene('s-sangeet dark', 'sangeet', 'Sangeet', '''<span class="chap line">Sangeet &middot; Weight management</span>
 <h2 class="line">Dance all night. <em>Feel strong in every outfit.</em></h2>
 <p class="cap line">Weight management done steadily, measured in inches and energy, with checks before anything is added.</p>
@@ -443,28 +499,28 @@ SCENES = ''.join([
 <div><b>Basics</b><p>Protein first, zone 2 walks, a 10 to 11 hour eating window.</p></div>
 <div><b>Medical support</b><p>Only if your doctor advises it after the checks.</p></div></div>
 <p class="sub line" id="wtNote" hidden>With under 4 weeks to go, we'll focus on energy, glow and feeling good. Real weight change takes longer.</p>''',
-  LIGHTS + '<div class="petals" data-kind="confetti"></div>' + DHOL, ' data-goal="weight"'),
+  lights(cls='ph') + lights(1200, 'wd') + '<div class="petals" data-kind="confetti"></div>' + widen(DHOL, 'base'), ' data-goal="weight"'),
  scene('s-phere dark', 'steps', 'Saat phere', '''<span class="chap line">Saat phere &middot; Your plan</span>
 <h2 class="line">Seven steps, <em>timed to your date.</em></h2>
 <p class="cap line" id="planFor">Pick your goals and the date above, and this becomes your plan.</p>
-<ol class="steps line" id="stepList"></ol><div class="addon line" id="addon"></div>''', FIRE),
+<ol class="steps line" id="stepList"></ol><div class="addon line" id="addon"></div>''', widen(FIRE, 'fire')),
  scene('s-family', 'family', 'Family', '''<span class="chap line">The family</span>
 <h2 class="line">Safe first. <em>Bring the whole family.</em></h2>
 <p class="cap line">Weddings are a family affair, and so is getting ready for one.</p>
 <div class="help line"><div><b>Nothing new in the last week</b><p>We finish 5 to 7 days before the first function, so there are no surprises.</p></div>
-<div><b>Booking for a group?</b><p>Bride, groom, parents, the bridal party. [Group or bridal package to confirm]</p></div></div>''', JHULA),
+<div><b>Booking for a group?</b><p>Bride, groom, parents, the bridal party. [Group or bridal package to confirm]</p></div></div>''', widen(JHULA, 'base')),
  scene('s-reception dark', 'aliv', 'Reception', '''<span class="chap line">Reception &middot; Who's looking after you</span>
 <h2 class="line">Doctors first. <em>Then the drips.</em></h2>
 <p class="cap line">ALIV Regenerative Wellness: super-specialised doctors, ICU-trained nurses, clinics in Pune and Mumbai.</p>
 <div class="docs line">''' + ''.join(FAN_DOC(n, r) for n, r in [('Dr. Sunita Tandulwadkar', 'Medical Director &amp; Founder'), ('Dr. Rajesh Tandulwadkar', 'Medical Director'), ('Rishi Tandulwadkar', 'Founder &amp; CEO'), ('Dr. Samta Singhania', 'ObGyn'), ('[Skin lead]', '[To confirm]'), ('Dr. Labhdy Nirmal', 'Thyroid')]) + '''</div>
-<div class="press line"><span>As featured in</span><span>Femina</span><span>Mid-day</span><span>Pune Times</span><span>Pune Mirror</span><span>Sakal</span></div>''', FIREWORKS + PALACE),
+<div class="press line"><span>As featured in</span><span>Femina</span><span>Mid-day</span><span>Pune Times</span><span>Pune Mirror</span><span>Sakal</span></div>''', FIREWORKS + widen(PALACE, 'palace')),
  scene('s-faq', 'faq', 'Questions', f'''<span class="chap line">Before you RSVP</span>
 <h2 class="line">The questions <em>every couple asks.</em></h2>
 <div class="faq line"><details><summary>How early should I start?</summary><p>Two to three months gives the most room. Glow and energy can still help with less, and real weight change needs the most time.</p></details>
 <details><summary>The wedding is in 2 weeks. Is it too late?</summary><p>Not for checks, basics and energy. Your doctor will tell you honestly what fits the time left.</p></details>
 <details><summary>Can the groom or family join?</summary><p>Yes. Tell us who is coming and we'll plan visits together.</p></details>
 <details><summary>Is it safe right before the wedding?</summary><p>We finish 5 to 7 days before the first function and never start anything new in the last week.</p></details></div>
-<p class="disc line">{DISC}</p>''', CHHATRI),
+<p class="disc line">{DISC}</p>''', widen(CHHATRI, 'base')),
  scene('s-rsvp', 'rsvp', 'RSVP', f'''<div class="card line"><p class="kick">Shubh Vivah &middot; RSVP</p><h2>You're invited</h2>
 <p class="for">to a shaadi-prep consultation with ALIV's doctors</p><p class="summary" id="sum">Goals and date from above appear here.</p>
 <form method="post" class="lead-form" id="fm" novalidate>
@@ -477,7 +533,7 @@ SCENES = ''.join([
 <div class="alert" hidden></div><button class="btn" type="submit">Accept the invitation</button></form>
 <a class="wa" href="https://wa.me/917719988811?text=Hi%20ALIV%2C%20I%27d%20like%20a%20shaadi%20plan." target="_blank" rel="noopener">Prefer WhatsApp? Message us &rarr;</a>
 <p class="venue">Venue: ALIV, Bund Garden Rd, Pune &middot; Linking Rd, Khar West, Mumbai</p></div>
-<p class="disc line">{DISC}</p>''', base(70)),
+<p class="disc line">{DISC}</p>''', widen(base(70), 'base')),
 ])
 
 JS = r'''
