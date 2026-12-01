@@ -160,6 +160,12 @@
   Placeholders: scene backgrounds = gradients (data-video slot per scene), [Glow drip]/[Energy drip] names + ingredients,
   evidence labels, group/bridal package, skin lead doctor, scene names need Rish's OK (cultural fit). No tracking block yet.
 
+- Visual direction (Dec 1, Rish ref = animated Pinterest e-invite, pin 1143140317925164170): Indian miniature / Pichwai
+  garden illustration: cream handmade paper, carved sandstone pillars framing the screen, banana + neem foliage, peacock,
+  parrot, mogra/rose garlands, jaali railing, misty watercolour hills, gold line-art motif top centre, a red bird flying in.
+  Layered illustration animated in the page (parallax, birds, petals, sway), NOT photo/AI video. Proposed per-slide
+  concepts pending Rish's OK; Ganesha motif = team decision (clinic brand).
+
 ## Design skills + tools (ingested Dec 1)
 - Project skills in .claude/skills/ (load at session start; MIT):
   - design-taste-frontend = leonxlnx/taste-skill 2.5.1 (anti-template frontend: layout, copy, photos, motion, checker scripts in
