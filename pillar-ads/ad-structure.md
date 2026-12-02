@@ -80,3 +80,9 @@ Continuity can be a running scene or narrative, not only a drawn line. Example f
 
 ## BANNED unless the user asks: connecting lines across cards (user, 2 Dec 2026)
 Never draw a line, thread or path that runs from one carousel card to the next (no pencil line, no dotted path, no edge slivers tied to it), in carousels or reels. This overrides the earlier "Carousel continuity rule" and the pencil-line specs in skin-v5-full-scripts.md and weight-v2.md. Continuity now comes from story/scene (headline chain, recurring props, scene continuation like the blackboard example).
+
+## Workflow: approval first, then final creative (user, 2 Dec 2026)
+1. Share a draft for approval: concept, copy and a rough layout or sketch (low-fi preview, clearly marked DRAFT).
+2. Wait for the user's explicit approval or changes.
+3. Only then produce and deliver the final creative files (1080×1350 PNGs, strip, editable source).
+Do not deliver finals before approval.
