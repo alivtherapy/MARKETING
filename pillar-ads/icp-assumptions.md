@@ -43,3 +43,23 @@ Confidence: H = strong logic + market signals · M = reasonable guess · L = nee
 | 6 | Pune converts cheaper than Mumbai | Cost per lead by centre ad set |
 
 **Add to the Instant Form:** "What's bothering you most?" (free text) · "Is there a date or event you're planning for?" · "Have you had a health check in the last 6 months?" This builds the real language bank and confirms triggers.
+
+## 5. Persona dimensions still to add (agreed list, 2 Dec 2026)
+Priority for ads: **1–5**. The rest feed consult, retention and media planning.
+1. Awareness stage (unaware → problem-aware → solution-aware → ALIV-aware): sets the hook type
+2. Health context: reports they hold, existing conditions, medicines, which doctor they see
+3. Attitude to IVs, needles and injectables (fear, past experience)
+4. Belief in medicine systems: allopathy vs Ayurveda/homeopathy vs "natural"
+5. How they will judge success: report numbers, photos, clothes fit, energy, compliments
+6. Health literacy: how much science they can take per card
+7. Budget behaviour: monthly health spend, course vs one session, EMI interest, insurance expectation
+8. Logistics: distance to centre, preferred slots, weekends, session length tolerance
+9. Family and life stage: kids, ageing parents, spouse influence, privacy needs
+10. Culture: language (English/Hindi/Marathi), diet (veg/Jain), openness about alcohol, festival/wedding calendar
+11. Daily routine and scroll times: for ad scheduling and scene choice
+12. Emotional drivers: future self they want, status, fears
+13. Cross-pillar and repeat potential: e.g. Skin → Liver, Weight → Energy
+14. Referral potential and who they would tell
+15. Screen-out flags: pregnancy, contraindications, conditions needing a specialist
+16. Seasonality: when each pillar's demand peaks
+17. Lead-quality signals: which form answers predict a booked consult
