@@ -361,6 +361,7 @@
   (spinning torus knot, OrbitControls, local Lightformer studio lights, Tailwind colour toggle). npm run dev.
 
 ## Working style (Rish)
+- After every round of edits, give a numbered list of the changes made (grouped by section, matched to the reviewer's notes) plus what is still pending.
 - RunPod: if Rish hasn't replied within 30 minutes while a pod is running, STOP the pod. Every pod start gets a send_later
   check-in at +30 min and a self-stop at the end of the job inside the pod.
 - Report every task in money and time: est. minutes/hours + $ cost (GPU $/hr x time) before and after.
