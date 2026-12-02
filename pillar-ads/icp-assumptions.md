@@ -63,3 +63,50 @@ Priority for ads: **1–5**. The rest feed consult, retention and media planning
 15. Screen-out flags: pregnancy, contraindications, conditions needing a specialist
 16. Seasonality: when each pillar's demand peaks
 17. Lead-quality signals: which form answers predict a booked consult
+
+## 6. Dimensions 1–5 by pillar (assumptions, 2 Dec 2026)
+
+### D1 — Awareness stage (where most of the audience sits → hook type)
+| Pillar | Most of audience | Hook type that fits | Example |
+|---|---|---|---|
+| Weight | Solution-aware (has tried diets, gym; hears about GLP-1s) | "Effort wasn't the missing piece" + metabolism science | "10,000 steps a day. Same number for 3 months." |
+| Energy | Problem-aware, not solution-aware (thinks it's just age/work) | Situation hook + "it has a cause" | "Slept 7 hours. Woke up tired." |
+| Skin | Solution-aware (deep into products and facials) | "Surface vs. inside" contrast | "The morning glow fades by lunch." |
+| Liver | Mostly unaware until a report flags it | Report-line or season hook | "One line on the health check: SGPT 68." |
+| Gut | Problem-aware, self-managing by cutting foods | "Cutting foods isn't a plan" situation hook | "No dairy. No gluten. Still guessing." |
+
+### D2 — Health context
+| Pillar | Reports they likely hold | Common conditions / medicines | Doctor they already see | Ad implication |
+|---|---|---|---|---|
+| Weight | HbA1c, lipids, thyroid, sometimes fatty-liver ultrasound | Pre-diabetes, PCOS, hypothyroid; metformin, thyroxine | GP, gynaecologist, endocrinologist | "Bring your reports" is a strong hook; never imply stopping their medicines |
+| Energy | Vit D, B12, CBC, thyroid, often "all normal" | Low Vit D/B12, anaemia, post-viral fatigue, poor sleep | GP | Respect "normal reports"; don't promise tests find the cause (rule 8) |
+| Skin | Rarely skin reports; maybe Vit D, thyroid | Pigmentation, early ageing; topical prescriptions | Dermatologist | Position ALIV alongside the dermatologist |
+| Liver | SGPT/SGOT, GGT, ultrasound "grade 1 fatty liver" | Fatty liver, high triglycerides, alcohol use | GP, sometimes gastro | Report line = trigger; never comment on drinking amount |
+| Gut | Often none; maybe stool test, endoscopy "normal" | IBS-like symptoms, acidity, antacids/PPIs long term | GP, gastroenterologist | Screen out IBD; "normal tests, still bloated" is a real situation |
+
+### D3 — Attitude to IVs, needles, injectables
+| Pillar | Likely attitude | What reassures | Ad implication |
+|---|---|---|---|
+| Weight | Curious about injectables, worried about side effects | Doctor supervision, monitoring, plan | Show the consult and plan, not a drip or needle |
+| Energy | Open; many see IV as "hospital-only" | First-timer drip, short session, comfort | Calm lounge visuals; "30 to 60 minutes" |
+| Skin | Mixed; event persona fears needles, 40+ is open | Trained nurses, comfort, no downtime | Avoid needle close-ups; show the setting |
+| Liver | Open, practical ("just fix it") | Clinical, private, no judgement | Discreet visuals; privacy cue |
+| Gut | Wary; prefer oral/"natural" | Programme includes food and lifestyle, not just IV | Lead with the programme, not the drip |
+
+### D4 — Belief in medicine systems
+| Pillar | Dominant belief | Implication |
+|---|---|---|
+| Weight | Mixed: tried Ayurveda/home remedies, now open to "medical" | Frame as doctor-led science that works with diet, not against it |
+| Energy | Allopathy-first, but uses chyawanprash/ashwagandha | Medical framing; don't dismiss traditional habits |
+| Skin | Ingredient-science believers (actives, derm brands) | Lead with mechanism and named biology (fibroblasts, collagen) |
+| Liver | Pragmatic; tried detox teas and herbal "liver tonics" | "Your liver's own antioxidant" bridges natural + medical |
+| Gut | Strongest pull to Ayurveda/natural/probiotics | Use "rebuild the gut lining and microbiome" language; avoid sounding pharma-heavy |
+
+### D5 — How they will judge success
+| Pillar | Their success measure | Promise the ad can make (no outcome claims) | What the consult should track |
+|---|---|---|---|
+| Weight | Scale, waist, clothes fit, report numbers | "A plan built around your metabolism" | Weight, waist, HbA1c/lipids at baseline and review |
+| Energy | Getting through the afternoon; weekend not lost | "Find what's draining you, with a doctor" | Energy score, sleep, relevant levels |
+| Skin | Photos, compliments, makeup-free days | "Care where collagen is made" | Standardised photos, client rating |
+| Liver | Report line returning to range; feeling lighter | "Support your liver's own repair system" | SGPT/SGOT, GGT, client feel |
+| Gut | Eating normally; no evening bloating | "A plan for the lining, not just the symptoms" | Symptom diary, foods tolerated |
