@@ -5,7 +5,7 @@ import math, random, re, base64, os
 random.seed(11)
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'landing-pages/lp-shaadi/index.html')
-PREV = os.path.join(ROOT, 'preview/wireframe-shaadi.html')
+PREV = os.path.join(ROOT, 'preview/LATEST-lp-shaadi-preview.html')
 G = ['#2F5A36', '#3E6B3A', '#4F7E45', '#6A9A50', '#86B05E']
 def rf(a, b, n=1): return round(random.uniform(a, b), n)
 

@@ -1,4 +1,4 @@
-# Builds preview/lp-nad-preview.html: one offline file (assets inlined, tracking removed, gtag/fbq stubbed). Run from repo root.
+# Builds preview/LATEST-lp-nad-preview.html: one offline file (assets inlined, tracking removed, gtag/fbq stubbed). Run from repo root.
 import re,os,base64,sys
 root='landing-pages/lp-nad'
 s=open(root+'/index.html',encoding='utf8').read()
@@ -23,6 +23,6 @@ files=['assets/models/mito.glb','assets/models/senescent.glb']+['assets/loops/%s
 mt={'glb':'model/gltf-binary','mp4':'video/mp4','webp':'image/webp'}
 amap=','.join('"%s":"data:%s;base64,%s"'%(f,mt[f.rsplit('.',1)[1]],base64.b64encode(open(root+'/explorer/'+f,'rb').read()).decode()) for f in files)
 s=s.replace("var CX3D_JS=","window.CX3D_ASSETS={"+amap+"};\n  var CX3D_JS=",1)
-out='preview/lp-nad-preview.html'
+out='preview/LATEST-lp-nad-preview.html'
 open(out,'w',encoding='utf8').write(s)
 print(out,round(len(s)/1e6,2),'MB',len(cache),'assets','scripts',s.count('<script'),'tracking left',('clarity.ms' in s) or ('fbevents' in s) or ('googletagmanager' in s))

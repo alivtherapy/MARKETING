@@ -10,7 +10,7 @@
   blue #1257A8 = links only. Fonts: Avenir Heavy (display), Gordita (body).
 - Tracking IDs reused on every LP: Clarity uxteeaz5rs, Google Ads AW-11058315015, Meta Pixel 429598552784651.
 - Pages: `lp-weight-management/` (mobile-first, desktop two-column layer at 960px+).
-  Current version: v0.13 (= v0.11 + v0.12 gallery + trust fixes). Preview build: `preview/lp-weight-management-preview.html` (single file, assets inlined; only the head tracking block is removed and gtag/fbq are stubbed. Never strip other scripts: a Nov 30 bug removed all JS and broke animations, gender toggle, chat, gallery).
+  Current version: v0.13 (= v0.11 + v0.12 gallery + trust fixes). Preview build: `preview/LATEST-lp-weight-management-preview.html` (single file, assets inlined; only the head tracking block is removed and gtag/fbq are stubbed. Never strip other scripts: a Nov 30 bug removed all JS and broke animations, gender toggle, chat, gallery).
   Gallery: slideshow + thumbnail strip (img/gallery, 1400x933 + 240x160), Pune 8 + Mumbai 8 photos, data in GALLERY_DATA.
   v0.12 was built (credentials band, case cards, founder note, ALIV FAQs) and REJECTED by Rish ("stretched out").
   Live page = v0.11 + slideshow gallery + real clinic addresses.
@@ -73,7 +73,7 @@
   -> Rishi brand film (Drive C9914.MP4: "symptom, painkiller, comes back... root cause") -> 4 pillars + Listen.
   Plan. Review. -> trust (reused) -> 3-field form (hidden loop/pillar/ad) + WhatsApp + 3 FAQs.
   Pixel: Lead on submit, ViewContent per loop. Meta rule: never address the person's health ("Are you tired?").
-- BUILT v0.1: landing-pages/lp-break-the-loop/ (preview: preview/lp-break-the-loop-preview.html). Builder script
+- BUILT v0.1: landing-pages/lp-break-the-loop/ (preview: preview/LATEST-lp-break-the-loop-preview.html). Builder script
   lifts CSS/JS/gallery/team/press/footer from the weight page. Loop copy is ours (not Niket's carousels yet),
   7 PubMed-verified refs (Anderson 2001, Drake 2013, Mantantzis 2019, Prather 2015, Reimer 2009, Klein 2015,
   Oyetakin-White 2015). Ad links: ?loop=crash-diet|caffeine|energy|immunity|antacid|bloating|weekend-detox|serum,
@@ -96,7 +96,7 @@
   curve, direction only; studies give correlations not %), animated salvage pathway (light section), oral vs
   injectable glass cards with bars. Rish liked the direction -> full page built.
 - v1.0: landing-pages/lp-nad/index.html (builder: lp-nad/build.py, lifts components from the weight page; preview:
-  preview/lp-nad-preview.html). Sections: hero cell (recharges by the drain section) -> What is NAD+ (rate + good
+  preview/LATEST-lp-nad-preview.html). Sections: hero cell (recharges by the drain section) -> What is NAD+ (rate + good
   news on exercise, 8 job icon cards) -> drag your age -> where explored (6 evidence cards, read more) -> salvage
   pathway -> oral vs injectable -> Stop the drain (3 cited habits + 8-tick drain check meter + folded "Book a review",
   form_position drain) -> safety -> About ALIV (creds, gallery, team: Sunita, Rajesh, Rishi, Ramesh Bhonde, Samta,
@@ -129,7 +129,7 @@
 ## Service LP template (BUILT Dec 1) + Gut sample
 - One template for every ALIV service page: template/lp/ (shell.html, base.css, base.js, art/*.svg) + one content file per
   service (content/<slug>.json). Build: `python3 tools/build_lp.py content/gut.json` -> landing-pages/lp-<slug>/ (copies only
-  the images it uses from lp-weight-management) + preview/lp-<slug>-preview.html (tracking stripped, gtag/fbq stubbed).
+  the images it uses from lp-weight-management) + preview/LATEST-lp-<slug>-preview.html (tracking stripped, gtag/fbq stubbed).
 - 10 sections: hero (problem only, ?loop= swaps line 2) -> 30-sec self-check (score -> hidden `readiness`) -> what's going on
   (ONE visual, tabs) -> research cards (Strong/Mixed/Early + refs) -> basics first (3 habits) -> How ALIV (4 pillars, Listen.
   Plan. Review., tests) -> safety (red flags) -> Why ALIV (creds, team tied to the condition, gallery, press, proof slot) ->
@@ -155,7 +155,7 @@
   scene on iPhone SE (568 tall), iPhone 13, Pixel 7 (max-height:620/720 compact rules); phones sideways = normal scroll
   (no snap). Disclaimer also on the Questions scene. Placeholder 'Video loop' tags sit top-right. Imagery brief + prompts:
   reference/shaadi-image-plan.md (9:16 first, subject in top 40%, joyful candid, no medical props, ~$1.60 on RunPod).
-- landing-pages/lp-shaadi/index.html (32 KB) + preview/wireframe-shaadi.html. ?goal=glow|energy|weight|all, ?who=Bride.
+- landing-pages/lp-shaadi/index.html (32 KB) + preview/LATEST-lp-shaadi-preview.html. ?goal=glow|energy|weight|all, ?who=Bride.
   Hidden: source lp-shaadi, form_position rsvp, interest, readiness (plan summary), goal, utm_*; fields wedding_date, group.
   Placeholders: scene backgrounds = gradients (data-video slot per scene), [Glow drip]/[Energy drip] names + ingredients,
   evidence labels, group/bridal package, skin lead doctor, scene names need Rish's OK (cultural fit). No tracking block yet.
@@ -166,7 +166,7 @@
   Layered illustration animated in the page (parallax, birds, petals, sway), NOT photo/AI video. Proposed per-slide
   concepts pending Rish's OK; Ganesha motif = team decision (clinic brand).
 - v0.4 BUILT (Dec 1): whole page in the miniature style. Builder tools/build_shaadi_mini.py writes lp-shaadi/index.html +
-  preview/wireframe-shaadi.html (edit the builder, not index.html). v0.3 gradient wireframe = git 4dfafad. Fixed palace frame
+  preview/LATEST-lp-shaadi-preview.html (edit the builder, not index.html). v0.3 gradient wireframe = git 4dfafad. Fixed palace frame
   (sandstone pillars + jasmine corners) slides in on load and narrows to thin edges on content scenes (data-frame=thin).
   Scenes: Invite (garden, peacock, mogra garlands, kalash + red bird lands) -> Lanterns (jharokha, 3 lantern goal buttons,
   parrot hops, 'Light all three') -> Date (marigold toran, diyas) -> Haldi (yellow, toran, petals, brass urlis) -> Mehendi
@@ -361,6 +361,7 @@
   (spinning torus knot, OrbitControls, local Lightformer studio lights, Tailwind colour toggle). npm run dev.
 
 ## Working style (Rish)
+- Current preview of every LP is named preview/LATEST-lp-<page>-preview.html (builders write these names); older drafts keep plain names.
 - After every round of edits, give a numbered list of the changes made (grouped by section, matched to the reviewer's notes) plus what is still pending.
 - RunPod: if Rish hasn't replied within 30 minutes while a pod is running, STOP the pod. Every pod start gets a send_later
   check-in at +30 min and a self-stop at the end of the job inside the pod.

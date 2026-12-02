@@ -3,7 +3,7 @@
 
 One template, one content file per service:
     python3 tools/build_lp.py content/gut.json
-writes landing-pages/lp-<slug>/index.html (+ img/, fonts/) and preview/lp-<slug>-preview.html
+writes landing-pages/lp-<slug>/index.html (+ img/, fonts/) and preview/LATEST-lp-<slug>-preview.html
 (single file: images inlined, tracking removed, gtag/fbq stubbed; all page scripts kept).
 
 Page = 10 sections: 1 hero (problem only) - 2 self-check - 3 what's going on (one visual) - 4 research
@@ -160,7 +160,7 @@ def build(path):
     mime = {'webp': 'image/webp', 'png': 'image/png', 'jpg': 'image/jpeg', 'woff2': 'font/woff2'}
     p = re.sub(r'(?<![\w/:.])(?:img|fonts)/[\w./-]+\.(?:webp|png|jpg|woff2)',
                lambda m: 'data:%s;base64,%s' % (mime[m.group(0).rsplit('.', 1)[1]], base64.b64encode(open(os.path.join(out, m.group(0)), 'rb').read()).decode()) if os.path.isfile(os.path.join(out, m.group(0))) else m.group(0), p)
-    pv = os.path.join(ROOT, 'preview', f'lp-{slug}-preview.html'); open(pv, 'w', encoding='utf8').write(p)
+    pv = os.path.join(ROOT, 'preview', f'LATEST-lp-{slug}-preview.html'); open(pv, 'w', encoding='utf8').write(p)
     raw = sum(os.path.getsize(os.path.join(out, u)) for u in used if os.path.isfile(os.path.join(out, u)) and '/gallery/' not in u and '/team/' not in u and '/press/' not in u)
     print(f'lp-{slug}: html {len(page) // 1024} KB, first-load assets ~{raw // 1024} KB (fonts+logo+hero), preview {len(p) // 1024} KB, missing {missing}')
 
