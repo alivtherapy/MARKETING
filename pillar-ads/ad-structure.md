@@ -97,3 +97,5 @@ Do not deliver finals before approval.
 - 2 Dec 2026: **Weight pillar approved** (12 ads per city, H01–H06 × women/men). Next: Energy & Fatigue.
 - Behaviour-linking method for every pillar (agreed direction): Moment (when it shows up in the day) → Workaround (what they do for a quick boost) → Mechanism (why the boost fades) → ALIV fix. Build hooks from real daily behaviour, not symptoms.
 - 2 Dec 2026: Energy finals built (P02, 12 ads per city, behaviour-moment hooks; no coffee).
+- 2 Dec 2026: **Energy pillar approved.** Liver started. Liver rules: never judge drinking amount, no glamorous alcohol visuals, say 'supports the liver's own repair/cleaning system', not 'detox'.
+- 2 Dec 2026: Liver finals built (12 ads per city, behaviour-moment hooks).
