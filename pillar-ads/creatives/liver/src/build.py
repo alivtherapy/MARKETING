@@ -15,8 +15,8 @@ def persona(v, x=760, y=960):
         return tote(x, y - 60) if y < 1000 else g(f'<circle cx="{x}" cy="{y}" r="24"/><circle cx="{x+28}" cy="{y}" r="24"/><circle cx="{x+56}" cy="{y}" r="24"/>')
     return keys(x, y)
 
-LIVER = ('M190 790 C 170 660, 420 610, 700 630 C 870 640, 930 710, 890 780 C 830 860, 610 920, 430 980 '
-         'C 300 1020, 210 920, 190 790 Z')
+LIVER = ('M180 700 C 300 620, 620 600, 860 650 C 920 670, 930 740, 880 790 C 760 900, 520 980, 360 1000 '
+         'C 260 1010, 200 960, 230 900 C 250 860, 300 840, 330 820 C 260 800, 170 780, 180 700 Z')
 
 def liver(fill='#FFFFFF', dx=0, dy=0, s=1.0):
     return f'<g transform="translate({dx} {dy}) scale({s})">' + g(f'<path d="{LIVER}" fill="{fill}"/><path d="M560 640 C 540 720, 520 800, 470 900" opacity=".35"/>') + '</g>'
@@ -30,7 +30,7 @@ def december(v):
     cells = [(140, 700), (380, 700), (620, 700), (260, 810), (500, 810), (860, 810), (140, 920), (380, 920), (740, 920)]
     art += ''.join(hand_txt(x, y, 'dinner', 30) for x, y in cells)
     art += g('<circle cx="905" cy="1030" r="40" stroke="#045332" stroke-width="4"/>') + hand_txt(880, 1042, '1', 40, GREEN)
-    art += hand_txt(460, 1130, 'Jan 1: reset', 38, GREEN)
+    art += hand_txt(460, 1130, 'Jan: liver check-up', 38, GREEN)
     return art + persona(v, 860, 1085)
 
 def monday(v):
@@ -100,29 +100,29 @@ def fatty_art():
     return art
 
 def plan_art():
-    items = ['Reports: SGPT, GGT', 'Ultrasound if needed', 'Food and drink habits', 'Tests only if needed']
+    items = ['Reports: SGPT, GGT', 'Ultrasound if needed', 'Food, sleep, alcohol', 'IV support if it fits']
     return (f'<g transform="rotate(-3 540 720)"><rect x="230" y="530" width="620" height="400" rx="6" fill="#FFFFFF" stroke="{NAVY}" stroke-width="2"/>'
             f'<rect x="230" y="530" width="620" height="34" fill="#E3EAF4"/>' + hand_txt(262, 612, 'Liver plan', 46)
             + ''.join(hand_txt(272, 680 + i * 64, t, 36) for i, t in enumerate(items))
             + ''.join(f'<path d="M760 {658+i*64} L 776 {674+i*64} L 810 {640+i*64}" {P.replace(NAVY, GREEN)} stroke-width="5"/>' for i in range(4)) + '</g>')
 
 C1 = {
- 'H01': ('December: nine dinners. January: one reset.', 'The liver handles every late dinner quietly. <b>It uses its own antioxidant, glutathione, to do it.</b>', december, 'Source: Lu 2013, Biochim Biophys Acta'),
- 'H02': ('Weekend done. Monday feels heavy.', 'Detox teas and lemon water feel cleansing. <b>The real clean-up happens inside the liver.</b>', monday, 'Source: Grant 1991, J Inherit Metab Dis'),
+ 'H01': ('December: nine dinners. January: a check-up.', 'The liver handles every late dinner quietly. <b>A January check-up shows how it is coping.</b>', december, ''),
+ 'H02': ('Weekend done. Monday feels heavy.', 'Lemon water and detox teas feel cleansing. <b>Lasting liver support starts with reports and habits.</b>', monday, ''),
  'H03': ('One line on the check-up: SGPT 68.', 'A raised liver enzyme is worth a closer look, <b>with a doctor and your full reports.</b>', lambda v: report_line(v, 'SGPT (ALT) 68 U/L'), ''),
  'H04': ('The ultrasound said grade 1 fatty liver.', 'Fatty liver is common and often silent. <b>A doctor-led plan looks at food, movement and reports.</b>', ultrasound, 'Source: Younossi et al. 2016, Hepatology'),
- 'H05': ('Detox teas on the shelf. Same report next year.', 'Teas feel cleansing. <b>The liver does the clean-up itself, using glutathione it makes inside.</b>', detox_shelf, 'Source: Lu 2013, Biochim Biophys Acta'),
+ 'H05': ('Detox teas on the shelf. Same report next year.', 'Detox teas have little evidence behind them. <b>A doctor-led plan looks at what does.</b>', detox_shelf, 'Source: Klein &amp; Kiat 2015, J Hum Nutr Diet'),
  'H06': ('Client dinner Tuesday. Team dinner Friday.', 'Work dinners add up. <b>The liver keeps working long after the table clears.</b>', work_dinners, ''),
 }
 SEQ = {'H01': ['glut', 'fatty'], 'H02': ['glut'], 'H03': ['fatty'], 'H04': ['fatty'], 'H05': ['glut'], 'H06': ['glut']}
 
 def shared(name, city=None):
     if name == 'glut':
-        return page('The liver cleans with its own antioxidant.', 'Glutathione helps the liver neutralise toxins. <b>Alcohol and late nights use it up faster.</b>', glut_art(), 'Source: Lu 2013, Biochim Biophys Acta')
+        return page("The liver's own antioxidant gets used up.", 'Glutathione helps the liver neutralise toxins. <b>Alcohol and late nights use it up faster.</b>', glut_art(), 'Source: Lu 2013, Biochim Biophys Acta')
     if name == 'fatty':
         return page('Fat can build up in the liver quietly.', 'About one in four adults has fatty liver. <b>Many feel nothing.</b>', fatty_art(), 'Source: Younossi et al. 2016, Hepatology')
     if name == 'plan':
-        return page("ALIV supports the liver's own repair system.", 'Doctor-led, starting with your reports. <b>IV nutrient therapy only if it fits your plan.</b>', plan_art(), close=city)
+        return page("ALIV starts with a doctor's liver check.", 'Reports, ultrasound if needed, and habits, including drinking less. <b>IV support only if it fits.</b>', plan_art(), close=city)
 
 def main():
     out = {}

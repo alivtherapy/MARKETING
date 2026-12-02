@@ -1,5 +1,5 @@
 # Liver ads, Mumbai ad set (12 ads: H01–H06 × women/men)
-- Primary text: The liver works through every late dinner. ALIV's doctor-led plan supports its own repair system. Mumbai.
+- Primary text: The liver works through every late dinner. ALIV starts with a doctor's liver check. Mumbai.
 - Description (all cards): Doctor-led · Mumbai
 - CTA: Learn more
 - Targeting: Mumbai, Thane, Navi Mumbai + 15 km · age 30–60 · all genders · Advantage+ broad · exclude existing clients and recent leads

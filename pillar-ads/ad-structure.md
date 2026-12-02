@@ -100,3 +100,4 @@ Do not deliver finals before approval.
 - 2 Dec 2026: **Energy pillar approved.** Liver started. Liver rules: never judge drinking amount, no glamorous alcohol visuals, say 'supports the liver's own repair/cleaning system', not 'detox'.
 - 2 Dec 2026: Liver finals built (12 ads per city, behaviour-moment hooks).
 - 2 Dec 2026: **Brevity rule (user):** reply with exactly what was asked, nothing extra, unless the user writes <write all>.
+- 2 Dec 2026: Liver copy v2 after honest review: no 'reset after excess' framing; assessment leads, IV is support only; 'including drinking less' added; detox teas = little evidence (Klein & Kiat 2015). Medical team must confirm IV glutathione evidence before scaling. Test H03/H04 at small budget for Meta approval.

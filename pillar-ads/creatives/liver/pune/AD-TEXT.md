@@ -1,5 +1,5 @@
 # Liver ads, Pune ad set (12 ads: H01–H06 × women/men)
-- Primary text: The liver works through every late dinner. ALIV's doctor-led plan supports its own repair system. Pune.
+- Primary text: The liver works through every late dinner. ALIV starts with a doctor's liver check. Pune.
 - Description (all cards): Doctor-led · Pune
 - CTA: Learn more
 - Targeting: Pune + 25 km · age 30–60 · all genders · Advantage+ broad · exclude existing clients and recent leads
