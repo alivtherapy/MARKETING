@@ -90,3 +90,4 @@ Do not deliver finals before approval.
 ## Status log
 - 2 Dec 2026: **Skin pillar approved** by user (H01–H04 carousels + H01 reel storyboard). Open before live: clean logo, medical check, pillar code.
 - 2 Dec 2026: Weight pillar started (draft stage).
+- 2 Dec 2026: **Visceral fat** added to Weight (user ask). Rules: general terms only, never "your belly"; no ethnicity claims in paid ads (keep Yajnik & Yudkin "thin-fat" finding for organic); no promise to reduce it; no disease fear. Waist measure ("waist, not just weight") added to the Metabolism plan.
