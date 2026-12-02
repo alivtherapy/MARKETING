@@ -23,3 +23,32 @@ Tone: never negative, never fear. Also follow the `aliv-ad-rules` skill (Rishi, 
 | 11 | Weight ads: prescription drugs and body image are sensitive | No before/after, no body-shaming, no drug names. Lead with metabolism, not looks |
 | 12 | Gut has only one offer and private symptoms | Situation hooks ("Same meal, different day, different stomach"), one offer |
 | 13 | Ad codes exist only for P02 (energy) and P06 (sleep) | Need codes for Weight, Skin, Liver, Gut |
+
+## Update (user, 2 Dec 2026)
+- **No therapy prices in any ad.** Open point: does this also drop the ₹1,500 consultation line from the close card (ad-rules rule 10)?
+
+## Proposed ad structure (v1)
+### A. Carousel, 6 cards (main format)
+| Card | Job | What's on it |
+|---|---|---|
+| 1 Hook | Who + situation | Person and real scene. A situation line, up to 8 words |
+| 2 Effort | Respect what they tried | "Tried X. Tried Y." + "Effort wasn't the missing piece." |
+| 3 Why | One science idea | Plain-language reason + source at the foot |
+| 4 What helps | ALIV approach | The pillar's therapy described without drug names, plus 2–3 site benefits |
+| 5 How it starts | Bridge to the form | "Doctor-led. Starts with a consultation. Tests only if needed." |
+| 6 Close | Rule 10 card | Word for word (price line pending answer above) |
+
+### B. Single image (testing / variety)
+Hook line + one-line "why" on the image. Primary text carries the science and the offer.
+
+### C. Reel, 15–20 s
+0–3 s situation · 3–8 s why · 8–14 s what helps · 14–18 s how it starts · end card.
+
+### Starter seeds per pillar (facts + sources to be checked by ALIV's medical team)
+| Pillar | Hook (card 1) | Why (card 3) | Source to verify | What helps (card 4) |
+|---|---|---|---|---|
+| Weight | "Eating less. Walking daily. Scale hasn't moved." | When calories drop, the body slows its energy use to protect fat stores | Rosenbaum & Leibel 2010, Int J Obes | Doctor-led metabolic IV + programme (FatLoss Max, Trim & Tone, Metabolic Reset) |
+| Energy | "Slept 7 hours. Woke up tired." | Cells turn food into energy using NAD+, B vitamins and magnesium; NAD+ falls with age | Verdin 2015, Science | Fatigue Fighter, NAD+ Vitality, Energy Restoration |
+| Skin | "New serum. Same dull skin." | Collagen-making slows with age and sun; glow starts beneath the surface | Varani 2006, Am J Pathol | Glow On The Go, De-Tan, Skin Health Over 40 |
+| Liver | "Weekend done. Monday feels heavy." | The liver uses glutathione, its own antioxidant, to process alcohol, and drinking uses it up | Lu 2013, Biochim Biophys Acta | Liver Health & Detox, Alcohol Liver Reset |
+| Gut | "Same meal. Different day. Different stomach." | The gut lining is one cell thick and renews every few days; sleep, stress and food shape it | Peterson & Artis 2014, Nat Rev Immunol | Overall Gut Health programme |
