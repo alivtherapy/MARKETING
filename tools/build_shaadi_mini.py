@@ -133,10 +133,10 @@ def goal_btn(i, key, label, sub, col):
             f'<span class="chain"></span><img class="lamp" src="img/art/lantern_{dict(glow="gold",energy="orange",weight="green")[key]}.webp" alt="{label}" loading="lazy" decoding="async"></button>')
 
 JHAROKHA = '''<div class="jharokha"><div class="dusk"></div><img class="arch" src="img/art/jharokha.webp" alt="" loading="lazy" decoding="async">
-<div class="lans hint" id="lans" role="group" aria-label="Goals">''' + goal_btn(0, 'glow', 'Glow', 'Skin that holds up', '#F2B640') + goal_btn(1, 'energy', 'Energy', 'For every function', '#F07A3A') + goal_btn(2, 'weight', 'Weight', 'Feel strong, fit right', '#5FB07A') + '''</div>
+<div class="lans hint" id="lans" role="group" aria-label="Goals">''' + goal_btn(0, 'energy', 'Energy', '', '#F07A3A') + goal_btn(1, 'glow', 'Glow', '', '#F2B640') + goal_btn(2, 'weight', 'Weight', '', '#5FB07A') + '''</div>
 </div>
 <p class="taphint" id="taphint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v4.5c0 3.6-2.4 6.5-6 6.5-2.6 0-4-1.2-5.4-3.2L4.4 14a1.4 1.4 0 0 1 2.2-1.8L9 14.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Tap a lantern to light it</p>
-<div class="labrow">''' + ''.join(f'<button class="goal gchip" type="button" data-goal="{k}" aria-pressed="false" style="--c:{c}"><b>{t}</b><small>{d}</small></button>' for k, t, d, c in [('glow','Glow','Skin that holds up','#F2B640'),('energy','Energy','For every function','#F07A3A'),('weight','Weight','Feel strong, fit right','#5FB07A')]) + '''</div>'''
+<div class="labrow">''' + ''.join(f'<button class="goal gchip" type="button" data-goal="{k}" aria-pressed="false" style="--c:{c}"><b>{t}</b><small>{d}</small></button>' for k, t, d, c in [('energy','Energy','for every function','#F07A3A'),('glow','Glow','from the inside out','#F2B640'),('weight','Weight','feel confident in every outfit','#5FB07A')]) + '''</div>'''
 
 DIYAS = base(90, False, ''.join(f'<use href="#diya" x="{x}" y="{38}" class="d" style="animation-delay:{i*.25}s"/>' for i, x in enumerate([70, 135, 200, 265, 330])))
 
@@ -549,6 +549,24 @@ input:focus,select:focus{outline:none;border-bottom-color:#7A1426}
 @media (max-width:360px){.docs{gap:5px}.doc{padding:5px 6px;gap:6px;font-size:11px}.doc b{font-size:11.5px}.doc img,.doc i{width:30px;height:30px}.doc>div{min-width:0;overflow-wrap:anywhere}}
 .docs{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media (min-width:960px){.s-reception{--band:32svh}.deco .taj img{object-position:center 38%}.docs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* Pranamika edits (Dec 2) */
+.tri span{display:block}.tri .t1{color:#075330}.tri .t2{color:#17766B}.tri .t3{color:#9A6A1C}
+.gchip b{font-family:var(--display);font-weight:400;font-size:15px}.gchip small{font-family:var(--body);font-weight:400;font-size:12.5px;color:var(--ink)}
+.gchip[aria-pressed=true] small{color:#FFF3D6}
+.doc>div{line-height:1.3}
+.clinics2{margin-top:12px}.cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.cgrid figure{margin:0;border-radius:10px;overflow:hidden;background:rgba(255,255,255,.06);border:1px solid rgba(255,214,150,.25)}
+.cgrid img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
+.cgrid figcaption{font-size:11.5px;color:#F2DCC6;padding:4px 6px;text-align:left}
+@media (min-width:960px){.cgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-height:700px){.cgrid figcaption{display:none}.cgrid img{aspect-ratio:2/1}}
+.otp label{margin-top:8px}.otpw{display:flex;gap:8px;align-items:center}.otpw input{letter-spacing:.3em}
+.resend{min-height:44px;padding:0 12px;border:1px solid #D4A24C;border-radius:999px;background:none;color:#7A1426;font-family:var(--display);font-size:12px}
+.thanks{text-align:center;padding:8px 4px}.thanks h2{font-size:clamp(1.5rem,6vw,2rem);margin:4px 0 8px}.thanks p{font-size:.92rem;color:#5A2A1A}
+.nums{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.nums a,.nums span{display:block;padding:10px 12px;border:1px dashed #D4A24C;border-radius:10px;font-family:var(--display);color:#7A1426;text-decoration:none}
+.card.sent form,.card.sent .wa,.card.sent .summary,.card.sent>h2,.card.sent .for,.card.sent>.kick,.card.sent .venue{display:none!important}
+.steps li:nth-child(4) span.d{display:block!important}
 /* fit: small phones */
 @media (max-height:720px){:root{--top:calc(env(safe-area-inset-top) + 90px)}
  h1,h2{font-size:clamp(1.4rem,6vw,2.1rem)}.help div{padding:8px 12px}.help p{font-size:.82rem}.press,.venue,.for{display:none}
@@ -598,46 +616,44 @@ DISC = 'Information, not a diagnosis. Drips and medicines only after a doctor\'s
 SCENES = ''.join([
  scene('s-invite', 'invite', 'The invite', f'''<div class="kal line"><img class="kalash" src="img/art/kalash.webp" alt="" decoding="async"><span class="bird flap" aria-hidden="true"></span></div>
 <span class="chap line">You're invited</span>
-<h1 class="line">Months of planning. A week of functions. <em>Every photo, every night.</em></h1>
-<p class="cap line">Haldi in the morning, sangeet till 2 am, the pheras the next day. The wedding asks a lot of you, and it starts weeks before.</p>
-<div class="line"><span class="count"><b id="wk">&mdash;</b><span id="wkTxt">weeks to go. Tell us the date ahead.</span></span></div>
-<div class="line"><a class="btn go" href="#rsvp" id="book1">Book your consultation</a></div>''', FLY + DECO('42svh', P('hills','left:0;right:0;bottom:20%;height:42%',-.6,'full',False) + P('jaali','left:0;right:0;bottom:11%;height:13%',.2,'full',False)
+<h1 class="line tri"><span class="t1">Months of planning.</span> <span class="t2">A week of functions.</span> <span class="t3">Every photo, every night.</span></h1>
+<p class="cap line">And before all of it: the fittings, the shopping, the running around, and everyone expecting you to look perfect in every photo.</p>''', FLY + DECO('42svh', P('hills','left:0;right:0;bottom:20%;height:42%',-.6,'full',False) + P('jaali','left:0;right:0;bottom:11%;height:13%',.2,'full',False)
  + P('tree','left:-6%;bottom:12%;height:82%',.3,'',False,'swayb') + P('tree','right:-4%;bottom:12%;height:74%',.3,'wdonly',True,'swayb')
  + P('peacock','right:10%;bottom:16%;height:50%',.4,'',False,'peck') + P('shrub','right:-7%;bottom:4%;height:42%',.7,'phonly',False)
  + P('shrub','left:22%;bottom:4%;height:34%',.7,'wdonly') + '<div class="dz" style="--d:1;left:0;right:0;bottom:0;height:17%">' + LEAVES + '</div>'), frame='full'),
- scene('s-pick', 'plan', 'Lanterns', f'''<span class="chap line">Light your lanterns</span>
-<h2 class="line">What do you want for <em>the big week?</em></h2>
+ scene('s-pick', 'plan', 'Lanterns', f'''<span class="chap line">Your wedding week</span>
+<h2 class="line">What do you need most <em>for the big week?</em></h2>
 <p class="cap line">Tap as many as you like. Your plan builds around all of them.</p>
 <div class="line">{JHAROKHA}</div>
 <div class="actions line"><button class="all" type="button" id="all" aria-pressed="false">Light all three</button><a class="btn" href="#date" id="next1">Next: the date &darr;</a></div>''', widen(base(80), 'base'), frame='full'),
  scene('s-date', 'date', 'The date', '''<span class="chap line">The date</span>
-<h2 class="line">When is it, <em>and who's getting ready?</em></h2>
-<p class="cap line">This times your plan, so the last session lands before the first function.</p>
+<h2 class="line">When is the wedding, <em>and what's your role?</em></h2>
+<p class="cap line">This times your plan to your date and fits it to what the week asks of you.</p>
 <div class="q line"><h3>When is the wedding?</h3><div class="chips" role="group" aria-label="Weeks to the wedding" data-q="when">
 <button class="chip" type="button" data-v="lt4" aria-pressed="false">Under 4 weeks</button><button class="chip" type="button" data-v="1to3" aria-pressed="false">1 to 3 months</button><button class="chip" type="button" data-v="3plus" aria-pressed="false">3+ months</button></div></div>
-<div class="q line"><h3>Who is it for?</h3><div class="chips" role="group" aria-label="Who it is for" data-q="who">
-<button class="chip" type="button" data-v="Bride" aria-pressed="false">Bride</button><button class="chip" type="button" data-v="Groom" aria-pressed="false">Groom</button><button class="chip" type="button" data-v="Family" aria-pressed="false">Family or bridal party</button></div></div>
-<a class="btn go line" href="#rsvp" id="book2">Book a consultation</a>''', TORAN + widen(base(90, False), 'base') + DECO('13svh', ''.join(P('diya', f'left:{x}%;bottom:42%;height:34%', .4, 'diya') for x in (8, 27, 46, 65, 84))), frame='full'),
+<div class="q line"><h3>Your role at the wedding</h3><div class="chips" role="group" aria-label="Your role at the wedding" data-q="who">
+<button class="chip" type="button" data-v="Bride" aria-pressed="false">Bride</button><button class="chip" type="button" data-v="Groom" aria-pressed="false">Groom</button><button class="chip" type="button" data-v="Parent" aria-pressed="false">Parent of the couple</button><button class="chip" type="button" data-v="Family" aria-pressed="false">Sibling or friend</button></div></div>
+<a class="btn go line" href="#haldi" id="see">Show my wedding plan &darr;</a>''', TORAN + widen(base(90, False), 'base') + DECO('13svh', ''.join(P('diya', f'left:{x}%;bottom:42%;height:34%', .4, 'diya') for x in (8, 27, 46, 65, 84))), frame='full'),
  scene('s-haldi', 'haldi', 'Haldi', '''<span class="chap line">Haldi &middot; Glow</span>
 <h2 class="line">Skin that's ready <em>before the haldi.</em></h2>
-<p class="cap line">Glow comes from what's underneath: sleep, water, food and the levels your skin runs on. We check those first, then add what helps.</p>
+<p class="cap line">Glow comes from systems that run well on the inside: the right lifestyle, diet and sleep. Collagen rebuilds the surface, but what drives it runs deep, and each process depends on the others.</p>
 <div class="help line"><div><b>Check</b><p>Iron, B12 and vitamin D, which show up in skin and hair.</p></div>
-<div><b>Basics</b><p>Sleep before midnight, 3 litres of water, protein at every meal.</p></div>
-<div><b>[Glow drip name]</b><p>[Ingredients to confirm]. Your doctor decides if it fits.</p><span class="tier">Evidence label to add</span></div></div>''',
+<div><b>Basics</b><p>Sleep before midnight, 3 litres of water, protein matched to your diet.</p></div>
+<div><b>Therapies</b><p>Glow On The Go &middot; De-Tan &amp; De-Pigment. Your doctor decides what fits after your checks.</p></div></div>''',
   '<div class="rays" aria-hidden="true"></div>' + TORAN + '<div class="petals" data-kind="marigold"></div>' + widen(base(100, False), 'base') + DECO('12svh', P('urli','left:4%;bottom:26%;height:52%',.4) + P('urli','left:50%;margin-left:-14%;bottom:30%;height:44%',.4) + P('urli','right:4%;bottom:26%;height:52%',.4)), ' data-goal="glow"'),
  scene('s-mehendi dark', 'mehendi', 'Mehendi', '''<span class="chap line">Mehendi &middot; Energy</span>
-<h2 class="line">Hours of sitting. <em>Then the sangeet.</em></h2>
-<p class="cap line">Late nights back to back drain you fast. We look for what's running low, then plan around the functions.</p>
-<div class="help line"><div><b>Check</b><p>Iron, B12, vitamin D and thyroid, the usual reasons for running on empty.</p></div>
-<div><b>Basics</b><p>A steady bedtime in the weeks before, light dinners on function nights, water through the day.</p></div>
-<div><b>[Energy drip name]</b><p>[Ingredients to confirm]. Your doctor decides if it fits.</p><span class="tier">Evidence label to add</span></div></div>''',
+<h2 class="line">Long days, late nights. <em>Keep your energy up.</em></h2>
+<p class="cap line">Mehendi, rehearsals, family dinners, early starts. The plan runs in the weeks before, so you walk into the functions with energy to spare.</p>
+<div class="help line"><div><b>Check</b><p>Iron and ferritin, B12, vitamin D and thyroid, the usual reasons for running on empty.</p></div>
+<div><b>Basics</b><p>About 3 litres of water through the day, a steady bedtime in the weeks before, light dinners.</p></div>
+<div><b>Therapies</b><p>Energy &amp; Recover &middot; Fatigue Fighter &middot; ALIV Myers' Cocktail. Your doctor picks what fits after your checks.</p></div></div>''',
   NIGHT_LANTERNS + '<div class="flies"></div>' + widen(HENNA, 'henna'), ' data-goal="energy"'),
  scene('s-sangeet dark', 'sangeet', 'Sangeet', '''<span class="chap line">Sangeet &middot; Weight management</span>
-<h2 class="line">Dance all night. <em>Feel strong in every outfit.</em></h2>
+<h2 class="line">Own the dance floor. <em>Feel confident in every outfit.</em></h2>
 <p class="cap line">Weight management done steadily, measured in inches and energy, with checks before anything is added.</p>
-<div class="help line"><div><b>Check</b><p>Body composition, thyroid and blood sugar, so the plan fits your body.</p></div>
-<div><b>Basics</b><p>Protein first, zone 2 walks, a 10 to 11 hour eating window.</p></div>
-<div><b>Medical support</b><p>Only if your doctor advises it after the checks.</p></div></div>
+<div class="help line"><div><b>Check</b><p>Diabetes precursors (HbA1c, fasting sugar), insulin resistance, thyroid and body composition.</p></div>
+<div><b>Basics</b><p>Zone 2 cardio, a 16:8 eating window, a calorie deficit with more fibre and protein, about 3 L of water, 7,000 to 10,000 steps set to your body composition, breathing exercises.</p></div>
+<div><b>Therapies</b><p>Weight &amp; Metabolism Support, only if your doctor advises it after the checks.</p></div></div>
 <p class="sub line" id="wtNote" hidden>With under 4 weeks to go, we'll focus on energy, glow and feeling good. Real weight change takes longer.</p>''',
   lights(cls='ph') + lights(1200, 'wd') + '<div class="petals" data-kind="confetti"></div>' + widen(base(110, False), 'base') + DECO('13svh', P('dhol','left:50%;margin-left:-15%;bottom:22%;height:70%',.4,'',True,'bounce')), ' data-goal="weight"'),
  scene('s-phere dark', 'steps', 'Saat phere', '''<span class="chap line">Saat phere &middot; Your plan</span>
@@ -645,21 +661,21 @@ SCENES = ''.join([
 <p class="cap line" id="planFor">Pick your goals and the date above, and this becomes your plan.</p>
 <ol class="steps line" id="stepList"></ol><div class="addon line" id="addon"></div>''', widen(FIRE2, 'fire') + DECO('24svh', '<div class="fireglow"></div>' + P('havan','left:50%;margin-left:-18%;bottom:10%;height:78%',.3,'',True,'flick') + ''.join(f'<i class="ember" style="left:{40+k*2.6}%;animation-delay:-{k*.37:.2f}s"></i>' for k in range(8)))),
  scene('s-family', 'family', 'Family', '''<span class="chap line">The family</span>
-<h2 class="line">Safe first. <em>Bring the who<span class="perch">l<span class="pbird flap" aria-hidden="true"></span></span>e family.</em></h2>
-<p class="cap line">Weddings are a family affair, and so is getting ready for one.</p>
-<div class="help line"><div><b>Nothing new in the last week</b><p>We finish 5 to 7 days before the first function, so there are no surprises.</p></div>
-<div><b>Booking for a group?</b><p>Bride, groom, parents, the bridal party. [Group or bridal package to confirm]</p></div></div>''', '<span class="famfly flap" id="famfly" aria-hidden="true"></span>' + widen(base(150, True), 'base') + DECO('22svh', P('jhula','left:50%;margin-left:-13%;bottom:22%;height:76%',.3,'',True,'rock') + P('tulsi','left:6%;bottom:20%;height:52%',.5) + P('tulsi','right:6%;bottom:20%;height:46%',.5,'wdonly'))),
+<h2 class="line">Getting ready together? <em>Bring the who<span class="perch">l<span class="pbird flap" aria-hidden="true"></span></span>e family.</em></h2>
+<p class="cap line">Parents, siblings, the bridal party: everyone is on their feet for weeks.</p>
+<div class="help line"><div><b>A plan for each person</b><p>Everyone gets their own checks and their own plan, because each body needs something different.</p></div>
+<div><b>Book together</b><p>Visits planned together for the family or the bridal party. [Group package to confirm]</p></div></div>''', '<span class="famfly flap" id="famfly" aria-hidden="true"></span>' + widen(base(150, True), 'base') + DECO('22svh', P('jhula','left:50%;margin-left:-13%;bottom:22%;height:76%',.3,'',True,'rock') + P('tulsi','left:6%;bottom:20%;height:52%',.5) + P('tulsi','right:6%;bottom:20%;height:46%',.5,'wdonly'))),
  scene('s-reception dark', 'aliv', 'Reception', '''<span class="chap line">Reception &middot; Who's looking after you</span>
 <h2 class="line">Doctors first. <em>Then the drips.</em></h2>
 <p class="cap line">ALIV Regenerative Wellness: super-specialised doctors, ICU-trained nurses, clinics in Pune and Mumbai.</p>
-<div class="docs line">''' + ''.join(FAN_DOC(n, r, ph) for n, r, ph in [('Dr. Sunita Tandulwadkar', 'Medical Director &amp; Founder', 'Dr-Sunita'), ('Dr. Rajesh Tandulwadkar', 'Medical Director', 'Dr-Rajesh'), ('Rishi Tandulwadkar', 'Founder &amp; CEO', 'rishi'), ('Dr. Samta Singhania', 'ObGyn', 'Dr-Samta'), ('[Skin lead]', '[To confirm]', ''), ('Dr. Labhdy Nirmal', 'Thyroid', 'Dr-Labdhy')]) + '''</div>
-<div class="press2 line"><p class="pk">As featured in</p><div class="plogos">''' + ''.join(f'<span><img src="img/press/{f}.webp" alt="{a}" loading="lazy" decoding="async"></span>' for f, a in [('femina','Femina'),('midday','Mid-day'),('pune-times','Pune Times'),('pune-mirror','Pune Mirror'),('sakal','Sakal'),('biospectrum','BioSpectrum')]) + '''</div></div>''', '<div class="stars" aria-hidden="true"></div>' + FIREWORKS + DECO('22svh', P('taj','left:0;right:0;bottom:0;height:100%',.2,'full taj'))),
+<div class="docs line">''' + ''.join(FAN_DOC(n, r, ph) for n, r, ph in [('Dr. Sunita Tandulwadkar', 'Medical Director &amp; Founder', 'Dr-Sunita'), ('Dr. Rajesh Tandulwadkar', 'Medical Director', 'Dr-Rajesh'), ('Rishi Tandulwadkar', 'Founder &amp; CEO', 'rishi'), ('Dr. Samta Singhania', '', 'Dr-Samta'), ('Dr. Sattyasheel Naik', '', 'Dr-Sattyasheel-Naik'), ('[Skin lead]', '[To confirm]', '')]) + '''</div>
+<div class="clinics2 line"><p class="pk">Our clinics</p><div class="cgrid">''' + ''.join(f'<figure><img src="img/clinic/{f}.webp" alt="{a}" loading="lazy" decoding="async"><figcaption>{c}</figcaption></figure>' for f, a, c in [('pune-3','IV lounge, ALIV Pune','Pune &middot; IV lounge'),('pune-5','Consultation room, ALIV Pune','Pune &middot; Consultation'),('mumbai-1','Reception, ALIV Mumbai','Mumbai &middot; Reception'),('mumbai-2','ALIV Mumbai','Mumbai &middot; Lounge')]) + '''</div></div>''', '<div class="stars" aria-hidden="true"></div>' + FIREWORKS + DECO('22svh', P('taj','left:0;right:0;bottom:0;height:100%',.2,'full taj'))),
  scene('s-faq', 'faq', 'Questions', f'''<span class="chap line">Before you RSVP</span>
-<h2 class="line">The questions <em>every couple asks.</em></h2>
-<div class="faq line"><details><summary>How early should I start?</summary><p>Two to three months gives the most room. Glow and energy can still help with less, and real weight change needs the most time.</p></details>
-<details><summary>The wedding is in 2 weeks. Is it too late?</summary><p>Not for checks, basics and energy. Your doctor will tell you honestly what fits the time left.</p></details>
+<h2 class="line">The questions <em>everyone asks.</em></h2>
+<div class="faq line"><details><summary>Am I too late to start?</summary><p>Usually not. Checks, basics and energy support can start any time. Glow and weight need more weeks to show, and your doctor will tell you honestly what fits the time you have.</p></details>
+<details><summary>The wedding is in 4 weeks. Can I still start?</summary><p>Yes. We focus on what can change in four weeks, like energy, hydration and the basics, and tell you plainly what needs longer.</p></details>
 <details><summary>Can the groom or family join?</summary><p>Yes. Tell us who is coming and we'll plan visits together.</p></details>
-<details><summary>Is it safe right before the wedding?</summary><p>We finish 5 to 7 days before the first function and never start anything new in the last week.</p></details></div>
+<details><summary>Is it safe right before the wedding?</summary><p>Every protocol is built around your body: what your checks show it is missing and which areas need support. Doctors and a trained medical team plan it, review it every week, monitor every drip and ask how you feel after each session.</p></details></div>
 <p class="disc line">{DISC}</p>''', widen(base(150, True), 'base') + DECO('18svh', P('chhatri','left:50%;margin-left:-12%;bottom:24%;height:74%',.3) + P('shrub','right:-4%;bottom:10%;height:52%',.6))),
  scene('s-rsvp', 'rsvp', 'RSVP', f'''<div class="card line"><p class="kick">Shubh Vivah &middot; RSVP</p><h2>You're invited</h2>
 <p class="for">to a shaadi-prep consultation with ALIV's doctors</p><p class="summary" id="sum">Goals and date from above appear here.</p>
@@ -668,9 +684,12 @@ SCENES = ''.join([
 <input type="hidden" name="interest" id="hInterest" value=""><input type="hidden" name="readiness" id="hPlan" value="">
 <input type="hidden" name="goal" id="hGoal" value=""><input type="hidden" name="utm_source" value=""><input type="hidden" name="utm_campaign" value=""><input type="hidden" name="utm_content" value="">
 <div class="row"><div><label for="n">Name</label><input id="n" name="name" type="text" autocomplete="name" required maxlength="80" placeholder="Your name"></div><div><label for="p">Phone</label><input id="p" name="phone" type="tel" autocomplete="tel" inputmode="numeric" required maxlength="10" placeholder="10-digit mobile"></div></div>
+<div class="otp" id="otpRow" hidden><label for="otp">Enter the code we sent to your phone</label><div class="otpw"><input id="otp" name="otp" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="6-digit code"><button type="button" class="resend" id="resend">Resend</button></div></div>
+<input type="hidden" name="phone_verified" id="hVer" value="no">
 <div class="row"><div><label for="d">Wedding date</label><input id="d" name="wedding_date" type="date"></div><div><label for="c">City</label><select id="c" name="city"><option>Pune</option><option>Mumbai</option><option>Other</option></select></div></div>
 <label class="check"><input type="checkbox" name="group" value="yes"> I'm booking for more than one person</label>
-<div class="alert" hidden></div><button class="btn" type="submit">Accept the invitation</button></form>
+<div class="alert" hidden></div><button class="btn" type="submit" id="sendBtn">Accept the invitation</button></form>
+<div class="thanks" id="thanks" hidden><p class="kick">Invitation accepted</p><h2>Thank you<span id="tyName"></span></h2><p>Our team will call you shortly. Please keep an eye out for a call from one of these numbers:</p><p class="nums"><a href="tel:+917719988811">Pune &middot; +91 77199 88811</a><span>Mumbai &middot; [number to confirm]</span></p></div>
 <a class="wa" href="https://wa.me/917719988811?text=Hi%20ALIV%2C%20I%27d%20like%20a%20shaadi%20plan." target="_blank" rel="noopener">Prefer WhatsApp? Message us &rarr;</a>
 <p class="venue">Venue: ALIV, Bund Garden Rd, Pune &middot; Linking Rd, Khar West, Mumbai</p></div>
 <p class="disc line">{DISC}</p>''', widen(base(70), 'base')),
@@ -681,7 +700,7 @@ JS = r'''
  var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
  var q=new URLSearchParams(location.search),S={goals:{},when:'',who:''},RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
  function track(n,d){try{if(window.gtag)gtag('event',n,d||{});if(window.fbq)fbq('trackCustom',n,d||{});}catch(x){}}
- var NAMES={glow:'Glow',energy:'Energy',weight:'Weight management'};
+ var NAMES={energy:'Energy',glow:'Glow',weight:'Weight management'};
  var frame=$('#frame');requestAnimationFrame(function(){requestAnimationFrame(function(){frame.classList.remove('pre')})});
  var all=$$('.scene'),scenes=all,film=$('#film'),lbl=$('#filmLbl'),ticks=[];
  function buildFilm(){scenes=all.filter(function(s){return !s.classList.contains('off')});film.innerHTML='';
@@ -718,17 +737,16 @@ addEventListener('resize',onScroll);onScroll();
  if(q.get('who')){var w=$('.chips[data-q=who] .chip[data-v="'+q.get('who')+'"]');if(w)w.click()}
  var WEEKS={lt4:'under 4 weeks','1to3':'1 to 3 months','3plus':'3+ months'};
  function plan(){var g=Object.keys(S.goals).filter(function(k){return S.goals[k]}),w=S.when||'1to3',short=w==='lt4';
-  var t=w==='3plus'?['Week 1','Weeks 1-2','Weeks 2-10','Every 4 weeks','5-7 days before','During the functions','After the wedding']
-   :short?['This week','Day 1','Days 3-20','Weekly','5-7 days before','During the functions','After the wedding']
-   :['Week 1','Week 1','Weeks 2-8','Every 2 weeks','5-7 days before','During the functions','After the wedding'];
-  var drips=g.filter(function(x){return x!=='weight'}).map(function(x){return '['+NAMES[x]+' drip]'}).join(' + ')||'the drips your doctor advises';
+  var t=[short?'This week':'Week 1',short?'Day 1':'Week 1','From day 1','Weekly','Every week','Before the functions','After the wedding'];
+  var ses=[];if(S.goals.glow)ses.push('Glow On The Go weekly'+(short?' (results usually need 6 to 8 weeks)':' for 6 to 8 weeks'));
+  if(S.goals.energy)ses.push('energy drips as your doctor advises');if(S.goals.weight)ses.push('Weight &amp; Metabolism Support on the schedule your doctor sets');
   return [['Doctor consult and checks','Bloods matched to '+(g.length?g.map(function(x){return NAMES[x].toLowerCase()}).join(', '):'your goals')+'.'],
    ['Your written plan','One plan for everything you picked, not '+(g.length||'three')+' separate ones.'],
-   ['Basics, every day','Sleep, water, protein'+(S.goals.weight?', zone 2 walks':'')+'. The part that makes everything else work.'],
-   [short?'Sessions':'Sessions, spaced out',drips+(S.goals.weight&&!short?', plus weight management support if your doctor advises it':'')+'.'],
-   ['Last session','Finished 5 to 7 days before the first function. Nothing new in the final week.'],
-   ['Touch-ups','Only if your doctor plans one between functions.'],
-   ['After the wedding','A review, and a maintenance plan if you want to keep going.']].map(function(s,i){return {when:t[i],t:s[0],p:s[1]}})}
+   ['Basics, every day','Sleep, water, protein'+(S.goals.weight?', zone 2 cardio':'')+'. The part that makes everything else work.'],
+   ['Sessions',(ses.length?ses.join('; '):'the sessions your doctor advises')+'.'],
+   ['Monitoring','Checks on every drip and a weekly review of how you feel. The plan adjusts to you.'],
+   ['Final session','Timed with your doctor so you feel your best at the first function.'],
+   ['Review and maintenance','A review once the wedding is over, and a maintenance plan if you want to keep going.']].map(function(s,i){return {when:t[i],t:s[0],p:s[1]}})}
  function render(){var g=Object.keys(S.goals).filter(function(k){return S.goals[k]});
   $$('.scene[data-goal]').forEach(function(s){s.classList.toggle('off',g.length>0&&!S.goals[s.dataset.goal])});buildFilm();onScroll();
   if(g.length){var lh=$('#lans');if(lh)lh.classList.remove('hint');var th=$('#taphint');if(th)th.classList.add('done')}
@@ -736,7 +754,6 @@ addEventListener('resize',onScroll);onScroll();
   var miss=['glow','energy','weight'].filter(function(k){return g.length&&!S.goals[k]});
   $('#addon').innerHTML=miss.map(function(k){return '<button type="button" data-add="'+k+'">+ Add '+NAMES[k].toLowerCase()+'</button>'}).join('');
   $('#wtNote').hidden=!(S.when==='lt4');
-  var wk={lt4:'<4','1to3':'4-12','3plus':'12+'}[S.when];$('#wk').textContent=wk||'—';$('#wkTxt').textContent=wk?'weeks to go.':'weeks to go. Tell us the date ahead.';
   $('#stepList').innerHTML=plan().map(function(s){return '<li><div><span class="when">'+s.when+'</span><b>'+s.t+'</b><span class="d">'+s.p+'</span></div></li>'}).join('');
   var who=S.who?S.who+', ':'',sumTxt=who+(g.length?g.map(function(x){return NAMES[x]}).join(' + '):'No goals picked yet')+(S.when?', wedding in '+WEEKS[S.when]:'');
   $('#planFor').textContent=g.length?'Your plan for '+g.map(function(x){return NAMES[x].toLowerCase()}).join(', ')+(S.when?', with the wedding in '+WEEKS[S.when]:'')+'.':'Pick your goals and the date above, and this becomes your plan.';
@@ -750,15 +767,28 @@ addEventListener('resize',onScroll);onScroll();
  var sm=RM?'auto':'smooth';
  $('#skip').addEventListener('click',function(){$('#steps').scrollIntoView({behavior:sm});track('shaadi_skip')});
  $('#next1').addEventListener('click',function(e){e.preventDefault();$('#date').scrollIntoView({behavior:sm})});
- $('#book1').addEventListener('click',function(e){e.preventDefault();$('#rsvp').scrollIntoView({behavior:sm});track('shaadi_book_top')});
- $('#book2').addEventListener('click',function(e){e.preventDefault();$('#rsvp').scrollIntoView({behavior:sm});track('shaadi_book_date')});
+ $('#see').addEventListener('click',function(e){var first=$('.scene[data-goal]:not(.off)')||$('#steps');e.preventDefault();first.scrollIntoView({behavior:sm});track('shaadi_see_plan')});
  var f=$('#fm');['utm_source','utm_campaign','utm_content'].forEach(function(k){f.querySelector('[name='+k+']').value=q.get(k)||''});
  var ph=$('#p');ph.addEventListener('input',function(){var c=this.value.replace(/\D/g,'').slice(0,10);if(this.value!==c)this.value=c});
- f.addEventListener('submit',function(e){var m=[],n=$('#n'),err=$('.alert',f);[n,ph].forEach(function(x){x.classList.remove('is-err')});
+ /* OTP: set OTP.send / OTP.verify to the SMS provider endpoints (POST {phone} / {phone,code} -> JSON {ok:true}).
+    Until they are set the form submits without OTP. ?otpdemo=1 shows the flow with code 123456 (preview only). */
+ var OTP={send:'',verify:''},demo=q.get('otpdemo')==='1',useOtp=!!(OTP.send&&OTP.verify)||demo,verified=false,sent=false;
+ function post(u,d){return fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).then(function(r){return r.json()})}
+ function sendCode(){sent=true;$('#otpRow').hidden=false;$('#sendBtn').textContent='Verify and accept';fit();
+  return demo?Promise.resolve({ok:true}):post(OTP.send,{phone:ph.value})}
+ $('#resend').addEventListener('click',function(){sendCode();track('shaadi_otp_resend')});
+ function done(){var fd=new FormData(f);try{fetch(f.getAttribute('action')||location.href,{method:'POST',body:fd}).catch(function(){})}catch(x){}
+  try{if(window.fbq)fbq('track','Lead',{form_position:'rsvp',goals:$('#hGoal').value});if(window.gtag)gtag('event','lead_submit',{form_position:'rsvp'})}catch(x){}
+  var nm=$('#n').value.trim().split(' ')[0];$('#tyName').textContent=nm?', '+nm:'';f.closest('.card').classList.add('sent');$('#thanks').hidden=false;fit()}
+ f.addEventListener('submit',function(e){e.preventDefault();var m=[],n=$('#n'),err=$('.alert',f);[n,ph].forEach(function(x){x.classList.remove('is-err')});err.hidden=true;
   if(!n.value.trim()){m.push('Please enter your name.');n.classList.add('is-err')}
-  if(!/^[0-9]{10}$/.test(ph.value)){m.push('Please enter a 10-digit phone number.');ph.classList.add('is-err')}
-  if(m.length){e.preventDefault();err.innerHTML='<strong>Almost there.</strong> '+m.join(' ');err.hidden=false;return}
-  try{if(window.fbq)fbq('track','Lead',{form_position:'rsvp',goals:$('#hGoal').value});if(window.gtag)gtag('event','lead_submit',{form_position:'rsvp'})}catch(x){}});
+  if(!/^[6-9][0-9]{9}$/.test(ph.value)){m.push('Please enter a 10-digit mobile number.');ph.classList.add('is-err')}
+  if(m.length){err.innerHTML='<strong>Almost there.</strong> '+m.join(' ');err.hidden=false;return}
+  if(!useOtp||verified){done();return}
+  if(!sent){sendCode().then(function(r){if(!r||!r.ok){err.textContent='We could not send the code. Please try again or message us on WhatsApp.';err.hidden=false}}).catch(function(){err.textContent='We could not send the code. Please try again.';err.hidden=false});track('shaadi_otp_sent');return}
+  var c=$('#otp').value.trim();if(!/^[0-9]{4,6}$/.test(c)){err.textContent='Please enter the code from the SMS.';err.hidden=false;return}
+  (demo?Promise.resolve({ok:c==='123456'}):post(OTP.verify,{phone:ph.value,code:c})).then(function(r){if(r&&r.ok){verified=true;$('#hVer').value='yes';track('shaadi_otp_ok');done()}else{err.textContent='That code did not match. Please check and try again.';err.hidden=false}}).catch(function(){err.textContent='We could not check the code. Please try again.';err.hidden=false})});
+ ph.addEventListener('input',function(){if(sent&&!verified){sent=false;$('#otpRow').hidden=true;$('#sendBtn').textContent='Accept the invitation'}});
 })();
 '''
 

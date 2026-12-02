@@ -217,6 +217,24 @@
   pod caucvg6r7md08u 4 min ~$0.08, cropped sky + signature), band 22svh phone / 32svh desktop, top fades into the sky;
   doctor grid uses minmax(0,1fr) + compact cards under 360px wide. palace.webp removed.
 - Dec 2: Rish called the Shaadi LP done (v1.0). Open: drip names, group package, skin lead + photo, kalash/Ganesha.
+- v1.1 (Dec 2, Pranamika's review): invite h1 = 3 lines in 3 colours (green / teal #17766B / gold #9A6A1C) + prep line
+  ('fittings, shopping, running around, everyone expecting you to look perfect'); countdown chip + invite Book button
+  REMOVED (overrides Rish's earlier ask). Lanterns: 'Your wedding week / What do you need most', order Energy, Glow, Weight;
+  chips = bold issue + regular line. Date: 'what's your role?' (Bride / Groom / Parent of the couple / Sibling or friend),
+  button 'Show my wedding plan' (-> first goal scene, event shaadi_see_plan). Haldi copy = glow from internal systems;
+  therapies Glow On The Go + De-Tan & De-Pigment. Mehendi = 'Long days, late nights. Keep your energy up.', iron/ferritin,
+  3 L water, therapies Energy & Recover / Fatigue Fighter / ALIV Myers' Cocktail. Sangeet = 'Own the dance floor. Feel
+  confident in every outfit.', checks HbA1c/fasting sugar/insulin resistance, basics zone 2 + 16:8 + deficit + 7-10K steps
+  + breathing, therapy Weight & Metabolism Support. Plan steps: no '5-7 days before', no touch-ups, no fixed spacing;
+  step 4 lists real schedules (Glow On The Go weekly 6-8 weeks; weight schedule set by doctor) and always shows on phones.
+  Family = 'Getting ready together? Bring the whole family.' (no 'Safe first' / 'nothing new in the last week').
+  Reception team: Sunita, Rajesh, Rishi (with roles), Dr Samta, Dr Sattyasheel Naik (names only), [Skin lead]; Labhdy
+  removed (cancer surgeon). 'As featured in' -> 'Our clinics' 4 photos (img/clinic pune-3, pune-5, mumbai-1, mumbai-2).
+  FAQ: 'everyone asks', 'Am I too late to start?', '4 weeks - can I still start?', safety answer = personalised protocol,
+  weekly review, monitoring on every drip. Form: OTP step built (set OTP.send / OTP.verify endpoints in the JS; empty = no
+  OTP; ?otpdemo=1 code 123456), hidden phone_verified; submit now posts via fetch and shows a thank-you card with Pune
+  +91 77199 88811 and Mumbai [number to confirm]. Needs: SMS provider for OTP, Mumbai number, Glow On The Go / De-Tan
+  ingredients (site blocked from cloud), confirm backend accepts fetch POST.
 - 3D FILM v0.1 (Dec 1, Rish: 'three.js + react + vite, 3d motion graphic video'): apps/shaadi-film (Vite 8 + React 19 + R3F 9
   + drei + postprocessing Bloom/Vignette). 9 scenes x 4.6 s = 41.4 s, 9:16: invite (bird lands by kalash) -> lanterns light up
   (Glow/Energy/Weight chips) -> haldi -> mehendi -> sangeet -> saat phere (7 diya dots light) -> family -> reception (logo,
