@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&display=block" rel="stylesheet">
+<link href="base.css" rel="stylesheet">
+</head>
+<body class="wide">
+  <svg class="layer" width="1080" height="1350">
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.05  0 0 0 0 0.2  0 0 0 0 0.39  0 0 0 0.05 0"/></filter>
+    <rect width="1080" height="1350" filter="url(#grain)"/>
+  </svg>
+
+  <svg class="layer" viewBox="0 0 1080 1350">
+    <defs>
+      <filter id="pencil"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.2"/></filter>
+      <clipPath id="lens"><circle cx="700" cy="800" r="240"/></clipPath>
+    </defs>
+
+    <!-- magnifier handle -->
+    <g filter="url(#pencil)" stroke="#0D3364" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M862 978 L 960 1092 L 940 1112 L 842 998 Z" fill="#E3EAF4"/>
+    </g>
+
+    <!-- inside the lens: skin cross-section -->
+    <circle cx="700" cy="800" r="240" fill="#FFFFFF"/>
+    <g clip-path="url(#lens)">
+      <g filter="url(#pencil)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M440 640 Q 520 624 600 640 T 760 640 T 960 638" stroke="#0D3364" stroke-width="3"/>
+        <path d="M440 712 Q 520 728 600 710 T 760 714 T 960 708" stroke="#0D3364" stroke-width="3"/>
+        <path d="M500 650 L 500 702 M 560 646 L 560 706 M 620 650 L 620 702 M 680 646 L 680 706 M 740 650 L 740 702 M 800 646 L 800 706 M 860 650 L 860 702 M 920 646 L 920 706" stroke="#0D3364" stroke-width="2" opacity="0.35"/>
+        <!-- collagen fibres -->
+        <path d="M470 790 Q 510 772 550 790 T 630 790 T 690 790" stroke="#045332" stroke-width="2.8" opacity="0.85"/>
+        <path d="M475 840 Q 515 822 555 840 T 635 840 T 700 840" stroke="#045332" stroke-width="2.8" opacity="0.85"/>
+        <path d="M470 890 Q 510 872 550 890 T 630 890 T 700 890" stroke="#045332" stroke-width="2.8" opacity="0.85"/>
+        <path d="M490 940 Q 530 922 570 940 T 650 940 T 700 940" stroke="#045332" stroke-width="2.8" opacity="0.85"/>
+        <!-- fibroblasts at the end of the fibres -->
+        <path d="M690 790 C 720 780, 760 780, 790 790 C 760 800, 720 800, 690 790 Z" fill="#E3EAF4" stroke="#0D3364" stroke-width="2.6"/>
+        <path d="M700 890 C 730 880, 770 880, 800 890 C 770 900, 730 900, 700 890 Z" fill="#E3EAF4" stroke="#0D3364" stroke-width="2.6"/>
+        <!-- capillary loop -->
+        <path d="M830 1000 L 830 880 C 830 832, 846 816, 866 816 C 888 816, 900 838, 898 880 L 896 1000" stroke="#0D3364" stroke-width="3.6"/>
+      </g>
+      <ellipse cx="740" cy="790" rx="10" ry="3.5" fill="#0D3364"/>
+      <ellipse cx="750" cy="890" rx="10" ry="3.5" fill="#0D3364"/>
+      <!-- vitamin C moving from the capillary to the fibroblasts -->
+      <g fill="#045332">
+        <circle cx="830" cy="980" r="6.5"/><circle cx="830" cy="945" r="6.5"/><circle cx="831" cy="910" r="6.5"/><circle cx="836" cy="874" r="6.5"/><circle cx="850" cy="832" r="6.5"/><circle cx="878" cy="822" r="6.5"/><circle cx="895" cy="850" r="6.5"/><circle cx="897" cy="890" r="6.5"/><circle cx="897" cy="930" r="6.5"/>
+        <circle cx="810" cy="860" r="6" opacity="0.75"/><circle cx="805" cy="826" r="6" opacity="0.55"/>
+      </g>
+      <!-- serum droplets stopped on the surface -->
+      <g filter="url(#pencil)" stroke="#0D3364" stroke-width="2.4" fill="#E3EAF4">
+        <ellipse cx="560" cy="628" rx="16" ry="9"/><ellipse cx="610" cy="632" rx="12" ry="7"/><ellipse cx="652" cy="630" rx="14" ry="8"/>
+      </g>
+    </g>
+    <circle cx="700" cy="800" r="240" fill="none" stroke="#0D3364" stroke-width="7"/>
+    <circle cx="700" cy="800" r="252" fill="none" stroke="#0D3364" stroke-width="2" opacity="0.5"/>
+
+    <!-- shelf with persona props -->
+    <g filter="url(#pencil)" stroke="#0D3364" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M96 1120 L 430 1120 M 96 1120 L 96 1132 L 430 1132 L 430 1120"/>
+      <rect x="116" y="1030" width="54" height="90" rx="10" fill="#F8F7F4"/>
+      <rect x="130" y="1010" width="26" height="20" rx="4"/>
+      <path d="M133 1010 Q 133 990 143 988 Q 153 990 153 1010"/>
+      <circle cx="222" cy="1100" r="18"/><circle cx="272" cy="1100" r="18"/><path d="M240 1096 Q 247 1090 254 1096"/>
+      <rect x="318" y="1070" width="84" height="50" rx="7" fill="#F8F7F4"/>
+      <circle cx="338" cy="1092" r="9"/><path d="M354 1086 L 390 1086 M 354 1100 L 380 1100" opacity="0.7"/>
+    </g>
+
+    <!-- handwritten labels (left of the lens) -->
+    <g font-family="Caveat" font-weight="700" font-size="31">
+      <text x="96" y="640" fill="#0D3364">surface:</text>
+      <text x="96" y="674" fill="#0D3364">serum stops here</text>
+      <text x="96" y="790" fill="#0D3364">two layers down:</text>
+      <text x="96" y="824" fill="#0D3364">fibroblasts build</text>
+      <text x="96" y="858" fill="#0D3364">collagen</text>
+      <text x="96" y="920" fill="#045332">blood brings</text>
+      <text x="96" y="954" fill="#045332">vitamin C ●</text>
+    </g>
+  </svg>
+
+  <div class="frame"></div>
+  <div class="logo">ALIV</div>
+  <div class="text">
+    <h1>Your glow is made two layers down.</h1>
+    <p>Fibroblasts in the dermis build collagen. <b>They need vitamin C, and blood delivers it.</b></p>
+  </div>
+  <div class="source">Sources: Bos &amp; Meinardi 2000, Exp Dermatol; Pullar et al. 2017, Nutrients</div>
+</body></html>
