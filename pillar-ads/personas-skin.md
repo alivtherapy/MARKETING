@@ -80,3 +80,52 @@ Urban working Indians, mostly women 35–50 plus a smaller male segment, in Pune
 | Meera | "Forty-four, and the skin feels different." | Birthday card "44" on a dressing table |
 | Ritika | "Six weeks to the wedding. Glow for all five functions." | Wedding card with a countdown on a sticky note |
 | Arjun | "Expressway every week. Two shades on one face." | Car dashboard, sunglasses, sun through the windshield |
+
+---
+
+# Deeper layer (2 Dec 2026)
+
+**Data check:** Wati holds almost no customer language (5 chats in 6 months, no recorded calls, Instagram ad tools disabled). Everything below stays a **hypothesis** until real consult notes, sales calls or lead-form answers are reviewed. Market context: Indian buyers find skincare on social media but buy on trust (Hercules 2026 report); dermatologist-led routines are becoming a monthly budget line for urban women (Business Today, Oct 2025).
+
+## A. Audience philosophy for ALIV Skin
+**Job to be done:** "Help me look like a rested, healthy version of myself, for longer than a week, without guessing or looking 'done'."
+- **Functional job:** even tone, texture, firmness, glow that holds.
+- **Emotional job:** stop feeling let down by the next product; feel in control of ageing.
+- **Social job:** look fresh in photos, on video calls, at family events, without people asking "what did you get done?"
+- **What they are really buying:** an explanation + a plan from a doctor. The IV session is the vehicle; clarity is the product.
+
+## B. Psychographics, deeper
+| Layer | Meera (40+) | Ritika (event) | Arjun (men, sun) |
+|---|---|---|---|
+| Core belief | "Good skin after 40 is earned with the right science, not more products." | "I can look my best for the big days if I plan it." | "Grooming is fine. Beauty treatments are not for me." |
+| Hidden fear | Looking older than she feels; wasting money on another fad | Looking tired in photos that last forever | Looking vain in front of colleagues |
+| Identity tension | Wants results, refuses to look "done" | Wants glow fast, scared of needles | Wants to look sharp, avoids anything feminine |
+| Value order | Safety > evidence > results > price | Timing > results > comfort > price | Efficiency > discretion > results > price |
+| Trust signals | Doctor explains biology, reports checked, costs stated | Clear timeline, before-event plan, no downtime | Peer referral, plain medical tone, weekend slot |
+| Objections | "Is IV safe?", "Is this just glutathione whitening?", "How long does it last?" | "Will it hurt?", "Will it show by the date?" | "Is this for men?", "How many sessions?" |
+| Decision maker | Herself; often discusses with spouse | Herself; sometimes a sister or mother joins | Often nudged by spouse |
+| Time to decide | 2–4 weeks of research | 1–2 weeks, deadline-driven | Long; acts after a peer story |
+
+## C. Audience language bank (to validate)
+**Problem words:** dull · tired-looking · lifeless · uneven tone · patches · tan won't go · pigmentation · texture · open pores · sagging · "lost its bounce" · "not glowing like before".
+**Hinglish / Marathi:** "chehra thaka hua lagta hai" (face looks tired) · "glow chala gaya" (glow's gone) · "kuch bhi lagao, farak nahi padta" · "tan utarta hi nahi" (tan won't come off) · "chehra nishtej vatta" (Marathi: face looks lifeless).
+**Outcome words:** fresh · rested · glow from within · even tone · "skin looks healthy" · "no makeup days" · "looking like myself again".
+**Words that repel them:** fair · whitening · anti-ageing miracle · instant · painless · "reverse ageing" · celebrity glow.
+**Use in ads:** problem words in situation hooks (never "your skin is dull"); one medical term per card (fibroblasts, collagen, free radicals) paired with an everyday word; outcome words on the offer card.
+
+## D. Who ALIV Skin is NOT for (and how ads keep them out)
+| Not for | Why | How to filter |
+|---|---|---|
+| Fairness / whitening seekers | Against ALIV values; ASCI scrutiny of fairness claims; attracts the wrong clients | Never say fair, lighten, whiten; show even tone, not lighter skin |
+| Under-28 trend chasers | Low clinical need, price-driven, high drop-off | 35–55 visuals and situations; Meta age 32+ |
+| Active skin disease (severe acne, eczema, melasma under care) | Needs a dermatologist; risk of disappointment | Form question about current skin treatment; consult screens |
+| Instant cosmetic change (fillers, surgery) | Different category and expectations | Copy says "planned course", "from inside", never "instant" |
+| Bargain hunters seeking one cheap drip | Courses need commitment | No discounts in ads; "doctor-led plan" framing |
+
+## E. Audience implications
+**Messaging:** Lead with the contrast "lift from outside fades / skin is fed from inside". Answer the top objection inside the ad: safety ("doctor-led, reports checked") for Meera, timing ("plan backwards from your date") for Ritika, discretion and plain talk for Arjun.
+**Creative mix per persona:** Meera = carousel + reel with medical depth; Ritika = countdown/calendar static + short reel; Arjun = male-led reel, car/site visuals, grooming tone.
+**Channels:** Instagram + Facebook feed and Reels (Meera, Ritika); add Facebook for 45+; YouTube/LinkedIn-style placements for Arjun. City-level ad sets (Pune, Mumbai).
+**Voice:** calm, explanatory doctor-team voice; peer-level; zero salon fluff; no fear.
+**Experience:** consult must feel medical (history, reports, clear explanation, written plan with costs); weekend slots; men-friendly space; event-date planning for Ritika.
+**Next data to collect:** add 2 Instant Form questions ("What's bothering you most about your skin?" free text; "Any event or date you're planning for?") to capture real language at scale.
