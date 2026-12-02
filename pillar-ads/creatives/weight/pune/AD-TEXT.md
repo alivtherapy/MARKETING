@@ -4,3 +4,4 @@
 - CTA: Learn more
 - Targeting: Pune + 25 km · age 30–60 (18+ mandatory) · all genders · Advantage+ broad · exclude existing clients and recent leads
 - Meta weight-loss policy: no before/after, no bodies; ads are text + illustration only.
+- Premium targeting (preferred): pin-drop 2–4 km around premium areas, see pillar-ads/production-brief-premium.md.

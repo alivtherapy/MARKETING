@@ -5,3 +5,4 @@
 - Targeting: Mumbai, Thane, Navi Mumbai + 15 km · age 30–60 · all genders · Advantage+ broad · exclude existing clients and recent leads
 - Ad code prefix P02 = Energy (from ALIV ad rules).
 - Media ideas: run H01 (3:30 p.m.) on afternoon schedules (lifetime budget); H03 (Saturday) weighted to weekend Stories/Reels.
+- Premium targeting (preferred): pin-drop 2–4 km around premium areas, see pillar-ads/production-brief-premium.md.
