@@ -207,6 +207,12 @@
   red bird = 3-frame sprite img/art/bird-sprite.webp (wings up / level / perched, steps() flap) on the invite + crossing
   flyer, and on Family it flies in and perches on the 'l' of 'whole' (.perch/.pbird); family flyer removed; tree.webp
   cleaned with OpenCV inpaint (white jasmine strings removed).
+- v0.9 (Dec 2): lantern tap no longer zooms (hint keeps its space; fit() ignores changes <4% and eases); Family bird =
+  scene-level .famfly that flies left edge -> right -> turns -> lands at the 'l' (target from .pbird rect via --tx/--ty;
+  restarts each time Family becomes the current scene, class 'here'), then the perched .pbird shows; slide 3 button =
+  'Book a consultation' -> #rsvp (event shaadi_book_date), 'See my plan' removed. Rish asked for the Taj Mahal Palace
+  (Mumbai) at night on Reception: FLAGGED - the building's image is a registered trademark of IHCL; proposed Gateway of
+  India / Marine Drive night instead (pending answer).
 - 3D FILM v0.1 (Dec 1, Rish: 'three.js + react + vite, 3d motion graphic video'): apps/shaadi-film (Vite 8 + React 19 + R3F 9
   + drei + postprocessing Bloom/Vignette). 9 scenes x 4.6 s = 41.4 s, 9:16: invite (bird lands by kalash) -> lanterns light up
   (Glow/Energy/Weight chips) -> haldi -> mehendi -> sangeet -> saat phere (7 diya dots light) -> family -> reception (logo,

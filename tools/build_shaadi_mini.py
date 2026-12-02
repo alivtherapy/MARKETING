@@ -486,7 +486,7 @@ input:focus,select:focus{outline:none;border-bottom-color:#7A1426}
 .cg{display:block;transform-origin:0 0}.corner.r .cg{transform-origin:100% 0}
 @media (min-width:960px){.wdonly{display:block}.phonly{display:none}}
 /* review fixes (Dec 2) */
-.fitw{transform-origin:50% 0;padding-bottom:12px}
+.fitw{transform-origin:50% 0;padding-bottom:12px;transition:transform .5s var(--ease),margin-bottom .5s var(--ease)}
 .jharokha{max-width:470px!important;height:min(48svh,440px)!important}
 .lans{left:21%!important;right:21%!important;top:15%!important}
 .lamp{width:clamp(40px,12.5vw,66px)!important}
@@ -510,7 +510,7 @@ input:focus,select:focus{outline:none;border-bottom-color:#7A1426}
 .taphint{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:8px;font-family:var(--display);font-size:13px;color:var(--maroon);transition:opacity .4s,transform .4s}
 .taphint svg{width:20px;height:20px;animation:tap 1.2s ease-in-out infinite}
 @keyframes tap{50%{transform:translateY(-4px) scale(.92)}}
-.taphint.done{opacity:0;transform:translateY(-4px);pointer-events:none;height:0;margin:0;overflow:hidden}
+.taphint.done{opacity:0;transform:translateY(-4px);pointer-events:none}
 .lans.hint .lan .lamp{animation:invite 1.6s ease-in-out infinite}
 .lans.hint .lan:nth-child(2) .lamp{animation-delay:.25s}.lans.hint .lan:nth-child(3) .lamp{animation-delay:.5s}
 @keyframes invite{50%{filter:grayscale(0) brightness(1.08) drop-shadow(0 0 10px var(--c)) drop-shadow(0 0 18px var(--c))}}
@@ -525,8 +525,13 @@ input:focus,select:focus{outline:none;border-bottom-color:#7A1426}
 .bird.flap{animation:fly 3.4s cubic-bezier(.35,.1,.3,1) both 1.2s,flapS .26s steps(1) 13 1.2s,perchpos .01s 4.6s forwards}
 .perch{position:relative;display:inline-block}
 .pbird{position:absolute;left:50%;bottom:58%;width:34px;margin-left:-31px;opacity:0;pointer-events:none}
-.s-family.on .pbird{animation:perchin 2.4s cubic-bezier(.3,.1,.3,1) .5s both,flapS .26s steps(1) .5s 10,perchpos .01s 2.9s forwards}
-@keyframes perchin{0%{opacity:1;transform:translate(60vw,-30svh) scale(.8)}60%{transform:translate(16vw,-9svh) scale(.95)}100%{opacity:1;transform:none}}
+.pbird{background-position:100% 0}
+.s-family.here .pbird{animation:showp .2s 4.3s forwards}@keyframes showp{to{opacity:1}}
+.famfly{position:absolute;left:0;top:0;width:34px;z-index:25;opacity:0;pointer-events:none}
+.s-family.here .famfly{animation:famfly 4s cubic-bezier(.4,.05,.3,1) .3s both,flapS .26s steps(1) .3s 15}
+@keyframes famfly{0%{opacity:1;transform:translate(-50px,42svh)}38%{transform:translate(calc(100vw - 30px),14svh)}52%{transform:translate(calc(100vw - 90px),9svh) scaleX(-1)}
+ 78%{transform:translate(calc(var(--tx) + 40px),calc(var(--ty) - 30px)) scaleX(-1)}97%{opacity:1;transform:translate(var(--tx),var(--ty))}100%{opacity:0;transform:translate(var(--tx),var(--ty))}}
+@keyframes perchin{0%{opacity:1;transform:translate(-80vw,-16svh) scale(.85)}40%{transform:translate(38vw,-30svh) scale(1)}55%{transform:translate(52vw,-22svh) scaleX(-1)}70%{transform:translate(30vw,-14svh) scaleX(-1)}82%{transform:translate(12vw,-8svh)}100%{opacity:1;transform:none}}
 .doc img{flex:none;width:42px;height:42px;border-radius:50%;object-fit:cover;object-position:50% 20%;box-shadow:0 0 0 2px #C9A15A,0 0 12px rgba(255,210,122,.35)}
 .s-reception.on .doc{animation:lightup .8s var(--ease) both}
 .s-reception.on .doc:nth-child(1){animation-delay:0.35s}.s-reception.on .doc:nth-child(2){animation-delay:0.47s}.s-reception.on .doc:nth-child(3){animation-delay:0.59s}.s-reception.on .doc:nth-child(4){animation-delay:0.71s}.s-reception.on .doc:nth-child(5){animation-delay:0.83s}.s-reception.on .doc:nth-child(6){animation-delay:0.95s}
@@ -609,7 +614,7 @@ SCENES = ''.join([
 <button class="chip" type="button" data-v="lt4" aria-pressed="false">Under 4 weeks</button><button class="chip" type="button" data-v="1to3" aria-pressed="false">1 to 3 months</button><button class="chip" type="button" data-v="3plus" aria-pressed="false">3+ months</button></div></div>
 <div class="q line"><h3>Who is it for?</h3><div class="chips" role="group" aria-label="Who it is for" data-q="who">
 <button class="chip" type="button" data-v="Bride" aria-pressed="false">Bride</button><button class="chip" type="button" data-v="Groom" aria-pressed="false">Groom</button><button class="chip" type="button" data-v="Family" aria-pressed="false">Family or bridal party</button></div></div>
-<a class="btn go line" href="#haldi" id="see">See my plan &darr;</a>''', TORAN + widen(base(90, False), 'base') + DECO('13svh', ''.join(P('diya', f'left:{x}%;bottom:42%;height:34%', .4, 'diya') for x in (8, 27, 46, 65, 84))), frame='full'),
+<a class="btn go line" href="#rsvp" id="book2">Book a consultation</a>''', TORAN + widen(base(90, False), 'base') + DECO('13svh', ''.join(P('diya', f'left:{x}%;bottom:42%;height:34%', .4, 'diya') for x in (8, 27, 46, 65, 84))), frame='full'),
  scene('s-haldi', 'haldi', 'Haldi', '''<span class="chap line">Haldi &middot; Glow</span>
 <h2 class="line">Skin that's ready <em>before the haldi.</em></h2>
 <p class="cap line">Glow comes from what's underneath: sleep, water, food and the levels your skin runs on. We check those first, then add what helps.</p>
@@ -640,7 +645,7 @@ SCENES = ''.join([
 <h2 class="line">Safe first. <em>Bring the who<span class="perch">l<span class="pbird flap" aria-hidden="true"></span></span>e family.</em></h2>
 <p class="cap line">Weddings are a family affair, and so is getting ready for one.</p>
 <div class="help line"><div><b>Nothing new in the last week</b><p>We finish 5 to 7 days before the first function, so there are no surprises.</p></div>
-<div><b>Booking for a group?</b><p>Bride, groom, parents, the bridal party. [Group or bridal package to confirm]</p></div></div>''', widen(base(150, True), 'base') + DECO('22svh', P('jhula','left:50%;margin-left:-13%;bottom:22%;height:76%',.3,'',True,'rock') + P('tulsi','left:6%;bottom:20%;height:52%',.5) + P('tulsi','right:6%;bottom:20%;height:46%',.5,'wdonly'))),
+<div><b>Booking for a group?</b><p>Bride, groom, parents, the bridal party. [Group or bridal package to confirm]</p></div></div>''', '<span class="famfly flap" id="famfly" aria-hidden="true"></span>' + widen(base(150, True), 'base') + DECO('22svh', P('jhula','left:50%;margin-left:-13%;bottom:22%;height:76%',.3,'',True,'rock') + P('tulsi','left:6%;bottom:20%;height:52%',.5) + P('tulsi','right:6%;bottom:20%;height:46%',.5,'wdonly'))),
  scene('s-reception dark', 'aliv', 'Reception', '''<span class="chap line">Reception &middot; Who's looking after you</span>
 <h2 class="line">Doctors first. <em>Then the drips.</em></h2>
 <p class="cap line">ALIV Regenerative Wellness: super-specialised doctors, ICU-trained nurses, clinics in Pune and Mumbai.</p>
@@ -683,6 +688,7 @@ JS = r'''
   ticks[i].style.setProperty('--p',p.toFixed(3));if(r.top<vh*.6)cur=i});
   var c=scenes[cur];lbl.textContent=(cur+1)+' / '+scenes.length+' · '+c.dataset.chap;
   if(!RM){scenes.forEach(function(s){var r=s.getBoundingClientRect();if(r.bottom>-vh*.2&&r.top<vh*1.2)s.style.setProperty('--p',(r.top/vh).toFixed(3))});frame.style.setProperty('--sy',(-(scrollY*.22)%56).toFixed(1)+'px')}
+  all.forEach(function(x){if(x===c&&!x.classList.contains('here')&&x.id==='family'){var pb=x.querySelector('.pbird'),ff=x.querySelector('.famfly');if(pb&&ff){var a=pb.getBoundingClientRect(),z=x.getBoundingClientRect();ff.style.setProperty('--tx',(a.left-z.left)+'px');ff.style.setProperty('--ty',(a.top-z.top)+'px')}}x.classList.toggle('here',x===c)});
   frame.classList.toggle('thin',c.dataset.frame==='thin');document.body.classList.toggle('on-dark',c.classList.contains('dark'))}
  var tick=0;addEventListener('scroll',function(){if(!tick){tick=1;requestAnimationFrame(function(){tick=0;onScroll()})}},{passive:true});
  if(!RM&&matchMedia('(hover:hover) and (pointer:fine)').matches){var pm=0;addEventListener('pointermove',function(e){if(pm)return;pm=1;requestAnimationFrame(function(){pm=0;document.documentElement.style.setProperty('--mx',((e.clientX/innerWidth)*2-1).toFixed(3))})},{passive:true})}
@@ -734,7 +740,7 @@ addEventListener('resize',onScroll);onScroll();
   $('#sum').textContent=sumTxt;$('#hInterest').value=g.map(function(x){return NAMES[x]}).join(', ');$('#hGoal').value=g.join(',');$('#hPlan').value=sumTxt}
  render();
  function fit(){all.forEach(function(s){if(s.classList.contains('off'))return;var n=s.querySelector('.in'),w=n.firstElementChild;w.style.transform='';w.style.marginBottom='';
-  var h=n.clientHeight,H=w.scrollHeight+14;if(H>h+1){var r=Math.max(.6,h/H);w.style.transform='scale('+r.toFixed(3)+')';w.style.marginBottom=(-(H*(1-r))).toFixed(0)+'px'}})}
+  var h=n.clientHeight,H=w.scrollHeight+14,o=+(n.dataset.r||1),r=H>h+1?Math.max(.6,h/H):1;if(Math.abs(r-o)<.04&&o<1)r=o;n.dataset.r=r;if(r<1){w.style.transform='scale('+r.toFixed(3)+')';w.style.marginBottom=(-(H*(1-r))).toFixed(0)+'px'}})}
  fit();addEventListener('resize',fit);addEventListener('load',fit);if(document.fonts)document.fonts.ready.then(fit);
  document.addEventListener('toggle',function(){fit()},true);
  var _r=render;render=function(){_r();fit()};
@@ -742,7 +748,7 @@ addEventListener('resize',onScroll);onScroll();
  $('#skip').addEventListener('click',function(){$('#steps').scrollIntoView({behavior:sm});track('shaadi_skip')});
  $('#next1').addEventListener('click',function(e){e.preventDefault();$('#date').scrollIntoView({behavior:sm})});
  $('#book1').addEventListener('click',function(e){e.preventDefault();$('#rsvp').scrollIntoView({behavior:sm});track('shaadi_book_top')});
- $('#see').addEventListener('click',function(e){var first=$('.scene[data-goal]:not(.off)')||$('#steps');e.preventDefault();first.scrollIntoView({behavior:sm})});
+ $('#book2').addEventListener('click',function(e){e.preventDefault();$('#rsvp').scrollIntoView({behavior:sm});track('shaadi_book_date')});
  var f=$('#fm');['utm_source','utm_campaign','utm_content'].forEach(function(k){f.querySelector('[name='+k+']').value=q.get(k)||''});
  var ph=$('#p');ph.addEventListener('input',function(){var c=this.value.replace(/\D/g,'').slice(0,10);if(this.value!==c)this.value=c});
  f.addEventListener('submit',function(e){var m=[],n=$('#n'),err=$('.alert',f);[n,ph].forEach(function(x){x.classList.remove('is-err')});
