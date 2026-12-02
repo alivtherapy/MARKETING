@@ -68,3 +68,6 @@ Hook line + one-line "why" on the image. Primary text carries the science and th
 
 ## Parked ideas
 - **"Zoom call with your body"**: new concept from user. Discuss after the current pillar ads are done.
+
+## Copy skills pass (from 2 Dec 2026)
+Run every script through: Ogilvy (one promise, brand + promise in final headline, captions as mini-ads, photoreal over cartoon, voice-led reels) · copywriting · copy-editing (7 sweeps) · stop-slop (no em dashes, no "not X, Y" contrasts, no fragments for drama, no adverbs, score ≥35/50). ALIV ad rules win on any conflict.
