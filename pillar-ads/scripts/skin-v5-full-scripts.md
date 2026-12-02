@@ -95,3 +95,24 @@ Close band (last card / end card): "First consultation · 30 to 60 minutes · Pu
 - Medical team verifies all sources and both "No" / "through the blood" claims.
 - Never show skin getting lighter in any visual (even tone only).
 - Pillar code pending.
+
+---
+
+## Carousel continuity spec (applies to H01–H04; overrides visuals above where they differ)
+**How it's built:** design each carousel as one wide panorama (H01: 4320 × 1350; H02–H04: 3240 × 1350), then slice into 1080 × 1350 cards. One background (off-white paper texture, same light) runs across all cards.
+
+**Three continuity devices on every carousel:**
+1. **The pencil line (visual thread).** One unbroken navy pencil line. It leaves each card through the right edge and enters the next card through the left edge at the **same height**, so a swipe feels like one drawing. It crosses card edges only in the bottom band (y ≈ 1220–1300 px), outside the centre 1080 × 1080 text zone (rule 2). Each card has one partly cut object at the right edge that completes on the next card (a sticky note, a leaf of paper, the window frame) to pull the thumb forward.
+2. **Headline chain (story thread).** Each headline answers or continues the one before, so the headlines alone read as a story.
+3. **Swipe cue.** Card 1 only: a small hand-drawn arrow at the end of the line, bottom right. No arrow on later cards; the line does the work.
+
+| Hook | Card 1 → 2 | Card 2 → 3 | Card 3 → 4 | Headlines as one story |
+|---|---|---|---|---|
+| **H01** | Line leaves the "Vit C — day 41" sticky note and runs off the right edge | Line becomes the skin-layer sketch, exits at the capillary | Line passes the window, sparks drawn from it; exits under the laptop | The morning glow fades by lunch → Skin is fed from below → Sun and smog use up vitamin C → ALIV feeds skin where collagen is made. |
+| **H02** | Line starts at the stuck serum drop on the skin surface, dips into the dermis sketch, exits right | Line passes the hazy window, sparks drawn from it; exits right | — | Your glow is made two layers down → Sun and smog use up vitamin C → ALIV feeds skin where collagen is made. |
+| **H03** | Line starts at the "keep" sticky note on the shelf, runs off right | Line splits into the two-layer sketch (shield on top, blood vessel below), rejoins and exits right | — | Keep your skincare. Feed the deeper layer → Two jobs, two layers → ALIV feeds skin where collagen is made. |
+| **H04** | Line starts as the underline of the handwritten question on the sticky note, runs off right | Line becomes the skin-layer sketch, exits at the capillary | — | Is this a whitening drip? → Skin is fed from below → ALIV feeds skin where collagen is made. |
+
+**Final card (all hooks):** the line ends as the ticks on the "Skin plan" notepad, above the close band.
+
+**Reels:** the same pencil line draws on screen in every scene, linking the reel to the carousel (same mnemonic across formats).

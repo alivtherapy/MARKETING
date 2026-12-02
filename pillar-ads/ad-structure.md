@@ -71,3 +71,6 @@ Hook line + one-line "why" on the image. Primary text carries the science and th
 
 ## Copy skills pass (from 2 Dec 2026)
 Run every script through: Ogilvy (one promise, brand + promise in final headline, captions as mini-ads, photoreal over cartoon, voice-led reels) · copywriting · copy-editing (7 sweeps) · stop-slop (no em dashes, no "not X, Y" contrasts, no fragments for drama, no adverbs, score ≥35/50). ALIV ad rules win on any conflict.
+
+## Carousel continuity rule (user, 2 Dec 2026)
+Every carousel must read as one connected story: one panorama sliced into cards, one unbroken pencil line crossing card edges at the same height (bottom band, outside the text zone), a part-cut object at each right edge, a headline chain that tells the story on its own, and a swipe arrow on card 1 only.
