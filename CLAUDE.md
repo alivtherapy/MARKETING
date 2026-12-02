@@ -212,7 +212,10 @@
   restarts each time Family becomes the current scene, class 'here'), then the perched .pbird shows; slide 3 button =
   'Book a consultation' -> #rsvp (event shaadi_book_date), 'See my plan' removed. Rish asked for the Taj Mahal Palace
   (Mumbai) at night on Reception: FLAGGED - the building's image is a registered trademark of IHCL; proposed Gateway of
-  India / Marine Drive night instead (pending answer).
+  India / Marine Drive night instead. Rish (Dec 2): 'Use Taj' -> ALIV accepts the trademark risk.
+- v1.0 (Dec 2): Reception art = img/art/taj.webp (FLUX-schnell Pichwai-style Taj Mahal Palace at night, seed 29 of 4,
+  pod caucvg6r7md08u 4 min ~$0.08, cropped sky + signature), band 22svh phone / 32svh desktop, top fades into the sky;
+  doctor grid uses minmax(0,1fr) + compact cards under 360px wide. palace.webp removed.
 - 3D FILM v0.1 (Dec 1, Rish: 'three.js + react + vite, 3d motion graphic video'): apps/shaadi-film (Vite 8 + React 19 + R3F 9
   + drei + postprocessing Bloom/Vignette). 9 scenes x 4.6 s = 41.4 s, 9:16: invite (bird lands by kalash) -> lanterns light up
   (Glow/Energy/Weight chips) -> haldi -> mehendi -> sangeet -> saat phere (7 diya dots light) -> family -> reception (logo,

@@ -501,7 +501,7 @@ input:focus,select:focus{outline:none;border-bottom-color:#7A1426}
 #book1{margin-top:12px}
 @media (max-height:620px){.gchip small{display:none}.gchip{min-height:44px}.jharokha{height:40svh!important}.s-mehendi{padding-top:calc(var(--top) + 12svh)!important}}
 .scene .deco{height:var(--band)!important}
-.s-phere{--band:23svh}.s-reception{--band:17svh}.s-family{--band:22svh}.s-faq{--band:18svh}
+.s-phere{--band:23svh}.s-reception{--band:22svh}.deco .taj img{object-position:center 60%;-webkit-mask-image:linear-gradient(transparent,#000 18%);mask-image:linear-gradient(transparent,#000 18%)}.s-family{--band:22svh}.s-faq{--band:18svh}
 .hang img{width:clamp(22px,6vw,34px)!important}
 @media (max-height:820px){.s-invite{--band:33svh}}
 @media (max-height:620px){.s-invite{--band:30svh}.s-phere{--band:19svh}}
@@ -546,6 +546,9 @@ input:focus,select:focus{outline:none;border-bottom-color:#7A1426}
 .plogos img{max-height:100%;max-width:100%;object-fit:contain}
 @media (min-width:960px){.plogos{grid-template-columns:repeat(6,1fr)}.plogos span{height:40px}}
 @media (max-height:620px){.press2{display:none}}
+@media (max-width:360px){.docs{gap:5px}.doc{padding:5px 6px;gap:6px;font-size:11px}.doc b{font-size:11.5px}.doc img,.doc i{width:30px;height:30px}.doc>div{min-width:0;overflow-wrap:anywhere}}
+.docs{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:960px){.s-reception{--band:32svh}.deco .taj img{object-position:center 38%}.docs{grid-template-columns:repeat(3,minmax(0,1fr))}}
 /* fit: small phones */
 @media (max-height:720px){:root{--top:calc(env(safe-area-inset-top) + 90px)}
  h1,h2{font-size:clamp(1.4rem,6vw,2.1rem)}.help div{padding:8px 12px}.help p{font-size:.82rem}.press,.venue,.for{display:none}
@@ -650,7 +653,7 @@ SCENES = ''.join([
 <h2 class="line">Doctors first. <em>Then the drips.</em></h2>
 <p class="cap line">ALIV Regenerative Wellness: super-specialised doctors, ICU-trained nurses, clinics in Pune and Mumbai.</p>
 <div class="docs line">''' + ''.join(FAN_DOC(n, r, ph) for n, r, ph in [('Dr. Sunita Tandulwadkar', 'Medical Director &amp; Founder', 'Dr-Sunita'), ('Dr. Rajesh Tandulwadkar', 'Medical Director', 'Dr-Rajesh'), ('Rishi Tandulwadkar', 'Founder &amp; CEO', 'rishi'), ('Dr. Samta Singhania', 'ObGyn', 'Dr-Samta'), ('[Skin lead]', '[To confirm]', ''), ('Dr. Labhdy Nirmal', 'Thyroid', 'Dr-Labdhy')]) + '''</div>
-<div class="press2 line"><p class="pk">As featured in</p><div class="plogos">''' + ''.join(f'<span><img src="img/press/{f}.webp" alt="{a}" loading="lazy" decoding="async"></span>' for f, a in [('femina','Femina'),('midday','Mid-day'),('pune-times','Pune Times'),('pune-mirror','Pune Mirror'),('sakal','Sakal'),('biospectrum','BioSpectrum')]) + '''</div></div>''', '<div class="stars" aria-hidden="true"></div>' + FIREWORKS + DECO('18svh', P('palace','left:0;right:0;bottom:0;height:100%',.2,'full'))),
+<div class="press2 line"><p class="pk">As featured in</p><div class="plogos">''' + ''.join(f'<span><img src="img/press/{f}.webp" alt="{a}" loading="lazy" decoding="async"></span>' for f, a in [('femina','Femina'),('midday','Mid-day'),('pune-times','Pune Times'),('pune-mirror','Pune Mirror'),('sakal','Sakal'),('biospectrum','BioSpectrum')]) + '''</div></div>''', '<div class="stars" aria-hidden="true"></div>' + FIREWORKS + DECO('22svh', P('taj','left:0;right:0;bottom:0;height:100%',.2,'full taj'))),
  scene('s-faq', 'faq', 'Questions', f'''<span class="chap line">Before you RSVP</span>
 <h2 class="line">The questions <em>every couple asks.</em></h2>
 <div class="faq line"><details><summary>How early should I start?</summary><p>Two to three months gives the most room. Glow and energy can still help with less, and real weight change needs the most time.</p></details>
