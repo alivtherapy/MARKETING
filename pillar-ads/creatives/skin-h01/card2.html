@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&display=block" rel="stylesheet">
+<link href="base.css" rel="stylesheet">
+</head>
+<body class="wide">
+  <svg class="layer" width="1080" height="1350">
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.05  0 0 0 0 0.2  0 0 0 0 0.39  0 0 0 0.05 0"/></filter>
+    <rect width="1080" height="1350" filter="url(#grain)"/>
+  </svg>
+
+  <svg class="layer" viewBox="0 0 1080 1350">
+    <defs>
+      <filter id="pencil"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.2"/></filter>
+    </defs>
+
+    <!-- sketch paper continuing from card 1's right edge -->
+    <g transform="rotate(-2 540 830)">
+      <rect x="-40" y="500" width="1060" height="650" fill="#FFFFFF" stroke="#0D3364" stroke-width="1.5" opacity="0.92"/>
+    </g>
+
+    <g filter="url(#pencil)" stroke="#0D3364" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <!-- skin surface (outer barrier) -->
+      <path d="M90 620 Q 200 600 310 618 T 530 616 T 750 620 T 990 614"/>
+      <!-- epidermis lower edge -->
+      <path d="M90 700 Q 200 724 310 698 T 530 704 T 750 694 T 990 702"/>
+      <!-- cell bricks in epidermis -->
+      <path d="M150 640 L 150 690 M 230 632 L 230 694 M 310 640 L 310 690 M 390 632 L 390 694 M 470 640 L 470 690 M 550 632 L 550 694 M 630 640 L 630 690 M 710 632 L 710 694 M 790 640 L 790 690 M 870 632 L 870 694 M 950 640 L 950 690" opacity="0.35" stroke-width="2"/>
+      <!-- dermis lower edge -->
+      <path d="M90 1010 Q 300 1030 540 1006 T 990 1012" opacity="0.6"/>
+      <!-- collagen fibres (wavy) -->
+      <path d="M110 790 Q 160 770 210 790 T 310 790 T 410 790 T 510 790 T 610 790" stroke="#045332" stroke-width="2.6" opacity="0.8"/>
+      <path d="M130 840 Q 180 820 230 840 T 330 840 T 430 840 T 530 840 T 630 840" stroke="#045332" stroke-width="2.6" opacity="0.8"/>
+      <path d="M110 890 Q 160 870 210 890 T 310 890 T 410 890 T 510 890 T 610 890" stroke="#045332" stroke-width="2.6" opacity="0.8"/>
+      <path d="M130 940 Q 180 920 230 940 T 330 940 T 430 940 T 530 940" stroke="#045332" stroke-width="2.6" opacity="0.8"/>
+      <!-- fibroblasts (spindle cells) -->
+      <path d="M630 800 C 670 788, 730 788, 780 800 C 730 812, 670 812, 630 800 Z" fill="#E3EAF4"/>
+      <ellipse cx="705" cy="800" rx="12" ry="4" fill="#0D3364" stroke="none"/>
+      <path d="M650 900 C 690 888, 750 888, 800 900 C 750 912, 690 912, 650 900 Z" fill="#E3EAF4"/>
+      <ellipse cx="725" cy="900" rx="12" ry="4" fill="#0D3364" stroke="none"/>
+      <!-- fibroblast spinning a fibre -->
+      <path d="M630 800 Q 620 794 610 790" stroke="#045332" stroke-width="2.6" opacity="0.8"/>
+      <path d="M650 900 Q 630 894 610 890" stroke="#045332" stroke-width="2.6" opacity="0.8"/>
+      <!-- serum droplet stopped at the surface -->
+      <path d="M440 560 Q 455 588 455 600 A 15 15 0 0 1 425 600 Q 425 588 440 560 Z" fill="#E3EAF4"/>
+    </g>
+
+    <!-- vitamin C dots travelling along the capillary toward fibroblasts -->
+    <g fill="#045332">
+      <circle cx="838" cy="880" r="6"/><circle cx="814" cy="850" r="6"/><circle cx="792" cy="822" r="6"/>
+    </g>
+
+    <!-- the continuity line: enters left in the bottom band, rises to become the capillary loop, then exits right -->
+    <path filter="url(#pencil)" d="M0 1258 L 700 1258 C 800 1258, 846 1220, 850 1120 L 850 1000 C 850 900, 852 840, 900 822 C 950 806, 968 850, 960 920 L 952 1040 C 946 1160, 990 1256, 1080 1258"
+          stroke="#0D3364" stroke-width="4" fill="none" stroke-linecap="round"/>
+
+    <!-- handwritten labels -->
+    <g class="hand" font-family="Caveat" font-weight="700" fill="#0D3364" font-size="30">
+      <text x="480" y="580">outer barrier: keeps most large molecules out</text>
+      <text x="96" y="742">epidermis: no blood vessels of its own</text>
+      <text x="96" y="985">dermis: fibroblasts build collagen</text>
+      <text x="650" y="768">fibroblasts</text>
+      <text x="520" y="1066" fill="#245BA3">capillary: carries vitamin C in</text>
+    </g>
+
+    <!-- part-cut object at right edge: window frame corner from card 3 -->
+    <path filter="url(#pencil)" d="M1040 1150 L 1040 1330 M 1040 1150 L 1090 1150 M 1052 1162 L 1052 1330" stroke="#0D3364" stroke-width="3" fill="none" opacity="0.7"/>
+  </svg>
+
+  <div class="frame"></div>
+  <div class="logo">ALIV</div>
+  <div class="text">
+    <h1>Skin is fed from below.</h1>
+    <p>Cells called fibroblasts build collagen in the dermis. <b>They need vitamin C, and blood delivers it.</b></p>
+  </div>
+  <div class="source">Sources: Bos &amp; Meinardi 2000, Exp Dermatol; Pullar et al. 2017, Nutrients</div>
+</body></html>
