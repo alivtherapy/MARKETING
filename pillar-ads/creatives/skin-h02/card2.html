@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&display=block" rel="stylesheet">
+<link href="base.css" rel="stylesheet">
+</head>
+<body class="wide">
+  <svg class="layer" width="1080" height="1350">
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.05  0 0 0 0 0.2  0 0 0 0 0.39  0 0 0 0.05 0"/></filter>
+    <rect width="1080" height="1350" filter="url(#grain)"/>
+  </svg>
+
+  <svg class="layer" viewBox="0 0 1080 1350">
+    <defs>
+      <filter id="pencil"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.2"/></filter>
+      <clipPath id="win"><rect x="110" y="540" width="560" height="440"/></clipPath>
+      <clipPath id="inset"><circle cx="850" cy="740" r="150"/></clipPath>
+    </defs>
+
+    <!-- window: hazy skyline -->
+    <g clip-path="url(#win)">
+      <rect x="110" y="540" width="560" height="440" fill="#FFFFFF"/>
+      <g filter="url(#pencil)" stroke="#0D3364" stroke-width="2.6" fill="none" opacity="0.55">
+        <path d="M110 900 L 150 900 L 150 820 L 200 820 L 200 760 L 250 760 L 250 860 L 300 860 L 300 720 L 360 720 L 360 840 L 420 840 L 420 790 L 470 790 L 470 700 L 520 700 L 520 850 L 580 850 L 580 780 L 630 780 L 630 880 L 670 880"/>
+      </g>
+      <!-- haze bands -->
+      <rect x="110" y="760" width="560" height="60" fill="#245BA3" opacity="0.07"/>
+      <rect x="110" y="820" width="560" height="160" fill="#245BA3" opacity="0.12"/>
+      <!-- sun -->
+      <g filter="url(#pencil)" stroke="#0D3364" stroke-width="2.6" fill="none">
+        <circle cx="200" cy="625" r="32" fill="#F8F7F4"/>
+        <path d="M200 575 L 200 560 M 200 690 L 200 675 M 150 625 L 135 625 M 265 625 L 250 625 M 165 590 L 155 580 M 235 660 L 245 670 M 235 590 L 245 580 M 165 660 L 155 670"/>
+        <!-- UV rays heading toward the inset -->
+        <path d="M245 640 L 560 700 M 245 655 L 560 760" stroke-dasharray="10 12" opacity="0.6"/>
+      </g>
+    </g>
+    <g filter="url(#pencil)" stroke="#0D3364" stroke-width="3.2" fill="none" stroke-linejoin="round" stroke-linecap="round">
+      <rect x="110" y="540" width="560" height="440"/>
+      <path d="M390 540 L 390 980 M 110 760 L 670 760" opacity="0.8"/>
+      <!-- sill -->
+      <path d="M80 980 L 700 980 L 700 1000 L 80 1000 Z" fill="#F8F7F4"/>
+      <!-- sunglasses on sill -->
+      <path d="M150 968 Q 150 948 175 948 Q 200 948 200 968 Q 188 978 175 978 Q 160 978 150 968 Z" fill="#E3EAF4"/>
+      <path d="M215 968 Q 215 948 240 948 Q 265 948 265 968 Q 253 978 240 978 Q 225 978 215 968 Z" fill="#E3EAF4"/>
+      <path d="M200 958 Q 207 952 215 958"/>
+      <!-- laptop on sill -->
+      <path d="M430 978 L 450 900 L 610 900 L 600 978 Z" fill="#F8F7F4"/>
+      <path d="M410 978 L 640 978"/>
+      <path d="M470 925 L 580 925 M 470 945 L 560 945" opacity="0.4"/>
+    </g>
+
+    <!-- inset: under the skin, collagen fraying -->
+    <circle cx="850" cy="740" r="150" fill="#FFFFFF" stroke="#0D3364" stroke-width="2.5"/>
+    <g clip-path="url(#inset)" filter="url(#pencil)" fill="none" stroke-linecap="round">
+      <path d="M700 690 Q 740 670 780 690 T 860 690 T 940 690 T 1010 690" stroke="#045332" stroke-width="3"/>
+      <path d="M700 740 Q 740 720 780 740 T 860 740 L 880 736 M 896 748 Q 920 760 940 740 T 1010 740" stroke="#045332" stroke-width="3"/>
+      <path d="M700 790 Q 740 770 780 790 L 800 782 M 818 798 Q 840 810 860 790 T 940 790 T 1010 790" stroke="#045332" stroke-width="3"/>
+      <!-- frayed ends -->
+      <path d="M880 736 L 888 726 M 880 736 L 890 744 M 800 782 L 806 770 M 800 782 L 810 790" stroke="#045332" stroke-width="2"/>
+      <!-- vitamin C dots being used up (fading) -->
+      <circle cx="760" cy="840" r="6" fill="#045332" stroke="none"/>
+      <circle cx="800" cy="850" r="6" fill="#045332" stroke="none" opacity="0.6"/>
+      <circle cx="840" cy="845" r="6" fill="#045332" stroke="none" opacity="0.3"/>
+      <circle cx="880" cy="850" r="6" fill="none" stroke="#045332" stroke-width="1.5" opacity="0.4"/>
+    </g>
+    <!-- sparks = free radicals, drawn from the line -->
+    <g filter="url(#pencil)" stroke="#0D3364" stroke-width="2.6" stroke-linecap="round">
+      <path d="M888 744 l 0 -22 M 877 733 l 22 0 M 880 726 l 16 16 M 896 726 l -16 16"/>
+      <path d="M808 786 l 0 -18 M 799 777 l 18 0 M 802 771 l 12 12 M 814 771 l -12 12"/>
+      <path d="M950 640 l 0 -16 M 942 632 l 16 0"/>
+    </g>
+
+    <g font-family="Caveat" font-weight="700" fill="#0D3364" font-size="30">
+      <text x="725" y="560">under the skin</text>
+      <text x="712" y="930" font-size="28">free radicals</text>
+      <text x="470" y="1062" font-size="28">collagen-breaking enzymes switch on</text>
+      <text x="470" y="1094" font-size="28">within hours of UV</text>
+    </g>
+  </svg>
+
+  <div class="frame"></div>
+  <div class="logo">ALIV</div>
+  <div class="text">
+    <h1>Sun and smog use up vitamin C.</h1>
+    <p>UV and pollution create free radicals. <b>Skin spends vitamin C fighting them, and collagen breaks faster.</b></p>
+  </div>
+  <div class="source">Sources: Fisher et al. 1996, Nature; Pullar et al. 2017, Nutrients</div>
+</body></html>

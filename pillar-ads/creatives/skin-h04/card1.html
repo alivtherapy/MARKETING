@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&display=block" rel="stylesheet">
+<link href="base.css" rel="stylesheet">
+</head>
+<body class="wide">
+  <svg class="layer" width="1080" height="1350">
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.05  0 0 0 0 0.2  0 0 0 0 0.39  0 0 0 0.05 0"/></filter>
+    <rect width="1080" height="1350" filter="url(#grain)"/>
+  </svg>
+
+  <svg class="layer" viewBox="0 0 1080 1350">
+    <defs><filter id="pencil"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.2"/></filter></defs>
+
+    <!-- mirror -->
+    <g filter="url(#pencil)" stroke="#0D3364" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M150 1110 L 150 640 Q 150 540 250 540 L 830 540 Q 930 540 930 640 L 930 1110"/>
+      <path d="M172 1110 L 172 648 Q 172 562 258 562 L 822 562 Q 908 562 908 648 L 908 1110" opacity="0.35"/>
+      <path d="M220 640 L 300 600 M 236 676 L 340 624" opacity="0.25"/>
+      <!-- dresser top -->
+      <path d="M110 1110 L 970 1110 M 110 1110 L 110 1124 L 970 1124 L 970 1110"/>
+      <!-- two small bottles and reading glasses on the dresser -->
+      <rect x="210" y="1030" width="48" height="80" rx="9" fill="#F8F7F4"/><rect x="222" y="1010" width="24" height="20" rx="3"/>
+      <rect x="276" y="1050" width="76" height="60" rx="10" fill="#F8F7F4"/><rect x="270" y="1032" width="88" height="20" rx="6"/>
+      <circle cx="760" cy="1092" r="17"/><circle cx="808" cy="1092" r="17"/><path d="M777 1088 Q 784 1082 791 1088"/>
+    </g>
+
+    <!-- big sticky note on the mirror: the honest answer -->
+    <g transform="rotate(-3 540 820)">
+      <rect x="300" y="630" width="480" height="400" rx="4" fill="#DDEBE3" stroke="#045332" stroke-width="1.8"/>
+      <rect x="300" y="630" width="480" height="30" fill="#C9DECF"/>
+      <g font-family="Caveat" font-weight="700" fill="#0D3364">
+        <text x="340" y="740" font-size="54">even tone</text>
+        <text x="340" y="840" font-size="54">healthy glow</text>
+        <text x="340" y="940" font-size="54">lighter skin</text>
+      </g>
+      <g filter="url(#pencil)" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M660 720 L 680 742 L 724 698" stroke="#045332"/>
+        <path d="M660 820 L 680 842 L 724 798" stroke="#045332"/>
+        <path d="M664 902 L 716 948 M 716 902 L 664 948" stroke="#0D3364"/>
+        <path d="M336 924 L 590 920" stroke="#0D3364" stroke-width="4"/>
+      </g>
+    </g>
+  </svg>
+
+  <div class="frame"></div>
+  <div class="logo">ALIV</div>
+  <div class="text">
+    <h1>Is this a whitening drip?</h1>
+    <p>No. <b>ALIV works on even tone and healthy skin, planned by a doctor around your reports.</b></p>
+  </div>
+</body></html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&display=block" rel="stylesheet">
+<link href="base.css" rel="stylesheet">
+</head>
+<body class="wide">
+  <svg class="layer" width="1080" height="1350">
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.05  0 0 0 0 0.2  0 0 0 0 0.39  0 0 0 0.05 0"/></filter>
+    <rect width="1080" height="1350" filter="url(#grain)"/>
+  </svg>
+  <div style="position:absolute;left:-200px;top:-260px;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0) 65%);"></div>
+
+  <svg class="layer" viewBox="0 0 1080 1350">
+    <defs><filter id="pencil"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.2"/></filter></defs>
+
+    <g filter="url(#pencil)" stroke="#0D3364" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <!-- shelf -->
+      <path d="M130 880 L 950 880 M 130 880 L 130 896 L 950 896 L 950 880"/>
+      <path d="M190 896 L 210 930 M 890 896 L 870 930" opacity="0.7"/>
+
+      <!-- neat row of skincare, all upright, cared for -->
+      <rect x="170" y="770" width="64" height="110" rx="12" fill="#F8F7F4"/><rect x="172" y="820" width="60" height="58" rx="10" fill="#E3EAF4" stroke="none"/><rect x="170" y="770" width="64" height="110" rx="12"/>
+      <rect x="186" y="744" width="32" height="26" rx="4"/><path d="M190 744 Q 190 714 202 712 Q 214 714 214 744"/>
+
+      <rect x="264" y="722" width="62" height="158" rx="10" fill="#F8F7F4"/><rect x="266" y="800" width="58" height="78" rx="8" fill="#E3EAF4" stroke="none"/><rect x="264" y="722" width="62" height="158" rx="10"/>
+      <rect x="279" y="698" width="32" height="24" rx="4"/><path d="M295 698 L 295 680 L 324 680 L 324 688"/>
+
+      <rect x="356" y="818" width="116" height="62" rx="12" fill="#F8F7F4"/><rect x="358" y="846" width="112" height="32" rx="8" fill="#E3EAF4" stroke="none"/><rect x="356" y="818" width="116" height="62" rx="12"/>
+      <rect x="350" y="794" width="128" height="26" rx="8"/>
+
+      <rect x="502" y="740" width="54" height="140" rx="14" fill="#F8F7F4"/><rect x="504" y="810" width="50" height="68" rx="10" fill="#E3EAF4" stroke="none"/><rect x="502" y="740" width="54" height="140" rx="14"/>
+      <rect x="514" y="712" width="30" height="28" rx="5"/>
+
+      <path d="M590 732 L 650 732 L 642 852 L 598 852 Z" fill="#F8F7F4"/><path d="M594 790 L 646 790 L 642 852 L 598 852 Z" fill="#E3EAF4" stroke="none"/><path d="M590 732 L 650 732 L 642 852 L 598 852 Z"/>
+      <path d="M588 732 L 652 732" stroke-width="5"/><rect x="602" y="852" width="36" height="28" rx="4"/>
+
+      <!-- the bottle being placed back on the shelf -->
+      <rect x="742" y="652" width="60" height="112" rx="11" fill="#F8F7F4"/><rect x="744" y="706" width="56" height="56" rx="9" fill="#E3EAF4" stroke="none"/><rect x="742" y="652" width="60" height="112" rx="11"/>
+      <rect x="757" y="628" width="30" height="24" rx="4"/>
+      <!-- small motion ticks under it -->
+      <path d="M752 790 L 752 806 M 772 792 L 772 812 M 792 790 L 792 806" opacity="0.4" stroke-width="2.4"/>
+
+      <!-- line hand holding it from above-right -->
+      <path d="M1052 520 C 1000 520, 940 548, 892 586 C 862 610, 830 624, 806 632"/>
+      <path d="M892 586 C 850 598, 768 606, 748 640 C 740 656, 742 674, 752 680 C 762 684, 772 676, 774 662"/>
+      <path d="M806 632 C 826 642, 836 664, 828 692 C 824 704, 812 706, 806 698"/>
+      <path d="M816 684 C 836 696, 840 722, 828 740 C 822 748, 810 746, 806 738"/>
+      <path d="M1060 610 C 1010 620, 950 650, 906 676 C 880 690, 852 702, 832 708"/>
+      <path d="M1042 512 L 1066 612" opacity="0.8"/>
+    </g>
+
+    <!-- sticky note on the shelf front: keep -->
+    <g transform="rotate(-4 260 960)">
+      <rect x="190" y="912" width="160" height="110" rx="3" fill="#DDEBE3" stroke="#045332" stroke-width="1.5"/>
+      <rect x="190" y="912" width="160" height="18" fill="#C9DECF"/>
+      <text x="214" y="992" font-family="Caveat" font-weight="700" font-size="52" fill="#0D3364">keep</text>
+    </g>
+
+    <!-- office lanyard on the shelf end, persona cue -->
+    <g filter="url(#pencil)" stroke="#0D3364" stroke-width="2.8" fill="none" stroke-linecap="round">
+      <path d="M840 880 Q 860 830 910 840 Q 950 850 930 880" opacity="0.85"/>
+      <rect x="860" y="820" width="70" height="48" rx="6" fill="#F8F7F4" transform="rotate(-6 895 844)"/>
+    </g>
+  </svg>
+
+  <div class="frame"></div>
+  <div class="logo">ALIV</div>
+  <div class="text">
+    <h1>Keep your skincare. Feed the deeper layer.</h1>
+    <p>Skincare protects the surface. <b>The layer that builds collagen is fed from inside.</b></p>
+  </div>
+  <div class="source">Source: Bos &amp; Meinardi 2000, Exp Dermatol</div>
+</body></html>

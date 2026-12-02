@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&display=block" rel="stylesheet">
+<link href="base.css" rel="stylesheet">
+</head>
+<body class="wide">
+  <svg class="layer" width="1080" height="1350">
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.05  0 0 0 0 0.2  0 0 0 0 0.39  0 0 0 0.05 0"/></filter>
+    <rect width="1080" height="1350" filter="url(#grain)"/>
+  </svg>
+
+  <svg class="layer" viewBox="0 0 1080 1350">
+    <defs><filter id="pencil"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.2"/></filter></defs>
+
+    <!-- sheet -->
+    <rect x="96" y="540" width="888" height="580" rx="10" fill="#FFFFFF" stroke="#0D3364" stroke-width="1.8"/>
+
+    <!-- layer 1: surface, protect -->
+    <rect x="96" y="540" width="888" height="190" rx="10" fill="#E3EAF4" opacity="0.45"/>
+    <g filter="url(#pencil)" stroke="#0D3364" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M120 690 Q 230 672 340 690 T 560 690 T 780 690 T 960 688"/>
+      <path d="M200 650 L 200 690 M 300 646 L 300 690 M 400 650 L 400 690 M 500 646 L 500 690 M 600 650 L 600 690 M 700 646 L 700 690" opacity="0.3" stroke-width="2"/>
+      <!-- shield -->
+      <path d="M840 580 L 900 600 L 900 640 C 900 672, 872 690, 840 702 C 808 690, 780 672, 780 640 L 780 600 Z" fill="#FFFFFF"/>
+      <path d="M816 640 L 834 658 L 866 622" stroke="#045332" stroke-width="5"/>
+    </g>
+    <g font-family="Caveat" font-weight="700">
+      <text x="126" y="606" font-size="44" fill="#0D3364">1. Surface</text>
+      <text x="126" y="644" font-size="32" fill="#0D3364">job: protect · skincare does this</text>
+    </g>
+
+    <!-- divider -->
+    <path d="M96 730 L 984 730" stroke="#0D3364" stroke-width="1.8" stroke-dasharray="10 10" opacity="0.6"/>
+
+    <!-- layer 2: dermis, feed -->
+    <g filter="url(#pencil)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M130 880 Q 170 862 210 880 T 290 880 T 370 880 T 450 880 T 530 880" stroke="#045332" stroke-width="2.8" opacity="0.85"/>
+      <path d="M140 930 Q 180 912 220 930 T 300 930 T 380 930 T 460 930 T 540 930" stroke="#045332" stroke-width="2.8" opacity="0.85"/>
+      <path d="M130 980 Q 170 962 210 980 T 290 980 T 370 980 T 450 980 T 530 980" stroke="#045332" stroke-width="2.8" opacity="0.85"/>
+      <path d="M530 880 C 560 870, 600 870, 630 880 C 600 890, 560 890, 530 880 Z" fill="#E3EAF4" stroke="#0D3364" stroke-width="2.6"/>
+      <path d="M540 980 C 570 970, 610 970, 640 980 C 610 990, 570 990, 540 980 Z" fill="#E3EAF4" stroke="#0D3364" stroke-width="2.6"/>
+      <path d="M760 1080 L 760 930 C 760 880, 778 864, 800 864 C 824 864, 838 886, 836 930 L 834 1080" stroke="#0D3364" stroke-width="3.6"/>
+    </g>
+    <ellipse cx="580" cy="880" rx="10" ry="3.5" fill="#0D3364"/>
+    <ellipse cx="590" cy="980" rx="10" ry="3.5" fill="#0D3364"/>
+    <g fill="#045332">
+      <circle cx="760" cy="1060" r="7"/><circle cx="760" cy="1020" r="7"/><circle cx="760" cy="980" r="7"/><circle cx="762" cy="940" r="7"/><circle cx="772" cy="898" r="7"/><circle cx="800" cy="872" r="7"/><circle cx="828" cy="896" r="7"/><circle cx="835" cy="940" r="7"/><circle cx="835" cy="980" r="7"/><circle cx="835" cy="1020" r="7"/>
+      <circle cx="712" cy="930" r="6.5" opacity="0.75"/><circle cx="672" cy="910" r="6.5" opacity="0.55"/>
+    </g>
+    <g font-family="Caveat" font-weight="700">
+      <text x="126" y="790" font-size="44" fill="#0D3364">2. Dermis</text>
+      <text x="126" y="828" font-size="32" fill="#0D3364">job: build collagen · needs feeding</text>
+      <text x="870" y="960" font-size="30" fill="#045332">blood</text>
+      <text x="870" y="994" font-size="30" fill="#045332">brings</text>
+      <text x="870" y="1028" font-size="30" fill="#045332">vitamin C</text>
+    </g>
+  </svg>
+
+  <div class="frame"></div>
+  <div class="logo">ALIV</div>
+  <div class="text">
+    <h1>Two jobs, two layers.</h1>
+    <p>The surface needs protection. <b>The dermis needs nutrients like vitamin C, carried by blood.</b></p>
+  </div>
+  <div class="source">Source: Pullar et al. 2017, Nutrients</div>
+</body></html>
