@@ -1,5 +1,7 @@
 # Weight Pillar — v2 (4 hooks: main + mechanism + permission + FAQ)
 
+> **Superseded (2 Dec 2026):** the pencil line across cards and in reels is banned unless the user asks. Ignore every "pencil line" / "line" instruction below; continuity comes from the headline chain and recurring props.
+
 Changes from v1 (review 2026-12-02): reel hook split into visual / VO / caption; concrete final-card promise; 3 new angles; test hypotheses. Meta weight-loss policy: 18+ only, no before/after, no bodies, no negative self-image.
 
 - **Persona:** "The disciplined plateau", woman 38–48; men variant 40–55 (belt card 1).

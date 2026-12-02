@@ -77,3 +77,6 @@ Every carousel must read as one connected story: one panorama sliced into cards,
 
 ## Continuity means story, not just a line (user, 2 Dec 2026)
 Continuity can be a running scene or narrative, not only a drawn line. Example from user: card 1 shows someone on the right teaching something wrong on a blackboard; card 2 shows someone correcting it and teaching the right thing to the other side of the classroom. Any device used to connect cards must carry meaning in the story (e.g. the Skin line = vitamin C's path: blocked → delivered → used up → refilled). Explore scene/character continuity for future carousels.
+
+## BANNED unless the user asks: connecting lines across cards (user, 2 Dec 2026)
+Never draw a line, thread or path that runs from one carousel card to the next (no pencil line, no dotted path, no edge slivers tied to it), in carousels or reels. This overrides the earlier "Carousel continuity rule" and the pencil-line specs in skin-v5-full-scripts.md and weight-v2.md. Continuity now comes from story/scene (headline chain, recurring props, scene continuation like the blackboard example).

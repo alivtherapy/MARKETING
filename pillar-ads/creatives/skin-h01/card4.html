@@ -37,12 +37,9 @@
       <g filter="url(#pencil)" stroke="#045332" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round">
         <path d="M640 700 L 656 716 L 690 680"/>
         <path d="M640 770 L 656 786 L 690 750"/>
+        <path d="M640 840 L 656 856 L 690 820"/>
       </g>
     </g>
-
-    <!-- continuity line: enters left in the bottom band, runs up the right margin and ends as the final tick -->
-    <path id="vit" filter="url(#pencil)" d="M0 1258 L 940 1258 C 1010 1258, 1022 1220, 1020 1120 L 1016 900 C 1014 850, 960 830, 900 836 C 840 842, 790 856, 760 858 L 695 860 C 690 860, 676 866, 668 852 L 652 836 M 668 852 L 712 812"
-          stroke="#0D3364" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
   </svg>
 
   <div class="frame"></div>
@@ -57,12 +54,4 @@
     <div class="l2">Bring your reports. Tests only if needed, costs stated up front.</div>
     <div class="fine">Reviewed by ALIV's medical team. For awareness only, not a substitute for medical advice.</div>
   </div>
-<script src="dots.js"></script>
-<script>
-
-const {p,L} = vitDots('vit', 22, t => (t > 0.48 && t < 0.93) ? {r: 7, opacity: Math.min(1, 0.25 + (t-0.48)*3)} : null);
-const ns='http://www.w3.org/2000/svg', svg=p.ownerSVGElement;
-const lab=document.createElementNS(ns,'text'); lab.setAttribute('x',560); lab.setAttribute('y',1222); lab.setAttribute('font-family','Caveat'); lab.setAttribute('font-weight','700'); lab.setAttribute('font-size','30'); lab.setAttribute('fill','#045332');
-lab.textContent='refilled from inside, through the blood'; svg.appendChild(lab);
-</script>
 </body></html>

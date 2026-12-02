@@ -1,5 +1,7 @@
 # Skin v5 — Full scripts for all 4 hooks (carousel + reel each)
 
+> **Superseded (2 Dec 2026):** the pencil line across cards and in reels is banned unless the user asks. Ignore every "pencil line" / "line" instruction below; continuity comes from the headline chain and recurring props.
+
 Standalone scripts, no cross-references. Rules: ALIV ad rules, no price, no drug names, no "regenerative" alone, no fear, no lighter-skin visuals (even tone only), sources at card foot, close band fixed, "Made with AI" where generated.
 Shared on every ad: Primary text "Skincare lifts the top layer for a few hours. ALIV's doctor-led IV nutrient therapy feeds skin from inside. Pune & Mumbai." · Description "Doctor-led · Pune & Mumbai" · CTA Learn more.
 Close band (last card / end card): "First consultation · 30 to 60 minutes · Pune & Mumbai" / "Bring your reports. Tests only if needed, costs stated up front." / "Reviewed by ALIV's medical team. For awareness only, not a substitute for medical advice."

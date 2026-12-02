@@ -50,10 +50,6 @@
       <circle cx="838" cy="880" r="6"/><circle cx="814" cy="850" r="6"/><circle cx="792" cy="822" r="6"/>
     </g>
 
-    <!-- the continuity line: enters left in the bottom band, rises to become the capillary loop, then exits right -->
-    <path id="vit" filter="url(#pencil)" d="M0 1258 L 700 1258 C 800 1258, 846 1220, 850 1120 L 850 1000 C 850 900, 852 840, 900 822 C 950 806, 968 850, 960 920 L 952 1040 C 946 1160, 990 1256, 1080 1258"
-          stroke="#0D3364" stroke-width="4" fill="none" stroke-linecap="round"/>
-
     <!-- handwritten labels -->
     <g class="hand" font-family="Caveat" font-weight="700" fill="#0D3364" font-size="30">
       <text x="480" y="580">outer barrier: keeps most large molecules out</text>
@@ -63,8 +59,11 @@
       <text x="520" y="1066" fill="#245BA3">capillary: carries vitamin C in</text>
     </g>
 
-    <!-- part-cut object at right edge: window frame corner from card 3 -->
-    <path filter="url(#pencil)" d="M1040 1150 L 1040 1330 M 1040 1150 L 1090 1150 M 1052 1162 L 1052 1330" stroke="#0D3364" stroke-width="3" fill="none" opacity="0.7"/>
+    <!-- capillary loop (self-contained) -->
+    <path id="cap" filter="url(#pencil)" d="M860 1010 L 860 900 C 860 840, 880 820, 905 820 C 935 820, 952 845, 950 900 L 948 1010" stroke="#0D3364" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <g fill="#045332"><circle cx="860" cy="990" r="7"/><circle cx="860" cy="955" r="7"/><circle cx="860" cy="920" r="7"/><circle cx="866" cy="880" r="7"/><circle cx="884" cy="848" r="7"/><circle cx="915" cy="830" r="7"/><circle cx="942" cy="855" r="7"/><circle cx="949" cy="895" r="7"/><circle cx="949" cy="935" r="7"/><circle cx="948" cy="975" r="7"/></g>
+    <circle cx="110" cy="1092" r="7" fill="#045332"/>
+    <text x="126" y="1101" font-family="Caveat" font-weight="700" font-size="30" fill="#045332">= vitamin C</text>
   </svg>
 
   <div class="frame"></div>
@@ -74,12 +73,4 @@
     <p>Cells called fibroblasts build collagen in the dermis. <b>They need vitamin C, and blood delivers it.</b></p>
   </div>
   <div class="source">Sources: Bos &amp; Meinardi 2000, Exp Dermatol; Pullar et al. 2017, Nutrients</div>
-<script src="dots.js"></script>
-<script>
-
-vitDots('vit', 26, t => t > 0.40 ? {r: 7} : null);
-const ns='http://www.w3.org/2000/svg', svg=document.getElementById('vit').ownerSVGElement;
-const c=document.createElementNS(ns,'circle'); c.setAttribute('cx',110); c.setAttribute('cy',1118); c.setAttribute('r',7); c.setAttribute('fill','#045332'); svg.appendChild(c);
-const t=document.createElementNS(ns,'text'); t.setAttribute('x',126); t.setAttribute('y',1127); t.setAttribute('font-family','Caveat'); t.setAttribute('font-weight','700'); t.setAttribute('font-size','30'); t.setAttribute('fill','#045332'); t.textContent='= vitamin C'; svg.appendChild(t);
-</script>
 </body></html>

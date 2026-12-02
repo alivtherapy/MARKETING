@@ -69,21 +69,11 @@
       <path d="M950 640 l 0 -16 M 942 632 l 16 0"/>
     </g>
 
-    <!-- continuity line: enters left in the bottom band, rises to the inset as the spark trail, exits right -->
-    <path id="vit" filter="url(#pencil)" d="M0 1258 L 780 1258 C 900 1258, 960 1210, 968 1100 C 972 1000, 940 930, 900 892 C 950 930, 1000 1000, 1010 1120 C 1016 1220, 1040 1256, 1080 1258"
-          stroke="#0D3364" stroke-width="4" fill="none" stroke-linecap="round"/>
-
     <g font-family="Caveat" font-weight="700" fill="#0D3364" font-size="30">
       <text x="725" y="560">under the skin</text>
       <text x="712" y="930" font-size="28">free radicals</text>
       <text x="470" y="1062" font-size="28">collagen-breaking enzymes switch on</text>
       <text x="470" y="1094" font-size="28">within hours of UV</text>
-    </g>
-
-    <!-- part-cut object at right edge: corner of the "Skin plan" notepad from card 4 -->
-    <g transform="rotate(-6 1080 1200)">
-      <rect x="1030" y="1110" width="140" height="190" fill="#FFFFFF" stroke="#0D3364" stroke-width="1.5"/>
-      <path d="M1030 1150 L 1170 1150 M 1030 1190 L 1170 1190" stroke="#245BA3" stroke-width="1.5" opacity="0.5"/>
     </g>
   </svg>
 
@@ -94,9 +84,4 @@
     <p>UV and pollution create free radicals. <b>Skin spends vitamin C fighting them, and collagen breaks faster.</b></p>
   </div>
   <div class="source">Sources: Fisher et al. 1996, Nature; Pullar et al. 2017, Nutrients</div>
-<script src="dots.js"></script>
-<script>
-
-vitDots('vit', 26, t => t < 0.45 ? {r: 7} : t < 0.70 ? {r: 7, opacity: 1 - (t-0.45)*3} : t < 0.92 ? {r: 6, hollow: true, opacity: 0.6} : null);
-</script>
 </body></html>
