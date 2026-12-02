@@ -56,3 +56,8 @@ Hook line + one-line "why" on the image. Primary text carries the science and th
 ## Core message for every pillar (user, 2 Dec 2026)
 - Serums, coffee and quick fixes are **temporary boosts**. The pillars deal with **chronic deficiencies, stubborn issues and lifestyle problems**. Every ad must land this contrast: quick lift vs. lasting fix from the inside.
 - **Banned visual/hook:** "3 coffees at 4 p.m." / coffee-cup pile. Discarded earlier; never reuse.
+
+## Copy rules added (user, 2 Dec 2026)
+- **"Regenerative"** only as part of the brand name (ALIV Regenerative Wellness). Never alone on a card or in copy.
+- **Don't over-repeat the "temporary fix" item** (serum, coffee, diet...). Name it once at most; let the visual carry it.
+- **Default carousel = 4 cards:** 1 Hook + temporary boost · 2 Why (science) · 3 Why it keeps coming back · 4 Offer + close block.
