@@ -52,3 +52,7 @@ Hook line + one-line "why" on the image. Primary text carries the science and th
 | Skin | "New serum. Same dull skin." | Collagen-making slows with age and sun; glow starts beneath the surface | Varani 2006, Am J Pathol | Glow On The Go, De-Tan, Skin Health Over 40 |
 | Liver | "Weekend done. Monday feels heavy." | The liver uses glutathione, its own antioxidant, to process alcohol, and drinking uses it up | Lu 2013, Biochim Biophys Acta | Liver Health & Detox, Alcohol Liver Reset |
 | Gut | "Same meal. Different day. Different stomach." | The gut lining is one cell thick and renews every few days; sleep, stress and food shape it | Peterson & Artis 2014, Nat Rev Immunol | Overall Gut Health programme |
+
+## Core message for every pillar (user, 2 Dec 2026)
+- Serums, coffee and quick fixes are **temporary boosts**. The pillars deal with **chronic deficiencies, stubborn issues and lifestyle problems**. Every ad must land this contrast: quick lift vs. lasting fix from the inside.
+- **Banned visual/hook:** "3 coffees at 4 p.m." / coffee-cup pile. Discarded earlier; never reuse.

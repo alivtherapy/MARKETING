@@ -22,12 +22,12 @@ Show the *evidence of a life*: props, time of day, place, a handwritten note. Th
 
 ## 2. Energy & Fatigue — "The Running-on-Empty Professional"
 - **Who:** 35–55, senior manager, founder, doctor or banker; frequent traveller. Also 55–65 adults wanting their old stamina back.
-- **Life:** 3 coffees by 4 p.m., 2 p.m. slump, weekend spent recovering. Tried vitamins from the chemist, sleep apps, a holiday. Bloodwork "normal".
+- **Life:** Afternoon slump, weekend spent recovering. Tried vitamins from the chemist, sleep apps, a holiday. Bloodwork "normal".
 - **Feels:** "I'm not ill, I'm just not myself."
 - **Wants:** Steady energy through the day, a clear head in the evening meeting.
 - **ALIV fit:** Myers' Cocktail (first-timers), Fatigue Fighter (busy/travel/post-illness), NAD+ Vitality (40+, brain fog), Energy Restoration protocol.
-- **Visual, no person:** Desk with 3 empty coffee cups and a 4 p.m. calendar block / boarding pass + laptop at 11 p.m. / a phone-free alarm clock at 6:30 a.m. with a snooze note.
-- **Hook:** "Third coffee. It's only 3 p.m."
+- **Visual, no person:** boarding pass + laptop at 11 p.m. / a phone-free alarm clock at 6:30 a.m. with a snooze note.
+- **Hook:** TBD (coffee hook banned)
 
 ## 3. Skin — two personas (split by service)
 **3a. "The Event-Ready Glow" (Glow On The Go, De-Tan)**
