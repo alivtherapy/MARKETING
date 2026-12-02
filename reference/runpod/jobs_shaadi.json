@@ -1,0 +1,252 @@
+[
+ {
+  "name": "pillar",
+  "prompt": "a single tall carved sandstone palace pillar with a lotus capital and floral inlay motifs along its shaft, straight front view, full height, Indian Pichwai and Rajasthani miniature painting, opaque gouache on handmade paper, very fine detailed brushwork, delicate gold leaf accents, flat decorative style, rich but soft palette, single isolated element centred on a plain flat pure white background, no text, no border, no frame, no shadow",
+  "w": 512,
+  "h": 1536,
+  "seeds": [
+   7,
+   21
+  ]
+ },
+ {
+  "name": "corner",
+  "prompt": "a lush cluster of banana leaves and neem leaves with small white jasmine flowers, spreading from the top left corner, Indian Pichwai and Rajasthani miniature painting, opaque gouache on handmade paper, very fine detailed brushwork, delicate gold leaf accents, flat decorative style, rich but soft palette, single isolated element centred on a plain flat pure white background, no text, no border, no frame, no shadow",
+  "w": 1024,
+  "h": 768,
+  "seeds": [
+   7,
+   21
+  ]
+ },
+ {
+  "name": "peacock",
+  "prompt": "a standing Indian peacock with a long flowing jewelled tail, side view facing right, Indian Pichwai and Rajasthani miniature painting, opaque gouache on handmade paper, very fine detailed brushwork, delicate gold leaf accents, flat decorative style, rich but soft palette, single isolated element centred on a plain flat pure white background, no text, no border, no frame, no shadow",
+  "w": 1024,
+  "h": 768,
+  "seeds": [
+   7,
+   21
+  ]
+ },
+ {
+  "name": "parrot",
+  "prompt": "a pink and green rose-ringed parakeet perched on a short twig, side view, Indian Pichwai and Rajasthani miniature painting, opaque gouache on handmade paper, very fine detailed brushwork, delicate gold leaf accents, flat decorative style, rich but soft palette, single isolated element centred on a plain flat pure white background, no text, no border, no frame, no shadow",
+  "w": 768,
+  "h": 768,
+  "seeds": [
+   7,
+   21
+  ]
+ },
+ {
+  "name": "redbird",
+  "prompt": "a small crimson red bird flying, wings spread, side view, Indian Pichwai and Rajasthani miniature painting, opaque gouache on handmade paper, very fine detailed brushwork, delicate gold leaf accents, flat decorative style, rich but soft palette, single isolated element centred on a plain flat pure white background, no text, no border, no frame, no shadow",
+  "w": 768,
+  "h": 512,
+  "seeds": [
+   7,
+   21
+  ]
+ },
+ {
+  "name": "tree",
+  "prompt": "a rounded mango tree with strings of white mogra jasmine garlands and small red roses hanging from its branches, Indian Pichwai and Rajasthani miniature painting, opaque gouache on handmade paper, very fine detailed brushwork, delicate gold leaf accents, flat decorative style, rich but soft palette, single isolated element centred on a plain flat pure white background, no text, no border, no frame, no shadow",
+  "w": 768,
+  "h": 1024,
+  "seeds": [
+   7,
+   21
+  ]
+ },
+ {
+  "name": "shrub",
+  "prompt": "a flowering garden shrub with clusters of dark crimson blossoms and green leaves, Indian Pichwai and Rajasthani miniature painting, opaque gouache on handmade paper, very fine detailed brushwork, delicate gold leaf accents, flat decorative style, rich but soft palette, single isolated element centred on a plain flat pure white background, no text, no border, no frame, no shadow",
+  "w": 768,
+  "h": 768,
+  "seeds": [
+   7,
+   21
+  ]
+ },
+ {
+  "name": "flowerbed",
+  "prompt": "a long horizontal garden border of lush plants, pink roses, white flowers and green leaves, front view, Indian Pichwai and Rajasthani miniature painting, opaque gouache on handmade paper, very fine detailed brushwork, delicate gold leaf accents, flat decorative style, rich but soft palette, single isolated element centred on a plain flat pure white background, no text, no border, no frame, no shadow",
+  "w": 1536,
+  "h": 512,
+  "seeds": [
+   7,
+   21
+  ]
+ },
+ {
+  "name": "jaali",
+  "prompt": "a long carved white marble jaali lattice railing, straight front view, horizontal, Indian Pichwai and Rajasthani miniature painting, opaque gouache on handmade paper, very fine detailed brushwork, delicate gold leaf accents, flat decorative style, rich but soft palette, single isolated element centred on a plain flat pure white background, no text, no border, no frame, no shadow",
+  "w": 1536,
+  "h": 384,
+  "seeds": [
+   7,
+   21
+  ]
+ },
+ {
+  "name": "hills",
+  "prompt": "soft misty layered hills landscape panorama in pale sage green and blue, gentle watercolour mist, cream sky, Indian Pichwai and Rajasthani miniature painting, opaque gouache on handmade paper, very fine detailed brushwork, flat decorative style, no text, no border, no frame",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   7,
+   21
+  ]
+ },
+ {
+  "name": "lantern_gold",
+  "prompt": "a single ornate hanging Rajasthani brass lantern with golden yellow glass panels glowing warmly, front view, with its hanging chain, Indian Pichwai and Rajasthani miniature painting, opaque gouache on handmade paper, very fine detailed brushwork, delicate gold leaf accents, flat decorative style, rich but soft palette, single isolated element centred on a plain flat pure white background, no text, no border, no frame, no shadow",
+  "w": 512,
+  "h": 768,
+  "seeds": [
+   7,
+   21
+  ]
+ },
+ {
+  "name": "lantern_orange",
+  "prompt": "a single ornate hanging Rajasthani brass lantern with orange glass panels glowing warmly, front view, with its hanging chain, Indian Pichwai and Rajasthani miniature painting, opaque gouache on handmade paper, very fine detailed brushwork, delicate gold leaf accents, flat decorative style, rich but soft palette, single isolated element centred on a plain flat pure white background, no text, no border, no frame, no shadow",
+  "w": 512,
+  "h": 768,
+  "seeds": [
+   7,
+   21
+  ]
+ },
+ {
+  "name": "lantern_green",
+  "prompt": "a single ornate hanging Rajasthani brass lantern with emerald green glass panels glowing warmly, front view, with its hanging chain, Indian Pichwai and Rajasthani miniature painting, opaque gouache on handmade paper, very fine detailed brushwork, delicate gold leaf accents, flat decorative style, rich but soft palette, single isolated element centred on a plain flat pure white background, no text, no border, no frame, no shadow",
+  "w": 512,
+  "h": 768,
+  "seeds": [
+   7,
+   21
+  ]
+ },
+ {
+  "name": "lantern_pink",
+  "prompt": "a single ornate hanging Rajasthani brass lantern with rose pink glass panels glowing warmly, front view, with its hanging chain, Indian Pichwai and Rajasthani miniature painting, opaque gouache on handmade paper, very fine detailed brushwork, delicate gold leaf accents, flat decorative style, rich but soft palette, single isolated element centred on a plain flat pure white background, no text, no border, no frame, no shadow",
+  "w": 512,
+  "h": 768,
+  "seeds": [
+   7,
+   21
+  ]
+ },
+ {
+  "name": "jharokha",
+  "prompt": "an ornate carved sandstone jharokha palace window with a cusped arch, straight front view, the opening shows a deep indigo dusk sky with small stars, Indian Pichwai and Rajasthani miniature painting, opaque gouache on handmade paper, very fine detailed brushwork, delicate gold leaf accents, flat decorative style, rich but soft palette, single isolated element centred on a plain flat pure white background, no text, no border, no frame, no shadow",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   7,
+   21
+  ]
+ },
+ {
+  "name": "toran",
+  "prompt": "a festive hanging toran of orange and yellow marigold flower strings and green mango leaves, long horizontal garland, Indian Pichwai and Rajasthani miniature painting, opaque gouache on handmade paper, very fine detailed brushwork, delicate gold leaf accents, flat decorative style, rich but soft palette, single isolated element centred on a plain flat pure white background, no text, no border, no frame, no shadow",
+  "w": 1536,
+  "h": 512,
+  "seeds": [
+   7,
+   21
+  ]
+ },
+ {
+  "name": "diya",
+  "prompt": "a single lit clay diya oil lamp with a small bright flame, Indian Pichwai and Rajasthani miniature painting, opaque gouache on handmade paper, very fine detailed brushwork, delicate gold leaf accents, flat decorative style, rich but soft palette, single isolated element centred on a plain flat pure white background, no text, no border, no frame, no shadow",
+  "w": 512,
+  "h": 512,
+  "seeds": [
+   7,
+   21
+  ]
+ },
+ {
+  "name": "urli",
+  "prompt": "a brass urli bowl filled with floating marigold and rose petals, Indian Pichwai and Rajasthani miniature painting, opaque gouache on handmade paper, very fine detailed brushwork, delicate gold leaf accents, flat decorative style, rich but soft palette, single isolated element centred on a plain flat pure white background, no text, no border, no frame, no shadow",
+  "w": 768,
+  "h": 512,
+  "seeds": [
+   7,
+   21
+  ]
+ },
+ {
+  "name": "dhol",
+  "prompt": "a traditional Indian dhol drum decorated in red and gold with ropes, side view, Indian Pichwai and Rajasthani miniature painting, opaque gouache on handmade paper, very fine detailed brushwork, delicate gold leaf accents, flat decorative style, rich but soft palette, single isolated element centred on a plain flat pure white background, no text, no border, no frame, no shadow",
+  "w": 768,
+  "h": 512,
+  "seeds": [
+   7,
+   21
+  ]
+ },
+ {
+  "name": "havan",
+  "prompt": "a sacred Hindu wedding fire, copper havan kund fire altar with bright orange flames, front view, Indian Pichwai and Rajasthani miniature painting, opaque gouache on handmade paper, very fine detailed brushwork, delicate gold leaf accents, flat decorative style, rich but soft palette, single isolated element centred on a plain flat pure white background, no text, no border, no frame, no shadow",
+  "w": 768,
+  "h": 768,
+  "seeds": [
+   7,
+   21
+  ]
+ },
+ {
+  "name": "jhula",
+  "prompt": "a carved wooden swing jhula hanging from ropes wrapped with marigold garlands, Indian Pichwai and Rajasthani miniature painting, opaque gouache on handmade paper, very fine detailed brushwork, delicate gold leaf accents, flat decorative style, rich but soft palette, single isolated element centred on a plain flat pure white background, no text, no border, no frame, no shadow",
+  "w": 768,
+  "h": 1024,
+  "seeds": [
+   7,
+   21
+  ]
+ },
+ {
+  "name": "chhatri",
+  "prompt": "a small sandstone chhatri pavilion with a dome and four slender pillars, Indian Pichwai and Rajasthani miniature painting, opaque gouache on handmade paper, very fine detailed brushwork, delicate gold leaf accents, flat decorative style, rich but soft palette, single isolated element centred on a plain flat pure white background, no text, no border, no frame, no shadow",
+  "w": 768,
+  "h": 768,
+  "seeds": [
+   7,
+   21
+  ]
+ },
+ {
+  "name": "kalash",
+  "prompt": "a decorated golden kalash pot with a coconut and mango leaves on top, Indian Pichwai and Rajasthani miniature painting, opaque gouache on handmade paper, very fine detailed brushwork, delicate gold leaf accents, flat decorative style, rich but soft palette, single isolated element centred on a plain flat pure white background, no text, no border, no frame, no shadow",
+  "w": 512,
+  "h": 512,
+  "seeds": [
+   7,
+   21
+  ]
+ },
+ {
+  "name": "tulsi",
+  "prompt": "a tulsi plant growing in a decorated clay vrindavan planter, Indian Pichwai and Rajasthani miniature painting, opaque gouache on handmade paper, very fine detailed brushwork, delicate gold leaf accents, flat decorative style, rich but soft palette, single isolated element centred on a plain flat pure white background, no text, no border, no frame, no shadow",
+  "w": 512,
+  "h": 768,
+  "seeds": [
+   7,
+   21
+  ]
+ },
+ {
+  "name": "palace",
+  "prompt": "a Rajasthani palace with domes and chhatris at night under a deep teal sky, dark silhouette with glowing warm windows, wide view, Indian Pichwai and Rajasthani miniature painting, opaque gouache on handmade paper, very fine detailed brushwork, flat decorative style, no text, no border, no frame",
+  "w": 1536,
+  "h": 640,
+  "seeds": [
+   7,
+   21
+  ]
+ }
+]

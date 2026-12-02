@@ -38,7 +38,7 @@ def corner(flip):
         g.append(L(x, y, rf(-60, 150), rf(1.4, 2.6), random.choice(G)))
     for _ in range(7): g.append(jasmine(rf(20, 120), rf(10, 65)))
     t = ' transform="translate(200 0) scale(-1 1)"' if flip else ''
-    return f'<svg viewBox="0 0 200 150" class="corner {"r" if flip else "l"}" aria-hidden="true"><g{t}>{"".join(g)}</g></svg>'
+    return f'<svg viewBox="0 0 200 150" class="corner {"r" if flip else "l"}" aria-hidden="true"><g class="cg"><g{t}>{"".join(g)}</g></g></svg>'
 
 def garland(x, y0, y1, white=True):
     s = f'<line x1="{x}" y1="{y0}" x2="{x}" y2="{y1}" stroke="#7A5A2E" stroke-width=".6"/>'
@@ -91,15 +91,15 @@ PEACOCK = '''<g class="peacock"><path d="M272 210C238 218 204 236 160 258C200 26
 <circle cx="308" cy="160" r="1.3" fill="#1E4FA3"/><circle cx="313" cy="158.5" r="1.3" fill="#1E4FA3"/><circle cx="318" cy="160" r="1.3" fill="#1E4FA3"/></g>'''
 
 GARDEN = f'''<svg class="art bot garden" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-<g filter="url(#wc)"><path d="M-10 230C40 175 90 150 140 185C185 120 250 115 300 168C340 145 380 150 410 175L410 262L-10 262Z" fill="#CFE0D6" opacity=".85"/>
+<g class="dz" style="--d:-.6"><g filter="url(#wc)"><path d="M-10 230C40 175 90 150 140 185C185 120 250 115 300 168C340 145 380 150 410 175L410 262L-10 262Z" fill="#CFE0D6" opacity=".85"/>
 <path d="M-10 245C50 205 110 196 170 220C230 178 300 185 410 215L410 262L-10 262Z" fill="#AFCDBC" opacity=".8"/></g>
 <ellipse class="mist" cx="200" cy="212" rx="150" ry="16" fill="#fff" opacity=".55" filter="url(#wc)"/>
-<rect x="-10" y="232" width="420" height="38" fill="url(#jl)"/><rect x="-10" y="228" width="420" height="5" fill="#E3D8BE"/>
+</g><g class="dz" style="--d:.2"><rect x="-10" y="232" width="420" height="38" fill="url(#jl)"/><rect x="-10" y="228" width="420" height="5" fill="#E3D8BE"/>
 <path d="M60 300C62 260 58 230 66 200M66 230C74 220 80 214 86 200" stroke="#6B4A2B" stroke-width="5" fill="none" stroke-linecap="round"/>
 <g>{canopy(70, 168, 58, 120)}</g>{''.join(garland(x, 140, y) for x, y in [(44, 214), (64, 226), (84, 220), (104, 206)])}
 <g transform="translate(84 112)"><path d="M0 0C-4 10-6 24-14 40L-8 40C-2 28 4 14 6 2Z" fill="#B04C8C"/><ellipse cx="2" cy="2" rx="6" ry="9" fill="#C9659F"/><circle cx="4" cy="-6" r="4.6" fill="#E08A4A"/><path d="M8-7l4 2-4 2z" fill="#3A2A1A"/></g>
-<g>{shrub(345, 272)}</g>{PEACOCK}
-<g>{leafbed(400, 276, 298, 30)}{rose(118,286)}{rose(134,290,.8)}{rose(222,288,.9)}{rose(250,292)}</g></svg>'''
+<g>{shrub(345, 272)}</g>{PEACOCK}</g>
+<g class="dz" style="--d:1">{leafbed(400, 276, 298, 30)}{rose(118,286)}{rose(134,290,.8)}{rose(222,288,.9)}{rose(250,292)}</g></svg>'''
 
 def base(h=80, roses=True, extra=''):
     return (f'<svg class="art bot base" viewBox="0 0 400 {h}" preserveAspectRatio="xMidYMax slice" aria-hidden="true">'
@@ -183,6 +183,7 @@ FIREWORKS = '<div class="fws" aria-hidden="true">' + burst(22, 30, '#FFD27A', 0)
 CHHATRI = base(150, True, '''<g transform="translate(200 98)"><path d="M-44 0H44" stroke="#C9A15A" stroke-width="4"/><rect x="-38" y="-40" width="6" height="40" fill="#E3C99A"/><rect x="32" y="-40" width="6" height="40" fill="#E3C99A"/>
 <rect x="-3" y="-40" width="6" height="40" fill="#E3C99A"/><path d="M-48-40H48L40-48H-40Z" fill="#D9C08E"/><path d="M-36-48Q0-96 36-48Z" fill="#EAD8AE" stroke="#C9A15A"/><path d="M0-84V-96" stroke="#B8892E" stroke-width="2"/><circle cy="-98" r="3" fill="#B8892E"/></g>''')
 
+FLY = '''<div class="flyer" aria-hidden="true"><span><svg viewBox="0 0 40 24"><path d="M6 14C12 8 24 8 30 11C33 9 36 9 38 11L34 12.5C32 16 24 19 14 17L2 19Z" fill="#C2185B"/><path class="wing" d="M18 12C16 2 22-2 28 0C24 4 22 8 22 13Z" fill="#E0406E"/></svg></span></div>'''
 FAN_DOC = lambda n, r: f'<div class="doc"><i></i><div><b>{n}</b>{r}</div></div>'
 
 def widen(svg, kind, W=1200):
@@ -235,11 +236,11 @@ main{position:relative;max-width:760px;margin:0 auto;background:var(--paper);
  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .25 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
 /* persistent palace frame: pillars + jasmine corners */
 .frame{position:fixed;top:0;bottom:0;left:50%;width:min(100vw,760px);transform:translateX(-50%);pointer-events:none;z-index:20}
-.pillar{position:absolute;top:0;bottom:0;width:var(--pw);background:
- url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='56' viewBox='0 0 40 56'%3E%3Cg fill='%23C9A15A'%3E%3Cpath d='M20 10c-4 6-4 12 0 16 4-4 4-10 0-16z'/%3E%3Cpath d='M20 26c-6-1-10 2-12 6 5 1 9-1 12-6zM20 26c6-1 10 2 12 6-5 1-9-1-12-6z'/%3E%3Ccircle cx='20' cy='38' r='2'/%3E%3C/g%3E%3C/svg%3E") center 40px/46% auto repeat-y,
+.pillar{position:absolute;top:0;bottom:0;width:var(--pw);overflow:hidden;background:
  linear-gradient(90deg,#D9C08E 0 6%,#F3E6C6 6% 14%,#EAD8AE 14% 18%,#F6ECD2 18% 82%,#EAD8AE 82% 86%,#F3E6C6 86% 94%,#D9C08E 94%);
  box-shadow:inset 0 0 0 1px #CDB27C,0 0 18px rgba(60,30,10,.12);transition:transform .9s var(--ease)}
 .pillar.l{left:0}.pillar.r{right:0}
+.pillar:after{content:"";position:absolute;left:0;right:0;top:-60px;bottom:-60px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='56' viewBox='0 0 40 56'%3E%3Cg fill='%23C9A15A'%3E%3Cpath d='M20 10c-4 6-4 12 0 16 4-4 4-10 0-16z'/%3E%3Cpath d='M20 26c-6-1-10 2-12 6 5 1 9-1 12-6zM20 26c6-1 10 2 12 6-5 1-9-1-12-6z'/%3E%3Ccircle cx='20' cy='38' r='2'/%3E%3C/g%3E%3C/svg%3E") center 0/46% auto repeat-y;transform:translate3d(0,var(--sy,0px),0);will-change:transform}
 .corner{position:absolute;top:-6px;width:min(38vw,250px);transition:transform 1s var(--ease) .1s,opacity .8s .1s}
 .corner.l{left:-14px}.corner.r{right:-14px}
 .frame.thin .pillar.l{transform:translateX(-60%)}.frame.thin .pillar.r{transform:translateX(60%)}.frame.thin .corner{transform:translateY(-28%) scale(.86)}
@@ -413,6 +414,30 @@ input:focus,select:focus{outline:none;border-bottom-color:#7A1426}
 .wa{display:flex;align-items:center;justify-content:center;min-height:44px;font-family:var(--display);font-size:.84rem;color:#7A1426;text-decoration:none}
 .venue{font-size:12px;color:#8A5A2E}
 .s-rsvp .disc{text-align:center;margin-top:10px}
+/* depth + motion: layers move at different speeds while a scene scrolls (--p = scene top / viewport, set by JS) */
+@property --in{syntax:'<length>';inherits:false;initial-value:0px}
+.scene .art.bot{--in:48px;transform:translate3d(calc(var(--mx,0)*12px),calc(var(--p,0)*70px + var(--in)),0);transition:--in 1.2s var(--ease) .05s}
+.scene .art.top{--in:-34px;transform:translate3d(calc(var(--mx,0)*-8px),calc(var(--p,0)*-44px + var(--in)),0);transition:--in 1.1s var(--ease)}
+.scene.on .art{--in:0px}
+.scene>.in{transform:translate3d(calc(var(--mx,0)*-4px),calc(var(--p,0)*-30px),0)}
+.petals,.flies,.stars,.fws{transform:translate3d(0,calc(var(--p,0)*110px),0)}
+.dz{transform:translate3d(calc(var(--mx,0)*var(--d)*6px),calc(var(--p,0)*var(--d)*26px),0)}
+.cg{transform-box:view-box;transform-origin:0 0;animation:sway2 6s ease-in-out infinite alternate}.corner.r .cg{animation-delay:-3s}
+@keyframes sway2{from{transform:rotate(-1.6deg)}to{transform:rotate(1.4deg)}}
+.flyer{position:absolute;left:0;top:26%;z-index:2;pointer-events:none;animation:cross 16s linear infinite 2.5s;opacity:0}
+.flyer span{display:block;width:26px;animation:bob2 1.3s ease-in-out infinite alternate}
+.flyer .wing{transform-origin:20px 11px;animation:flap .2s ease-in-out infinite alternate}
+@keyframes cross{0%{transform:translateX(-12vw);opacity:1}45%{transform:translateX(115vw);opacity:1}46%,100%{transform:translateX(115vw);opacity:0}}
+@keyframes bob2{to{transform:translateY(-14px)}}
+.s-family .flyer{top:30%;animation-delay:1s}
+.rays{position:absolute;left:50%;top:-55vmax;width:130vmax;height:130vmax;margin-left:-65vmax;z-index:0;pointer-events:none;opacity:.55;
+ background:repeating-conic-gradient(from 0deg,rgba(255,236,170,.55) 0 5deg,transparent 5deg 15deg);
+ -webkit-mask-image:radial-gradient(closest-side,#000 20%,transparent 72%);mask-image:radial-gradient(closest-side,#000 20%,transparent 72%);animation:spin 80s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.stars{position:absolute;inset:0 0 30% 0;z-index:0;pointer-events:none}
+.stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:#FFF6D8;animation:tw 2.2s ease-in-out infinite alternate}
+.no-js .art{--in:0px}
+@media (prefers-reduced-motion:reduce){.scene .art{--in:0px}}
 /* fit: small phones */
 @media (max-height:720px){:root{--top:calc(env(safe-area-inset-top) + 90px)}
  h1,h2{font-size:clamp(1.4rem,6vw,2.1rem)}.help div{padding:8px 12px}.help p{font-size:.82rem}.press,.venue,.for{display:none}
@@ -464,7 +489,7 @@ SCENES = ''.join([
 <span class="chap line">You're invited</span>
 <h1 class="line">Months of planning. A week of functions. <em>Every photo, every night.</em></h1>
 <p class="cap line">Haldi in the morning, sangeet till 2 am, the pheras the next day. The wedding asks a lot of you, and it starts weeks before.</p>
-<div class="line"><span class="count"><b id="wk">&mdash;</b><span id="wkTxt">weeks to go. Tell us the date ahead.</span></span></div>''', widen(GARDEN, 'garden'), frame='full'),
+<div class="line"><span class="count"><b id="wk">&mdash;</b><span id="wkTxt">weeks to go. Tell us the date ahead.</span></span></div>''', FLY + widen(GARDEN, 'garden'), frame='full'),
  scene('s-pick', 'plan', 'Lanterns', f'''<span class="chap line">Light your lanterns</span>
 <h2 class="line">What do you want for <em>the big week?</em></h2>
 <p class="cap line">Tap as many as you like. Your plan builds around all of them.</p>
@@ -484,7 +509,7 @@ SCENES = ''.join([
 <div class="help line"><div><b>Check</b><p>Iron, B12 and vitamin D, which show up in skin and hair.</p></div>
 <div><b>Basics</b><p>Sleep before midnight, 3 litres of water, protein at every meal.</p></div>
 <div><b>[Glow drip name]</b><p>[Ingredients to confirm]. Your doctor decides if it fits.</p><span class="tier">Evidence label to add</span></div></div>''',
-  toran(dense=True, cls='ph') + toran(1200, dense=True, cls='wd') + '<div class="petals" data-kind="marigold"></div>' + widen(URLIS, 'base'), ' data-goal="glow"'),
+  '<div class="rays" aria-hidden="true"></div>' + toran(dense=True, cls='ph') + toran(1200, dense=True, cls='wd') + '<div class="petals" data-kind="marigold"></div>' + widen(URLIS, 'base'), ' data-goal="glow"'),
  scene('s-mehendi dark', 'mehendi', 'Mehendi', '''<span class="chap line">Mehendi &middot; Energy</span>
 <h2 class="line">Hours of sitting. <em>Then the sangeet.</em></h2>
 <p class="cap line">Late nights back to back drain you fast. We look for what's running low, then plan around the functions.</p>
@@ -508,12 +533,12 @@ SCENES = ''.join([
 <h2 class="line">Safe first. <em>Bring the whole family.</em></h2>
 <p class="cap line">Weddings are a family affair, and so is getting ready for one.</p>
 <div class="help line"><div><b>Nothing new in the last week</b><p>We finish 5 to 7 days before the first function, so there are no surprises.</p></div>
-<div><b>Booking for a group?</b><p>Bride, groom, parents, the bridal party. [Group or bridal package to confirm]</p></div></div>''', widen(JHULA, 'base')),
+<div><b>Booking for a group?</b><p>Bride, groom, parents, the bridal party. [Group or bridal package to confirm]</p></div></div>''', FLY + widen(JHULA, 'base')),
  scene('s-reception dark', 'aliv', 'Reception', '''<span class="chap line">Reception &middot; Who's looking after you</span>
 <h2 class="line">Doctors first. <em>Then the drips.</em></h2>
 <p class="cap line">ALIV Regenerative Wellness: super-specialised doctors, ICU-trained nurses, clinics in Pune and Mumbai.</p>
 <div class="docs line">''' + ''.join(FAN_DOC(n, r) for n, r in [('Dr. Sunita Tandulwadkar', 'Medical Director &amp; Founder'), ('Dr. Rajesh Tandulwadkar', 'Medical Director'), ('Rishi Tandulwadkar', 'Founder &amp; CEO'), ('Dr. Samta Singhania', 'ObGyn'), ('[Skin lead]', '[To confirm]'), ('Dr. Labhdy Nirmal', 'Thyroid')]) + '''</div>
-<div class="press line"><span>As featured in</span><span>Femina</span><span>Mid-day</span><span>Pune Times</span><span>Pune Mirror</span><span>Sakal</span></div>''', FIREWORKS + widen(PALACE, 'palace')),
+<div class="press line"><span>As featured in</span><span>Femina</span><span>Mid-day</span><span>Pune Times</span><span>Pune Mirror</span><span>Sakal</span></div>''', '<div class="stars" aria-hidden="true"></div>' + FIREWORKS + widen(PALACE, 'palace')),
  scene('s-faq', 'faq', 'Questions', f'''<span class="chap line">Before you RSVP</span>
 <h2 class="line">The questions <em>every couple asks.</em></h2>
 <div class="faq line"><details><summary>How early should I start?</summary><p>Two to three months gives the most room. Glow and energy can still help with less, and real weight change needs the most time.</p></details>
@@ -550,14 +575,18 @@ JS = r'''
  function onScroll(){var vh=innerHeight,cur=0;scenes.forEach(function(s,i){var r=s.getBoundingClientRect(),p=Math.min(1,Math.max(0,(vh-r.top)/vh));
   ticks[i].style.setProperty('--p',p.toFixed(3));if(r.top<vh*.6)cur=i});
   var c=scenes[cur];lbl.textContent=(cur+1)+' / '+scenes.length+' · '+c.dataset.chap;
+  if(!RM){scenes.forEach(function(s){var r=s.getBoundingClientRect();if(r.bottom>-vh*.2&&r.top<vh*1.2)s.style.setProperty('--p',(r.top/vh).toFixed(3))});frame.style.setProperty('--sy',(-(scrollY*.22)%56).toFixed(1)+'px')}
   frame.classList.toggle('thin',c.dataset.frame==='thin');document.body.classList.toggle('on-dark',c.classList.contains('dark'))}
- addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+ var tick=0;addEventListener('scroll',function(){if(!tick){tick=1;requestAnimationFrame(function(){tick=0;onScroll()})}},{passive:true});
+ if(!RM&&matchMedia('(hover:hover) and (pointer:fine)').matches){var pm=0;addEventListener('pointermove',function(e){if(pm)return;pm=1;requestAnimationFrame(function(){pm=0;document.documentElement.style.setProperty('--mx',((e.clientX/innerWidth)*2-1).toFixed(3))})},{passive:true})}
+addEventListener('resize',onScroll);onScroll();
  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');track('scene_view',{scene:e.target.dataset.chap});io.unobserve(e.target)}})},{threshold:.25});
  var vis=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('vis',e.isIntersecting)})});
  all.forEach(function(s){io.observe(s);vis.observe(s)});
  /* petals (haldi marigold) + confetti (sangeet) + fireflies (mehendi) */
  if(!RM){$$('.petals').forEach(function(p){var conf=p.dataset.kind==='confetti',cols=conf?['#FFD36B','#FF6FA0','#9FE3D6','#B9A2FF']:['#F3A83B','#F07A2B','#F9C74F'];
-  for(var i=0;i<(conf?22:16);i++){var e=document.createElement('i');e.style.left=(Math.random()*100)+'%';e.style.animationDuration=(6+Math.random()*7)+'s';e.style.animationDelay=(-Math.random()*12)+'s';e.style.background=cols[i%cols.length];if(conf){e.style.width='6px';e.style.height='10px';e.style.borderRadius='2px'}p.appendChild(e)}});
+  for(var i=0;i<(conf?22:16);i++){var e=document.createElement('i');e.style.left=(Math.random()*100)+'%';e.style.animationDuration=(6+Math.random()*7)+'s';e.style.animationDelay=(-Math.random()*12)+'s';e.style.background=cols[i%cols.length];e.style.scale=String([.7,1,1,1.7][i%4]);if(conf){e.style.width='6px';e.style.height='10px';e.style.borderRadius='2px'}p.appendChild(e)}});
+  $$('.stars').forEach(function(f){for(var i=0;i<40;i++){var e=document.createElement('i');e.style.left=(Math.random()*100)+'%';e.style.top=(Math.random()*100)+'%';e.style.animationDelay=(-Math.random()*3)+'s';e.style.opacity=(.3+Math.random()*.7).toFixed(2);f.appendChild(e)}});
   $$('.flies').forEach(function(f){for(var i=0;i<14;i++){var e=document.createElement('i');e.style.left=(8+Math.random()*84)+'%';e.style.top=(10+Math.random()*80)+'%';e.style.animationDelay=(-Math.random()*6)+'s';e.style.animationDuration=(4+Math.random()*4)+'s';f.appendChild(e)}})}
  /* goals = lanterns */
  var goalBtns=$$('.goal'),parrot=$('#parrot');

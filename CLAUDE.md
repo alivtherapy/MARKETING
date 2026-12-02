@@ -177,6 +177,15 @@
   wide art variants (widen(): .ph phone / .wd desktop SVGs), cards in 3 columns, steps 2 columns. 362 KB HTML / 48 KB gzip. Placeholder art;
   Rish wants MORE DETAIL like the reference (Dec 1) -> needs illustrated layers (AI or illustrator), not more hand SVG.
 
+- v0.5 depth + motion (Dec 1-2, Rish chose 'more depth and motion', NOT a 3D engine: 'it's a landing page'): per-scene --p
+  (scene top / viewport, set on scroll via rAF) drives layer parallax (bottom art 70px, top art -44px, content -30px, particles
+  110px; garden split into .dz depth groups hills/mid/front), art rises in on arrival (@property --in), pillar motif scrolls
+  (--sy), jasmine corners sway, red bird flies across invite + family, haldi sun rays, reception stars, petals at 4 depths,
+  desktop pointer parallax (--mx). All off under reduced motion.
+- RunPod Shaadi art (Dec 1): pod x59ln97mfnazyj (RTX 4090, $0.89/hr, US-TX-3, volume btkpvph4z8) generated 25 elements x 2
+  seeds (jobs: reference/runpod/jobs_shaadi.json, Pichwai miniature style, white bg) to /workspace/runpod-slim/ComfyUI/output/shaadi/
+  + rembg venv at /workspace/shaadi/venv. MISTAKE: pod was left RUNNING idle ~17 h after a session restart (~$15). STOPPED Dec 2.
+  RULE: every pod job must end with a self-stop inside the pod (runpodctl stop pod $RUNPOD_POD_ID) + a send_later check-in.
 - 3D FILM v0.1 (Dec 1, Rish: 'three.js + react + vite, 3d motion graphic video'): apps/shaadi-film (Vite 8 + React 19 + R3F 9
   + drei + postprocessing Bloom/Vignette). 9 scenes x 4.6 s = 41.4 s, 9:16: invite (bird lands by kalash) -> lanterns light up
   (Glow/Energy/Weight chips) -> haldi -> mehendi -> sangeet -> saat phere (7 diya dots light) -> family -> reception (logo,
