@@ -31,6 +31,9 @@ DEFS = '''<svg width="0" height="0" style="position:absolute" aria-hidden="true"
 <linearGradient id="brass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9C26A"/><stop offset="1" stop-color="#A87A2A"/></linearGradient>
 </defs></svg>'''
 
+HP = '<pattern id="hp" width="30" height="41" patternUnits="userSpaceOnUse">' + ''.join(L(x, 40, a, 1.5, c) for x, a, c in [(-2,-118,G[1]),(1,-62,G[2]),(4,-92,G[3]),(8,-118,G[0]),(11,-62,G[2]),(14,-92,G[1]),(18,-118,G[1]),(21,-62,G[3]),(24,-92,G[2]),(28,-118,G[0])]) + '</pattern>'
+DEFS = DEFS.replace('</defs></svg>', HP + '</defs></svg>')
+
 def corner(flip):
     g = []
     for _ in range(40):
@@ -101,10 +104,16 @@ GARDEN = f'''<svg class="art bot garden" viewBox="0 0 400 300" preserveAspectRat
 <g>{shrub(345, 272)}</g>{PEACOCK}</g>
 <g class="dz" style="--d:1">{leafbed(400, 276, 298, 30)}{rose(118,286)}{rose(134,290,.8)}{rose(222,288,.9)}{rose(250,292)}</g></svg>'''
 
+def hedge(w, yb, roses=True):
+    """Neat clipped hedge: a repeating leaf pattern (#hp in DEFS) along the ground line, roses at a steady rhythm."""
+    s = f'<g transform="translate(0 {yb-40})"><rect width="{w}" height="41" fill="url(#hp)"/></g>'
+    if roses: s += ''.join(rose(x, yb - 15, .85) for x in range(30, w, 62))
+    return s
+
 def base(h=80, roses=True, extra=''):
     return (f'<svg class="art bot base" viewBox="0 0 400 {h}" preserveAspectRatio="xMidYMax slice" aria-hidden="true">'
             f'<rect y="{h-50}" width="400" height="50" fill="url(#jl)"/><rect y="{h-54}" width="400" height="5" fill="#E3D8BE"/>{extra}'
-            f'{leafbed(400, h-22, h-2, 30)}{rose(60,h-8) + rose(340,h-6) if roses else ""}</svg>')
+            f'{hedge(400, h-2, roses)}</svg>')
 
 KALASH = '''<svg class="kalash" viewBox="0 0 80 84" aria-hidden="true"><g fill="none" stroke="#B8892E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
 <path d="M40 18C26 10 18 14 12 22C22 20 30 22 38 26"/><path d="M40 18C54 10 62 14 68 22C58 20 50 22 42 26"/><path d="M40 16C34 6 36 0 40-2C44 0 46 6 40 16"/>
@@ -121,11 +130,12 @@ def lantern_svg(lit=False, col='#F2B640'):
 
 def goal_btn(i, key, label, sub, col):
     return (f'<button class="goal lan" type="button" data-goal="{key}" aria-pressed="false" style="--c:{col};--d:{[30,52,30][i]}px;animation-delay:-{i*.7}s">'
-            f'<span class="chain"></span><img class="lamp" src="img/art/lantern_{dict(glow="gold",energy="orange",weight="green")[key]}.webp" alt="" loading="lazy" decoding="async"><b>{label}</b><small>{sub}</small></button>')
+            f'<span class="chain"></span><img class="lamp" src="img/art/lantern_{dict(glow="gold",energy="orange",weight="green")[key]}.webp" alt="{label}" loading="lazy" decoding="async"></button>')
 
 JHAROKHA = '''<div class="jharokha"><div class="dusk"></div><img class="arch" src="img/art/jharokha.webp" alt="" loading="lazy" decoding="async">
 <div class="lans" role="group" aria-label="Goals">''' + goal_btn(0, 'glow', 'Glow', 'Skin that holds up', '#F2B640') + goal_btn(1, 'energy', 'Energy', 'For every function', '#F07A3A') + goal_btn(2, 'weight', 'Weight', 'Feel strong, fit right', '#5FB07A') + '''</div>
-<img class="parrot" id="parrot" src="img/art/parrot.webp" alt="" loading="lazy" decoding="async"></div>'''
+<img class="parrot" id="parrot" src="img/art/parrot.webp" alt="" loading="lazy" decoding="async"></div>
+<div class="labrow">''' + ''.join(f'<button class="goal gchip" type="button" data-goal="{k}" aria-pressed="false" style="--c:{c}"><b>{t}</b><small>{d}</small></button>' for k, t, d, c in [('glow','Glow','Skin that holds up','#F2B640'),('energy','Energy','For every function','#F07A3A'),('weight','Weight','Feel strong, fit right','#5FB07A')]) + '''</div>'''
 
 DIYAS = base(90, False, ''.join(f'<use href="#diya" x="{x}" y="{38}" class="d" style="animation-delay:{i*.25}s"/>' for i, x in enumerate([70, 135, 200, 265, 330])))
 
@@ -135,7 +145,7 @@ URLIS = base(100, False, ''.join(
     '<g transform="translate(200 50)"><ellipse rx="20" ry="5" fill="#C9973E"/><path d="M-20 0C-18 12 18 12 20 0Z" fill="url(#brass)"/><ellipse rx="17" ry="3.5" fill="#E8B23A"/></g>')
 
 NIGHT_LANTERNS = '<div class="art top hang" aria-hidden="true">' + ''.join(
-    f'<span style="--d:{d}px;animation-delay:-{i*.8}s;--c:{c}"><img src="img/art/lantern_{n}.webp" alt="" loading="lazy" decoding="async"></span>' for i, (d, c, n) in enumerate([(18, '#F07A3A', 'orange'), (40, '#F2B640', 'gold'), (24, '#E0406E', 'pink'), (46, '#F07A3A', 'orange'), (20, '#5FB07A', 'green')])) + '</div>'
+    f'<span style="--d:{d};animation-delay:-{i*.8}s;--c:{c}"><img src="img/art/lantern_{n}.webp" alt="" loading="lazy" decoding="async"></span>' for i, (d, c, n) in enumerate([('7svh', '#F07A3A', 'orange'), ('12svh', '#F2B640', 'gold'), ('9svh', '#E0406E', 'pink'), ('13svh', '#F07A3A', 'orange'), ('7.5svh', '#5FB07A', 'green')])) + '</div>'
 
 HENNA = ('<svg class="art bot henna" viewBox="0 0 400 70" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect y="14" width="400" height="56" fill="#1D3A2A"/>'
          '<path d="M0 14H400" stroke="#C9A15A" stroke-width="2"/><g fill="none" stroke="#C9A15A" stroke-width="1" opacity=".8">' +
@@ -185,8 +195,7 @@ def P(n, pos, d=0, cls='', lazy=True, img_cls=''):
     return f'<div class="dz {cls}" style="--d:{d};{pos}"><img class="{img_cls}" src="img/art/{n}.webp" alt=""{lz} decoding="async"></div>'
 def DECO(h, inner, extra=''):
     return f'<div class="art bot deco{extra}" style="height:{h}" aria-hidden="true">{inner}</div>'
-LEAVES = ('<svg class="leaves" viewBox="0 0 1200 40" preserveAspectRatio="xMidYMax slice" aria-hidden="true">' + leafbed(1200, 16, 38, 110) +
-          ''.join(rose(x, 36, .9) for x in range(40, 1200, 130)) + '</svg>')
+LEAVES = '<svg class="leaves" viewBox="0 0 1200 40" preserveAspectRatio="xMidYMax slice" aria-hidden="true">' + hedge(1200, 39) + '</svg>'
 TORAN = '<div class="art top toran-x" aria-hidden="true"><img src="img/art/toran.webp" alt="" loading="lazy" decoding="async"></div>'
 FIRE2 = ('<svg class="art bot fire" viewBox="0 0 400 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect y="96" width="400" height="24" fill="#4A0A16"/>'
          '<path d="M0 96H400" stroke="#C9A15A" stroke-width="2"/>' + ''.join(marigold(x, 106, .9) for x in range(10, 400, 18)) + '</svg>')
@@ -206,9 +215,7 @@ def widen(svg, kind, W=1200):
                 ''.join(f'<g transform="translate({x} 300) rotate({r})"><path d="M0 0C-12-48-7-96 7-132C21-96 19-48 0 0Z" fill="{c}"/><path d="M0 0C2-48 5-96 7-132" stroke="#4F7E45" fill="none"/></g>'
                         for x, r, c in [(16, 20, '#7FA65A'), (30, 42, '#6A9A50'), (1186, -24, '#7FA65A'), (1170, -48, '#6A9A50')]))
     elif kind == 'base':
-        side = (f'<rect y="{h-50}" width="{W}" height="50" fill="url(#jl)"/><rect y="{h-54}" width="{W}" height="5" fill="#E3D8BE"/>'
-                f'{leafbed(W, h-24, h-2, 40)}' + ''.join(rose(rf(0, W, 0), h - rf(4, 10, 0)) for _ in range(8)) +
-                ''.join(f'<g transform="translate({x} {h})">' + canopy(0, -34, 24, 22) + '</g>' for x in [110, W - 110]))
+        side = (f'<rect y="{h-50}" width="{W}" height="50" fill="url(#jl)"/><rect y="{h-54}" width="{W}" height="5" fill="#E3D8BE"/>' + hedge(W, h-2))
     elif kind == 'henna':
         side = (f'<rect y="14" width="{W}" height="56" fill="#1D3A2A"/><path d="M0 14H{W}" stroke="#C9A15A" stroke-width="2"/><g fill="none" stroke="#C9A15A" opacity=".8">' +
                 ''.join(f'<circle cx="{x}" cy="42" r="14"/><circle cx="{x}" cy="42" r="8"/><path d="M{x-14} 42h28M{x} 28v28"/>' for x in range(20, W + 20, 46)) + '</g>')
@@ -242,10 +249,11 @@ main{position:relative;max-width:760px;margin:0 auto;background:var(--paper);
  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .25 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
 /* persistent palace frame: pillars + jasmine corners */
 .frame{position:fixed;top:0;bottom:0;left:50%;width:min(100vw,760px);transform:translateX(-50%);pointer-events:none;z-index:20}
-.pillar{position:absolute;top:0;bottom:0;width:var(--pw);overflow:hidden;background:#EFE2C2;box-shadow:0 0 18px rgba(60,30,10,.14);transition:transform .9s var(--ease)}
-.pillar:before{content:"";position:absolute;left:0;right:0;top:0;aspect-ratio:160/148;background:url(img/art/pillar-cap.webp) center top/100% auto no-repeat;z-index:1}
+.pillar{position:absolute;top:0;bottom:0;width:var(--pw);overflow:hidden;background:
+ linear-gradient(90deg,#D9C08E 0 6%,#F3E6C6 6% 14%,#EAD8AE 14% 18%,#F6ECD2 18% 82%,#EAD8AE 82% 86%,#F3E6C6 86% 94%,#D9C08E 94%);
+ box-shadow:inset 0 0 0 1px #CDB27C,0 0 18px rgba(60,30,10,.12);transition:transform .9s var(--ease)}
 .pillar.l{left:0}.pillar.r{right:0}
-.pillar:after{content:"";position:absolute;left:0;right:0;top:-120px;bottom:-120px;background:url(img/art/pillar-shaft.webp) center 0/100% auto repeat-y;transform:translate3d(0,var(--sy,0px),0);will-change:transform}
+.pillar:after{content:"";position:absolute;left:0;right:0;top:-60px;bottom:-60px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='56' viewBox='0 0 40 56'%3E%3Cg fill='%23C9A15A'%3E%3Cpath d='M20 10c-4 6-4 12 0 16 4-4 4-10 0-16z'/%3E%3Cpath d='M20 26c-6-1-10 2-12 6 5 1 9-1 12-6zM20 26c6-1 10 2 12 6-5 1-9-1-12-6z'/%3E%3Ccircle cx='20' cy='38' r='2'/%3E%3C/g%3E%3C/svg%3E") center 0/46% auto repeat-y;transform:translate3d(0,var(--sy,0px),0);will-change:transform}
 .corner{position:absolute;top:-6px;width:min(38vw,250px);transition:transform 1s var(--ease) .1s,opacity .8s .1s}
 .corner.l{left:-14px}.corner.r{right:-14px}
 .frame.thin .pillar.l{transform:translateX(-60%)}.frame.thin .pillar.r{transform:translateX(60%)}.frame.thin .corner{transform:translateY(-28%) scale(.86)}
@@ -265,7 +273,7 @@ main{position:relative;max-width:760px;margin:0 auto;background:var(--paper);
  padding:var(--top) calc(var(--pw) + 12px) calc(var(--band,24px) + env(safe-area-inset-bottom))}
 .scene[data-frame=thin]{padding-left:calc(var(--pw)*.4 + 14px);padding-right:calc(var(--pw)*.4 + 14px)}
 .scene.off{display:none}
-.scene>.in{position:relative;z-index:3;width:100%;max-width:560px;margin:0 auto;max-height:100%;overflow-y:auto;scrollbar-width:none;text-align:center}
+.scene>.in{position:relative;z-index:3;width:100%;max-width:560px;margin:0 auto;max-height:100%;overflow-y:auto;scrollbar-width:none;text-align:center;overflow:hidden}
 .scene>.in::-webkit-scrollbar{display:none}
 .art{position:absolute;left:0;right:0;width:100%;z-index:22;pointer-events:none}.art.bot{bottom:0}.art.top{top:0}
 .chap{font-family:var(--display);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--maroon);display:inline-flex;align-items:center;gap:10px}
@@ -476,6 +484,26 @@ input:focus,select:focus{outline:none;border-bottom-color:#7A1426}
 .corner{display:block}.corner img{display:block;width:100%;transform:scaleY(-1)}.corner.r img{transform:scale(-1,-1)}
 .cg{display:block;transform-origin:0 0}.corner.r .cg{transform-origin:100% 0}
 @media (min-width:960px){.wdonly{display:block}.phonly{display:none}}
+/* review fixes (Dec 2) */
+.fitw{transform-origin:50% 0}
+.jharokha{max-width:470px!important;height:min(48svh,440px)!important}
+.lans{left:21%!important;right:21%!important;top:15%!important}
+.lamp{width:clamp(40px,12.5vw,66px)!important}
+.labrow{display:flex;justify-content:center;gap:6px;margin-top:10px}
+.gchip{flex:1;max-width:150px;min-height:48px;padding:6px 8px;border-radius:14px;border:1.5px solid #D8C49A;background:rgba(255,251,241,.92);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;transition:background .3s,border-color .3s,box-shadow .3s}
+.gchip b{font-size:14px}.gchip small{font-size:12px;color:var(--ink-soft);margin-top:2px}
+.gchip[aria-pressed=true]{background:var(--maroon);border-color:var(--maroon);color:#FFF3D6;box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 45%,transparent)}
+.gchip[aria-pressed=true] small{color:#F7DDBF}
+.s-mehendi{padding-top:calc(var(--top) + 17svh)!important}
+.hang{top:calc(max(8px,env(safe-area-inset-top)) + 30px)!important}
+.hang img{width:clamp(24px,7vw,38px)!important}
+#book1{margin-top:12px}
+@media (max-height:620px){.gchip small{display:none}.gchip{min-height:44px}.jharokha{height:40svh!important}.s-mehendi{padding-top:calc(var(--top) + 12svh)!important}}
+.scene .deco{height:var(--band)!important}
+.s-phere{--band:23svh}.s-reception{--band:17svh}.s-family{--band:22svh}.s-faq{--band:18svh}
+.hang img{width:clamp(22px,6vw,34px)!important}
+@media (max-height:820px){.s-invite{--band:33svh}}
+@media (max-height:620px){.s-invite{--band:30svh}.s-phere{--band:19svh}}
 /* fit: small phones */
 @media (max-height:720px){:root{--top:calc(env(safe-area-inset-top) + 90px)}
  h1,h2{font-size:clamp(1.4rem,6vw,2.1rem)}.help div{padding:8px 12px}.help p{font-size:.82rem}.press,.venue,.for{display:none}
@@ -519,7 +547,7 @@ input:focus,select:focus{outline:none;border-bottom-color:#7A1426}
 '''
 
 def scene(cls, sid, chap, inner, art='', extra_attr='', frame='thin'):
-    return f'<section class="scene {cls}" id="{sid}" data-chap="{chap}" data-frame="{frame}"{extra_attr}>{art}<div class="in">{inner}</div></section>\n'
+    return f'<section class="scene {cls}" id="{sid}" data-chap="{chap}" data-frame="{frame}"{extra_attr}>{art}<div class="in"><div class="fitw">{inner}</div></div></section>\n'
 
 DISC = 'Information, not a diagnosis. Drips and medicines only after a doctor\'s assessment. No result is guaranteed.'
 SCENES = ''.join([
@@ -527,7 +555,8 @@ SCENES = ''.join([
 <span class="chap line">You're invited</span>
 <h1 class="line">Months of planning. A week of functions. <em>Every photo, every night.</em></h1>
 <p class="cap line">Haldi in the morning, sangeet till 2 am, the pheras the next day. The wedding asks a lot of you, and it starts weeks before.</p>
-<div class="line"><span class="count"><b id="wk">&mdash;</b><span id="wkTxt">weeks to go. Tell us the date ahead.</span></span></div>''', FLY + DECO('42svh', P('hills','left:0;right:0;bottom:20%;height:42%',-.6,'full',False) + P('jaali','left:0;right:0;bottom:11%;height:13%',.2,'full',False)
+<div class="line"><span class="count"><b id="wk">&mdash;</b><span id="wkTxt">weeks to go. Tell us the date ahead.</span></span></div>
+<div class="line"><a class="btn go" href="#rsvp" id="book1">Book your consultation</a></div>''', FLY + DECO('42svh', P('hills','left:0;right:0;bottom:20%;height:42%',-.6,'full',False) + P('jaali','left:0;right:0;bottom:11%;height:13%',.2,'full',False)
  + P('tree','left:-6%;bottom:12%;height:82%',.3,'',False,'swayb') + P('tree','right:-4%;bottom:12%;height:74%',.3,'wdonly',True,'swayb')
  + P('peacock','right:10%;bottom:16%;height:50%',.4,'',False,'peck') + P('shrub','right:-7%;bottom:4%;height:42%',.7,'phonly',False)
  + P('shrub','left:22%;bottom:4%;height:34%',.7,'wdonly') + '<div class="dz" style="--d:1;left:0;right:0;bottom:0;height:17%">' + LEAVES + '</div>'), frame='full'),
@@ -616,7 +645,7 @@ JS = r'''
  function onScroll(){var vh=innerHeight,cur=0;scenes.forEach(function(s,i){var r=s.getBoundingClientRect(),p=Math.min(1,Math.max(0,(vh-r.top)/vh));
   ticks[i].style.setProperty('--p',p.toFixed(3));if(r.top<vh*.6)cur=i});
   var c=scenes[cur];lbl.textContent=(cur+1)+' / '+scenes.length+' · '+c.dataset.chap;
-  if(!RM){scenes.forEach(function(s){var r=s.getBoundingClientRect();if(r.bottom>-vh*.2&&r.top<vh*1.2)s.style.setProperty('--p',(r.top/vh).toFixed(3))});frame.style.setProperty('--sy',(-(scrollY*.22)%100).toFixed(1)+'px')}
+  if(!RM){scenes.forEach(function(s){var r=s.getBoundingClientRect();if(r.bottom>-vh*.2&&r.top<vh*1.2)s.style.setProperty('--p',(r.top/vh).toFixed(3))});frame.style.setProperty('--sy',(-(scrollY*.22)%56).toFixed(1)+'px')}
   frame.classList.toggle('thin',c.dataset.frame==='thin');document.body.classList.toggle('on-dark',c.classList.contains('dark'))}
  var tick=0;addEventListener('scroll',function(){if(!tick){tick=1;requestAnimationFrame(function(){tick=0;onScroll()})}},{passive:true});
  if(!RM&&matchMedia('(hover:hover) and (pointer:fine)').matches){var pm=0;addEventListener('pointermove',function(e){if(pm)return;pm=1;requestAnimationFrame(function(){pm=0;document.documentElement.style.setProperty('--mx',((e.clientX/innerWidth)*2-1).toFixed(3))})},{passive:true})}
@@ -633,7 +662,7 @@ addEventListener('resize',onScroll);onScroll();
  var goalBtns=$$('.goal'),parrot=$('#parrot');
  function hop(btn){if(!parrot||!btn)return;var j=parrot.parentNode.getBoundingClientRect(),b=btn.getBoundingClientRect();if(!j.width)return;parrot.style.transform='translateX('+(b.left+b.width/2-j.left-14)+'px)'}
  function setGoal(g,on){S.goals[g]=on;goalBtns.forEach(function(b){if(b.dataset.goal===g)b.setAttribute('aria-pressed',on)})}
- goalBtns.forEach(function(b){b.addEventListener('click',function(){setGoal(b.dataset.goal,!S.goals[b.dataset.goal]);hop(b);track('shaadi_goal',{goal:b.dataset.goal,on:!!S.goals[b.dataset.goal]});render()})});
+ goalBtns.forEach(function(b){b.addEventListener('click',function(){setGoal(b.dataset.goal,!S.goals[b.dataset.goal]);hop($('.lan[data-goal="'+b.dataset.goal+'"]'));track('shaadi_goal',{goal:b.dataset.goal,on:!!S.goals[b.dataset.goal]});render()})});
  $('#all').addEventListener('click',function(){var v=!(S.goals.glow&&S.goals.energy&&S.goals.weight);['glow','energy','weight'].forEach(function(g){setGoal(g,v)});hop(goalBtns[1]);track('shaadi_goal',{goal:'all',on:v});render()});
  requestAnimationFrame(function(){hop(goalBtns[0])});
  $$('.chips').forEach(function(grp){$$('.chip',grp).forEach(function(c){c.addEventListener('click',function(){
@@ -666,9 +695,15 @@ addEventListener('resize',onScroll);onScroll();
   $('#planFor').textContent=g.length?'Your plan for '+g.map(function(x){return NAMES[x].toLowerCase()}).join(', ')+(S.when?', with the wedding in '+WEEKS[S.when]:'')+'.':'Pick your goals and the date above, and this becomes your plan.';
   $('#sum').textContent=sumTxt;$('#hInterest').value=g.map(function(x){return NAMES[x]}).join(', ');$('#hGoal').value=g.join(',');$('#hPlan').value=sumTxt}
  render();
+ function fit(){all.forEach(function(s){if(s.classList.contains('off'))return;var n=s.querySelector('.in'),w=n.firstElementChild;w.style.transform='';w.style.marginBottom='';
+  var h=n.clientHeight,H=w.scrollHeight;if(H>h+1){var r=Math.max(.6,h/H);w.style.transform='scale('+r.toFixed(3)+')';w.style.marginBottom=(-(H*(1-r))).toFixed(0)+'px'}})}
+ fit();addEventListener('resize',fit);addEventListener('load',fit);if(document.fonts)document.fonts.ready.then(fit);
+ document.addEventListener('toggle',function(){fit()},true);
+ var _r=render;render=function(){_r();fit()};
  var sm=RM?'auto':'smooth';
  $('#skip').addEventListener('click',function(){$('#steps').scrollIntoView({behavior:sm});track('shaadi_skip')});
  $('#next1').addEventListener('click',function(e){e.preventDefault();$('#date').scrollIntoView({behavior:sm})});
+ $('#book1').addEventListener('click',function(e){e.preventDefault();$('#rsvp').scrollIntoView({behavior:sm});track('shaadi_book_top')});
  $('#see').addEventListener('click',function(e){var first=$('.scene[data-goal]:not(.off)')||$('#steps');e.preventDefault();first.scrollIntoView({behavior:sm})});
  var f=$('#fm');['utm_source','utm_campaign','utm_content'].forEach(function(k){f.querySelector('[name='+k+']').value=q.get(k)||''});
  var ph=$('#p');ph.addEventListener('input',function(){var c=this.value.replace(/\D/g,'').slice(0,10);if(this.value!==c)this.value=c});

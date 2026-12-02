@@ -193,6 +193,13 @@
   failed). Jharokha opening has a CSS dusk sky behind. Tracking block injected from lp-weight-management on the live file only.
   Downloads: exec-pod base64 parts <1 MiB (tool saves big outputs to files). Pods used Dec 2: rdmlw40qwaewbg (34 min, ~$0.61),
   qshaz2tdi6bmz7 (2 min) both STOPPED. US-TX-3 capacity is often empty: consider moving art off volume btkpvph4z8.
+- v0.7 (Dec 2, Rish review): footer = neat repeating hedge pattern (#hp) + evenly spaced roses (was scattered leaves);
+  lantern labels moved out of the window into 3 goal chips (.gchip, same data-goal/aria-pressed as the lanterns) under a bigger
+  jharokha; NO scrolling inside scenes: .in overflow hidden + fit() scales the .fitw wrapper down (min 0.6) when content is
+  taller than the screen (runs on load/resize/fonts/render/details toggle); every .deco height = the scene's --band;
+  mehendi lanterns hang on svh-length chains below the jasmine; 'Book your consultation' button on the Invite -> #rsvp
+  (event shaadi_book_top; Rish asked, overrides 'hero = problem only' here); pillars back to smooth CSS sandstone + carved
+  motif (AI shaft slice tiled with seams). HTML 110 KB / 23 KB gzip.
 - 3D FILM v0.1 (Dec 1, Rish: 'three.js + react + vite, 3d motion graphic video'): apps/shaadi-film (Vite 8 + React 19 + R3F 9
   + drei + postprocessing Bloom/Vignette). 9 scenes x 4.6 s = 41.4 s, 9:16: invite (bird lands by kalash) -> lanterns light up
   (Glow/Energy/Weight chips) -> haldi -> mehendi -> sangeet -> saat phere (7 diya dots light) -> family -> reception (logo,
