@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&display=block" rel="stylesheet">
+<link href="base.css" rel="stylesheet">
+<style>
+  .close { position:absolute; left:96px; top:958px; width:888px; padding:26px 32px; border:2px solid var(--navy); border-radius:18px; background:#FFFFFF; }
+  .close .l1 { font-size:30px; font-weight:600; color:var(--navy); }
+  .close .l2 { margin-top:10px; font-size:26px; color:var(--navy); opacity:0.88; }
+  .close .fine { margin-top:16px; font-size:18px; color:var(--navy); opacity:0.65; }
+</style>
+</head>
+<body class="wide">
+  <svg class="layer" width="1080" height="1350">
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.05  0 0 0 0 0.2  0 0 0 0 0.39  0 0 0 0.05 0"/></filter>
+    <rect width="1080" height="1350" filter="url(#grain)"/>
+  </svg>
+
+  <svg class="layer" viewBox="0 0 1080 1350">
+    <defs>
+      <filter id="pencil"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.2"/></filter>
+    </defs>
+
+    <!-- notepad "Skin plan" -->
+    <g transform="rotate(-3 540 720)">
+      <rect x="250" y="540" width="560" height="380" rx="6" fill="#FFFFFF" stroke="#0D3364" stroke-width="2"/>
+      <rect x="250" y="540" width="560" height="34" fill="#E3EAF4"/>
+      <g stroke="#245BA3" stroke-width="1.4" opacity="0.45">
+        <path d="M270 660 L 790 660 M 270 730 L 790 730 M 270 800 L 790 800 M 270 870 L 790 870"/>
+      </g>
+      <g font-family="Caveat" font-weight="700" fill="#0D3364">
+        <text x="280" y="632" font-size="46">Skin plan</text>
+        <text x="290" y="720" font-size="38">History</text>
+        <text x="290" y="790" font-size="38">Reports</text>
+        <text x="290" y="860" font-size="38">Tests only if needed</text>
+      </g>
+      <!-- ticks -->
+      <g filter="url(#pencil)" stroke="#045332" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M640 700 L 656 716 L 690 680"/>
+        <path d="M640 770 L 656 786 L 690 750"/>
+        <path d="M640 840 L 656 856 L 690 820"/>
+      </g>
+    </g>
+  </svg>
+
+  <div class="frame"></div>
+  <div class="logo">ALIV</div>
+  <div class="text">
+    <h1>ALIV feeds skin where collagen is made.</h1>
+    <p>Doctor-led IV nutrient therapy. <b>Your reports read, a written skin plan you keep.</b></p>
+  </div>
+
+  <div class="close">
+    <div class="l1">First consultation · 30 to 60 minutes · ALIV Mumbai</div>
+    <div class="l2">Bring your reports. Tests only if needed, costs stated up front.</div>
+    <div class="fine">Reviewed by ALIV's medical team. For awareness only, not a substitute for medical advice.</div>
+  </div>
+</body></html>
