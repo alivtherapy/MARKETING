@@ -157,6 +157,35 @@ def plan_notepad():
             + ''.join(f'<path d="M760 {658+i*64} L 776 {674+i*64} L 810 {640+i*64}" {P.replace(NAVY, GREEN)} stroke-width="5"/>' for i in range(4))
             + '</g>')
 
+
+# ---------- premium props ----------
+def smart_ring(x=700, y=980):
+    return g(f'<ellipse cx="{x}" cy="{y}" rx="34" ry="14" fill="#E3EAF4"/><ellipse cx="{x}" cy="{y-8}" rx="34" ry="14" fill="#FFFFFF"/>') + hand_txt(x-40, y+50, 'smart ring', 28, BLUE)
+
+def padel(x=780, y=860):
+    return g(f'<ellipse cx="{x+70}" cy="{y+70}" rx="70" ry="85" fill="#FFFFFF"/><path d="M{x+70} {y+155} L {x+70} {y+250}" stroke-width="10"/>'
+             + ''.join(f'<circle cx="{x+40+i*30}" cy="{y+50+j*30}" r="4"/>' for i in range(3) for j in range(3)))
+
+def studio_bag(x=780, y=870):
+    return g(f'<path d="M{x} {y} L {x+170} {y} L {x+160} {y+150} L {x+10} {y+150} Z" fill="#E3EAF4"/><path d="M{x+30} {y} Q {x+85} {y-80} {x+140} {y}"/>'
+             f'<path d="M{x+180} {y+20} L {x+180} {y+150}" stroke-width="16" opacity=".5"/>') + hand_txt(x, y+190, 'studio bag + mat', 28, BLUE)
+
+def boarding_pass(x=620, y=640, rot=-6):
+    return (f'<g transform="rotate({rot} {x+160} {y+60})">' + g(f'<rect x="{x}" y="{y}" width="320" height="120" rx="10" fill="#FFFFFF"/><path d="M{x+230} {y} L {x+230} {y+120}" stroke-dasharray="6 6"/>')
+            + hand_txt(x+20, y+50, 'BOM → SIN', 34) + hand_txt(x+20, y+95, 'Business · 6:10', 26, BLUE) + '</g>')
+
+def why_card():
+    art = g('''<rect x="110" y="560" width="860" height="560" rx="8" fill="#FFFFFF"/>
+<rect x="160" y="600" width="300" height="360" rx="6"/><path d="M310 600 L 310 960 M 160 780 L 460 780" opacity=".4"/>
+<path d="M170 610 C 200 700, 190 820, 220 950 M 450 610 C 420 700, 430 820, 400 950" stroke="#245BA3" opacity=".6"/>
+<path d="M560 1040 L 560 860 Q 560 800 620 800 L 780 800 Q 840 800 840 860 L 840 1040"/>
+<path d="M540 900 L 860 900 L 880 1040 L 520 1040 Z" fill="#E3EAF4"/>
+<path d="M580 1040 L 570 1090 M 820 1040 L 830 1090"/>
+<rect x="890" y="930" width="60" height="110" rx="6"/><path d="M905 930 L 905 900 Q 920 870 935 900 L 935 930"/>
+<path d="M640 650 L 760 650 L 760 740 L 640 740 Z" opacity=".5"/>''')
+    art += hand_txt(170, 1010, 'private treatment suite', 34, BLUE)
+    return page('Doctor-led. Private. Since 2015.', 'Founded by super-specialist doctors. ICU-trained nurses. <b>Pharmaceutical-grade, internationally sourced.</b>', art, 'Source: alivtherapy.in, Why choose ALIV')
+
 # ---------- copy ----------
 SRC = {
  'kre': 'Source: Kreitzman et al. 1992, Am J Clin Nutr',
@@ -173,13 +202,13 @@ W_NUMS, M_NUMS = ['72.4', '72.1', '72.3', '72.2'], ['84.9', '84.6', '84.8', '84.
 def card1(h, v):
     w = v == 'W'
     nums = W_NUMS if w else M_NUMS
-    props_w = tiffin() + lanyard()
-    props_m = keys() + laptop_bag()
+    props_w = smart_ring(590, 985) + studio_bag(780, 600)
+    props_m = smart_ring(590, 985) + padel(820, 560)
     if h == 'H01':
         art = planner(nums) + hand(v) + shoes() + (props_w if w else props_m)
         return page('Daily walks. Same number for three months.', 'The first kilos often leave fast. <b>Much of that early loss is water stored with carbs.</b>', art, SRC['kre'])
     if h == 'H02':
-        art = planner(nums) + thermostat(760, 720, 110, label=False) + hand_txt(670, 880, 'body adapts', 32, BLUE) + (tiffin(640, 960) if w else keys(680, 1000))
+        art = planner(nums) + thermostat(760, 720, 110, label=False) + hand_txt(670, 880, 'body adapts', 32, BLUE) + (studio_bag(640, 950) if w else padel(660, 920))
         return page('Why weight loss stalls after the first kilos.', 'Much of the early loss is water. <b>Then the body lowers its burn to protect stores.</b>', art, SRC['kre_rl'])
     if h == 'H03':
         art = door() + shoes(150, 1080) + keep_note(170, 940) + (tote(620, 650) if w else laptop_bag(600, 680)) + g('<path d="M600 640 L 600 610"/>')
@@ -218,6 +247,7 @@ def main():
         out[f'shared_{n}'] = shared(n)
     for c in ['Pune', 'Mumbai']:
         out[f'plan_{c}'] = shared('plan', c)
+    out['shared_why'] = why_card()
     for k, v in out.items():
         open(os.path.join(HERE, f'{k}.html'), 'w').write(v)
     print(len(out))

@@ -2,7 +2,7 @@
 import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', '..', 'weight', 'src'))
-from build import page, g, hand_txt, keys, laptop_bag, tote, P, NAVY, GREEN, BLUE  # noqa: E402
+from build import page, g, hand_txt, keys, laptop_bag, tote, P, NAVY, GREEN, BLUE, why_card  # noqa: E402
 
 def note(x, y, lines, w=260, rot=-4, size=36):
     h = 40 + 48 * len(lines)
@@ -133,6 +133,7 @@ def main():
         out[f'shared_{n}'] = shared(n)
     for c in ['Pune', 'Mumbai']:
         out[f'plan_{c}'] = shared('plan', c)
+    out['shared_why'] = why_card()
     for k, v in out.items():
         open(os.path.join(HERE, f'{k}.html'), 'w').write(v)
     print(len(out))

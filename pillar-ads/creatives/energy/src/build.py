@@ -2,7 +2,7 @@
 import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', '..', 'weight', 'src'))
-from build import page, g, hand_txt, keys, laptop_bag, tote, P, NAVY, GREEN, BLUE  # noqa: E402
+from build import page, g, hand_txt, keys, laptop_bag, tote, P, NAVY, GREEN, BLUE, boarding_pass, smart_ring, why_card  # noqa: E402
 
 def note(x, y, lines, w=260, rot=-4, size=36):
     h = 40 + 48 * len(lines)
@@ -19,10 +19,10 @@ def email_scene(v):
     art += hand_txt(590, 770, '1', 44, BLUE) + hand_txt(630, 770, '2', 44, BLUE) + hand_txt(670, 770, '3', 44, BLUE)
     art += g('<path d="M585 790 L 710 790" stroke="#245BA3"/>')
     # biscuit packet
-    art += g('<path d="M640 900 L 900 880 L 920 1000 L 660 1020 Z" fill="#E3EAF4"/><path d="M660 930 L 905 912" opacity=".5"/>'
-             '<circle cx="960" cy="1040" r="34" fill="#F8F7F4"/><circle cx="950" cy="1032" r="4"/><circle cx="970" cy="1048" r="4"/>')
+    art += g('<rect x="640" y="900" width="250" height="120" rx="8" fill="#E3EAF4"/>' + ''.join(f'<circle cx="{680+i*55}" cy="960" r="18" fill="#FFFFFF"/>' for i in range(4)))
+    art += hand_txt(650, 890, 'chocolates', 28, BLUE)
     art += hand_txt(640, 1080, '3:30 p.m.', 40, BLUE)
-    art += tote(840, 640) if v == 'W' else keys(900, 700)
+    art += boarding_pass(620, 600, -5)
     return art
 
 def gymbag_scene(v):
@@ -69,7 +69,7 @@ def drawer_scene(v):
     art += hand_txt(212, 730, 'gummies', 28)
     art += g(''.join(f'<rect x="{360+i*80}" y="640" width="60" height="150" rx="12" fill="#E3EAF4"/><path d="M{360+i*80} 680 L {420+i*80} 680" opacity=".5"/>' for i in range(3)))
     art += g('<path d="M640 760 L 760 740 L 770 790 L 650 810 Z" fill="#FFFFFF"/><path d="M780 770 L 880 752 L 890 800 L 790 818 Z" fill="#FFFFFF"/>')
-    art += hand_txt(650, 860, 'glucose sachets', 30, BLUE) + hand_txt(360, 840, 'energy drinks', 30, BLUE)
+    art += hand_txt(650, 860, 'electrolyte sachets', 30, BLUE) + hand_txt(360, 840, 'energy drinks', 30, BLUE)
     art += hand_txt(170, 1130, 'office drawer, Thursday', 32, BLUE)
     if v == 'W':
         art += g('<path d="M220 880 Q 260 840 300 880 Q 260 920 220 880 Z" fill="#E3EAF4"/><path d="M240 870 L 280 890 M 240 890 L 280 870"/>') + hand_txt(320, 900, 'hair clip, lip balm', 28, BLUE)
@@ -127,7 +127,7 @@ def plan_art():
             + ''.join(f'<path d="M760 {658+i*64} L 776 {674+i*64} L 810 {640+i*64}" {P.replace(NAVY, GREEN)} stroke-width="5"/>' for i in range(4)) + '</g>')
 
 C1 = {
- 'H01': ('Read it three times. Still didn\'t land.', 'A biscuit gives a short lift. <b>Steady energy is made inside cells, all day.</b>', email_scene, 'Source: Nelson &amp; Cox, Lehninger Principles of Biochemistry'),
+ 'H01': ('Read it three times. Still didn\'t land.', 'A sweet bite gives a short lift. <b>Steady energy is made inside cells, all day.</b>', email_scene, 'Source: Nelson &amp; Cox, Lehninger Principles of Biochemistry'),
  'H02': ('The gym bag went to work and back. Again.', 'Evening plans slip when energy runs out <b>before the day does.</b>', gymbag_scene, ''),
  'H03': ('Slept in Saturday. Tired by Monday noon.', 'Extra weekend sleep helps, <b>but it rarely clears a weekday energy gap.</b>', saturday_scene, 'Source: Depner et al. 2019, Current Biology'),
  'H04': ('Third plan cancelled this month. Not for lack of wanting.', 'Low energy quietly edits the calendar. <b>Social plans usually go first.</b>', calendar_scene, ''),
@@ -155,6 +155,7 @@ def main():
         out[f'shared_{n}'] = shared(n)
     for c in ['Pune', 'Mumbai']:
         out[f'plan_{c}'] = shared('plan', c)
+    out['shared_why'] = why_card()
     for k, v in out.items():
         open(os.path.join(HERE, f'{k}.html'), 'w').write(v)
     print(len(out))
