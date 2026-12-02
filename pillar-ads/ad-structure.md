@@ -104,3 +104,4 @@ Do not deliver finals before approval.
 - 2 Dec 2026: **Pencil-sketch cards = approval comps only.** Live ads must use rich visuals (premium photography or high-end AI imagery marked "Made with AI"), built from the approved comp's copy and composition. See production-brief-premium.md.
 - 2 Dec 2026: **Premium clientele (₹50 L+/yr)** is the target. Props, settings and tone must signal senior leaders/founders, not salaried mid-level staff. Add a "why ALIV" trust card before the final card. Target premium pincodes.
 - 2 Dec 2026: Premium props (smart ring, studio bag, padel, boarding pass, chocolates, electrolyte sachets) + 'Why ALIV' card inserted before the final card in all pillars and cities (v2 packs).
+- 2 Dec 2026: **/be-honest** = run the honest-thinking-partner skill on whatever follows (alias skill installed for this chat).
