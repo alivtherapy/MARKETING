@@ -86,3 +86,7 @@ Never draw a line, thread or path that runs from one carousel card to the next (
 2. Wait for the user's explicit approval or changes.
 3. Only then produce and deliver the final creative files (1080×1350 PNGs, strip, editable source).
 Do not deliver finals before approval.
+
+## Status log
+- 2 Dec 2026: **Skin pillar approved** by user (H01–H04 carousels + H01 reel storyboard). Open before live: clean logo, medical check, pillar code.
+- 2 Dec 2026: Weight pillar started (draft stage).
