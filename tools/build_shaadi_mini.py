@@ -649,7 +649,7 @@ HTML = f'''<!doctype html>
 <meta name="theme-color" content="#FBF6EA">
 <link rel="preload" as="font" type="font/woff2" href="fonts/avenir_heavy-webfont.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts/gordita-regular-webfont.woff2" crossorigin>
-<!-- v0.4 miniature style (built by tools/build_shaadi_mini.py; edit the builder, not this file). Placeholder SVG art. Tracking block added at build. -->
+<!-- Shaadi LP (built by tools/build_shaadi_mini.py; edit the builder, not this file). Live file has the tracking block; the preview stubs gtag/fbq. -->
 <style>{CSS}</style>
 </head>
 <body class="no-js">
@@ -665,11 +665,14 @@ HTML = f'''<!doctype html>
 </html>
 '''
 HTML = re.sub(r'\n\s*\n', '\n', HTML)
-open(OUT, 'w').write(HTML)
+_w = open(os.path.join(ROOT, 'landing-pages/lp-weight-management/index.html')).read()
+TRACK = _w[_w.index('<!-- ===== Tracking'):_w.index('<!-- ===== End tracking ===== -->') + len('<!-- ===== End tracking ===== -->')]
+LIVE = HTML.replace('<style>', TRACK + '\n<style>', 1)
+open(OUT, 'w').write(LIVE)
 d = os.path.dirname(OUT)
 mime = {'webp': 'image/webp', 'woff2': 'font/woff2'}
 def inl(m):
     p = os.path.join(d, m.group(0))
     return 'data:%s;base64,%s' % (mime[p.rsplit('.', 1)[1]], base64.b64encode(open(p, 'rb').read()).decode()) if os.path.exists(p) else m.group(0)
-open(PREV, 'w').write(re.sub(r'(?<![\w/:.])(?:img|fonts)/[\w./-]+\.(?:webp|woff2)', inl, HTML))
+open(PREV, 'w').write(re.sub(r'(?<![\w/:.])(?:img|fonts)/[\w./-]+\.(?:webp|woff2)', inl, HTML.replace('<style>', '<script>window.gtag=function(){};window.fbq=function(){};</script>\n<style>', 1)))
 print('index', len(HTML), 'preview', os.path.getsize(PREV))

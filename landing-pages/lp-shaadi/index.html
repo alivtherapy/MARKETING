@@ -8,7 +8,45 @@
 <meta name="theme-color" content="#FBF6EA">
 <link rel="preload" as="font" type="font/woff2" href="fonts/avenir_heavy-webfont.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts/gordita-regular-webfont.woff2" crossorigin>
-<!-- v0.4 miniature style (built by tools/build_shaadi_mini.py; edit the builder, not this file). Placeholder SVG art. Tracking block added at build. -->
+<!-- Shaadi LP (built by tools/build_shaadi_mini.py; edit the builder, not this file). Live file has the tracking block; the preview stubs gtag/fbq. -->
+<!-- ===== Tracking: same accounts as /lp-nad-plus/ ===== -->
+<!-- Microsoft Clarity: loads after the page has rendered -->
+<script type="text/javascript">
+  window.addEventListener('load', function () { setTimeout(function () {
+  (function (c, l, a, r, i, t, y) {
+    c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments) };
+    t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
+    y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+  })(window, document, "clarity", "script", "uxteeaz5rs");
+  }, 1500); });
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-11058315015"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', 'AW-11058315015');
+</script>
+<!-- Meta Pixel Code -->
+<script>
+  /* fbq() is queued immediately (PageView and Lead are never lost); the library itself loads after the page */
+  !function (f, b, e, v, n, t, s) {
+    if (f.fbq) return; n = f.fbq = function () {
+      n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+    };
+    if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0';
+    n.queue = []; t = b.createElement(e); t.async = !0;
+    t.src = v;
+    window.addEventListener('load', function () { s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s) });
+  }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '429598552784651');
+  fbq('track', 'PageView');
+</script>
+<noscript>
+  <img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=429598552784651&ev=PageView&noscript=1" />
+</noscript>
+<!-- ===== End tracking ===== -->
 <style>
 @font-face{font-family:"Avenir Heavy";src:url(fonts/avenir_heavy-webfont.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Gordita";src:url(fonts/gordita-regular-webfont.woff2) format("woff2");font-display:swap}
