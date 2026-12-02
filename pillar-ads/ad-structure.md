@@ -74,3 +74,6 @@ Run every script through: Ogilvy (one promise, brand + promise in final headline
 
 ## Carousel continuity rule (user, 2 Dec 2026)
 Every carousel must read as one connected story: one panorama sliced into cards, one unbroken pencil line crossing card edges at the same height (bottom band, outside the text zone), a part-cut object at each right edge, a headline chain that tells the story on its own, and a swipe arrow on card 1 only.
+
+## Continuity means story, not just a line (user, 2 Dec 2026)
+Continuity can be a running scene or narrative, not only a drawn line. Example from user: card 1 shows someone on the right teaching something wrong on a blackboard; card 2 shows someone correcting it and teaching the right thing to the other side of the classroom. Any device used to connect cards must carry meaning in the story (e.g. the Skin line = vitamin C's path: blocked → delivered → used up → refilled). Explore scene/character continuity for future carousels.

@@ -51,7 +51,7 @@
     </g>
 
     <!-- the continuity line: enters left in the bottom band, rises to become the capillary loop, then exits right -->
-    <path filter="url(#pencil)" d="M0 1258 L 700 1258 C 800 1258, 846 1220, 850 1120 L 850 1000 C 850 900, 852 840, 900 822 C 950 806, 968 850, 960 920 L 952 1040 C 946 1160, 990 1256, 1080 1258"
+    <path id="vit" filter="url(#pencil)" d="M0 1258 L 700 1258 C 800 1258, 846 1220, 850 1120 L 850 1000 C 850 900, 852 840, 900 822 C 950 806, 968 850, 960 920 L 952 1040 C 946 1160, 990 1256, 1080 1258"
           stroke="#0D3364" stroke-width="4" fill="none" stroke-linecap="round"/>
 
     <!-- handwritten labels -->
@@ -74,4 +74,12 @@
     <p>Cells called fibroblasts build collagen in the dermis. <b>They need vitamin C, and blood delivers it.</b></p>
   </div>
   <div class="source">Sources: Bos &amp; Meinardi 2000, Exp Dermatol; Pullar et al. 2017, Nutrients</div>
+<script src="dots.js"></script>
+<script>
+
+vitDots('vit', 26, t => t > 0.40 ? {r: 7} : null);
+const ns='http://www.w3.org/2000/svg', svg=document.getElementById('vit').ownerSVGElement;
+const c=document.createElementNS(ns,'circle'); c.setAttribute('cx',110); c.setAttribute('cy',1118); c.setAttribute('r',7); c.setAttribute('fill','#045332'); svg.appendChild(c);
+const t=document.createElementNS(ns,'text'); t.setAttribute('x',126); t.setAttribute('y',1127); t.setAttribute('font-family','Caveat'); t.setAttribute('font-weight','700'); t.setAttribute('font-size','30'); t.setAttribute('fill','#045332'); t.textContent='= vitamin C'; svg.appendChild(t);
+</script>
 </body></html>

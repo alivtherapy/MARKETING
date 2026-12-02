@@ -70,7 +70,7 @@
     </g>
 
     <!-- continuity line: enters left in the bottom band, rises to the inset as the spark trail, exits right -->
-    <path filter="url(#pencil)" d="M0 1258 L 780 1258 C 900 1258, 960 1210, 968 1100 C 972 1000, 940 930, 900 892 C 950 930, 1000 1000, 1010 1120 C 1016 1220, 1040 1256, 1080 1258"
+    <path id="vit" filter="url(#pencil)" d="M0 1258 L 780 1258 C 900 1258, 960 1210, 968 1100 C 972 1000, 940 930, 900 892 C 950 930, 1000 1000, 1010 1120 C 1016 1220, 1040 1256, 1080 1258"
           stroke="#0D3364" stroke-width="4" fill="none" stroke-linecap="round"/>
 
     <g font-family="Caveat" font-weight="700" fill="#0D3364" font-size="30">
@@ -94,4 +94,9 @@
     <p>UV and pollution create free radicals. <b>Skin spends vitamin C fighting them, and collagen breaks faster.</b></p>
   </div>
   <div class="source">Sources: Fisher et al. 1996, Nature; Pullar et al. 2017, Nutrients</div>
+<script src="dots.js"></script>
+<script>
+
+vitDots('vit', 26, t => t < 0.45 ? {r: 7} : t < 0.70 ? {r: 7, opacity: 1 - (t-0.45)*3} : t < 0.92 ? {r: 6, hollow: true, opacity: 0.6} : null);
+</script>
 </body></html>
