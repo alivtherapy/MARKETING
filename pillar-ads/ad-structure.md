@@ -61,3 +61,10 @@ Hook line + one-line "why" on the image. Primary text carries the science and th
 - **"Regenerative"** only as part of the brand name (ALIV Regenerative Wellness). Never alone on a card or in copy.
 - **Don't over-repeat the "temporary fix" item** (serum, coffee, diet...). Name it once at most; let the visual carry it.
 - **Default carousel = 4 cards:** 1 Hook + temporary boost · 2 Why (science) · 3 Why it keeps coming back · 4 Offer + close block.
+
+## More rules (user, 2 Dec 2026)
+- **Science must feel expert:** go one level deeper (cells, layers, nutrients, mechanisms) but keep it graspable. Use diagram labels to add depth without long text.
+- **Every pillar gets 2 versions:** (1) story carousel where cards connect as one story, (2) reel of the same idea, fully animated/generated.
+
+## Parked ideas
+- **"Zoom call with your body"**: new concept from user. Discuss after the current pillar ads are done.
