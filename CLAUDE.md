@@ -200,6 +200,13 @@
   mehendi lanterns hang on svh-length chains below the jasmine; 'Book your consultation' button on the Invite -> #rsvp
   (event shaadi_book_top; Rish asked, overrides 'hero = problem only' here); pillars back to smooth CSS sandstone + carved
   motif (AI shaft slice tiled with seams). HTML 110 KB / 23 KB gzip.
+- v0.8 (Dec 2, Rish review 2): content (.in) z-index above art; fit() adds 14px headroom (Book button was clipped);
+  lantern hint = 'Tap a lantern to light it' + pulsing lamps + ring until the first goal is picked; parrot REMOVED;
+  team photos (img/team from lp-weight-management: Sunita, Rajesh, Rishi, Samta, Labdhy; skin lead = empty circle) with a
+  staggered gold light-up; 'As featured in' = gold-bordered band of 6 press logos (img/press) with a shine sweep;
+  red bird = 3-frame sprite img/art/bird-sprite.webp (wings up / level / perched, steps() flap) on the invite + crossing
+  flyer, and on Family it flies in and perches on the 'l' of 'whole' (.perch/.pbird); family flyer removed; tree.webp
+  cleaned with OpenCV inpaint (white jasmine strings removed).
 - 3D FILM v0.1 (Dec 1, Rish: 'three.js + react + vite, 3d motion graphic video'): apps/shaadi-film (Vite 8 + React 19 + R3F 9
   + drei + postprocessing Bloom/Vignette). 9 scenes x 4.6 s = 41.4 s, 9:16: invite (bird lands by kalash) -> lanterns light up
   (Glow/Energy/Weight chips) -> haldi -> mehendi -> sangeet -> saat phere (7 diya dots light) -> family -> reception (logo,

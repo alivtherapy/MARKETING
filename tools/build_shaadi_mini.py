@@ -133,8 +133,9 @@ def goal_btn(i, key, label, sub, col):
             f'<span class="chain"></span><img class="lamp" src="img/art/lantern_{dict(glow="gold",energy="orange",weight="green")[key]}.webp" alt="{label}" loading="lazy" decoding="async"></button>')
 
 JHAROKHA = '''<div class="jharokha"><div class="dusk"></div><img class="arch" src="img/art/jharokha.webp" alt="" loading="lazy" decoding="async">
-<div class="lans" role="group" aria-label="Goals">''' + goal_btn(0, 'glow', 'Glow', 'Skin that holds up', '#F2B640') + goal_btn(1, 'energy', 'Energy', 'For every function', '#F07A3A') + goal_btn(2, 'weight', 'Weight', 'Feel strong, fit right', '#5FB07A') + '''</div>
-<img class="parrot" id="parrot" src="img/art/parrot.webp" alt="" loading="lazy" decoding="async"></div>
+<div class="lans hint" id="lans" role="group" aria-label="Goals">''' + goal_btn(0, 'glow', 'Glow', 'Skin that holds up', '#F2B640') + goal_btn(1, 'energy', 'Energy', 'For every function', '#F07A3A') + goal_btn(2, 'weight', 'Weight', 'Feel strong, fit right', '#5FB07A') + '''</div>
+</div>
+<p class="taphint" id="taphint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v4.5c0 3.6-2.4 6.5-6 6.5-2.6 0-4-1.2-5.4-3.2L4.4 14a1.4 1.4 0 0 1 2.2-1.8L9 14.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Tap a lantern to light it</p>
 <div class="labrow">''' + ''.join(f'<button class="goal gchip" type="button" data-goal="{k}" aria-pressed="false" style="--c:{c}"><b>{t}</b><small>{d}</small></button>' for k, t, d, c in [('glow','Glow','Skin that holds up','#F2B640'),('energy','Energy','For every function','#F07A3A'),('weight','Weight','Feel strong, fit right','#5FB07A')]) + '''</div>'''
 
 DIYAS = base(90, False, ''.join(f'<use href="#diya" x="{x}" y="{38}" class="d" style="animation-delay:{i*.25}s"/>' for i, x in enumerate([70, 135, 200, 265, 330])))
@@ -188,7 +189,7 @@ FIREWORKS = '<div class="fws" aria-hidden="true">' + burst(22, 30, '#FFD27A', 0)
 CHHATRI = base(150, True, '''<g transform="translate(200 98)"><path d="M-44 0H44" stroke="#C9A15A" stroke-width="4"/><rect x="-38" y="-40" width="6" height="40" fill="#E3C99A"/><rect x="32" y="-40" width="6" height="40" fill="#E3C99A"/>
 <rect x="-3" y="-40" width="6" height="40" fill="#E3C99A"/><path d="M-48-40H48L40-48H-40Z" fill="#D9C08E"/><path d="M-36-48Q0-96 36-48Z" fill="#EAD8AE" stroke="#C9A15A"/><path d="M0-84V-96" stroke="#B8892E" stroke-width="2"/><circle cy="-98" r="3" fill="#B8892E"/></g>''')
 
-FLY = '<div class="flyer" aria-hidden="true"><span><img src="img/art/redbird.webp" alt="" loading="lazy" decoding="async"></span></div>'
+FLY = '<div class="flyer" aria-hidden="true"><span class="flap"></span></div>'
 def P(n, pos, d=0, cls='', lazy=True, img_cls=''):
     """AI-painted cut-out (RunPod FLUX + rembg) in a depth wrapper; pos = CSS for the wrapper."""
     lz = ' loading="lazy"' if lazy else ''
@@ -199,7 +200,7 @@ LEAVES = '<svg class="leaves" viewBox="0 0 1200 40" preserveAspectRatio="xMidYMa
 TORAN = '<div class="art top toran-x" aria-hidden="true"><img src="img/art/toran.webp" alt="" loading="lazy" decoding="async"></div>'
 FIRE2 = ('<svg class="art bot fire" viewBox="0 0 400 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect y="96" width="400" height="24" fill="#4A0A16"/>'
          '<path d="M0 96H400" stroke="#C9A15A" stroke-width="2"/>' + ''.join(marigold(x, 106, .9) for x in range(10, 400, 18)) + '</svg>')
-FAN_DOC = lambda n, r: f'<div class="doc"><i></i><div><b>{n}</b>{r}</div></div>'
+FAN_DOC = lambda n, r, ph='': (f'<div class="doc"><img src="img/team/{ph}.webp" alt="{n}" loading="lazy" decoding="async">' if ph else '<div class="doc"><i></i>') + f'<div><b>{n}</b>{r}</div></div>'
 
 def widen(svg, kind, W=1200):
     m = re.match(r'<svg class="([^"]+)" viewBox="0 0 400 (\d+)"([^>]*)>(.*)</svg>$', svg, re.S)
@@ -485,7 +486,7 @@ input:focus,select:focus{outline:none;border-bottom-color:#7A1426}
 .cg{display:block;transform-origin:0 0}.corner.r .cg{transform-origin:100% 0}
 @media (min-width:960px){.wdonly{display:block}.phonly{display:none}}
 /* review fixes (Dec 2) */
-.fitw{transform-origin:50% 0}
+.fitw{transform-origin:50% 0;padding-bottom:12px}
 .jharokha{max-width:470px!important;height:min(48svh,440px)!important}
 .lans{left:21%!important;right:21%!important;top:15%!important}
 .lamp{width:clamp(40px,12.5vw,66px)!important}
@@ -504,6 +505,42 @@ input:focus,select:focus{outline:none;border-bottom-color:#7A1426}
 .hang img{width:clamp(22px,6vw,34px)!important}
 @media (max-height:820px){.s-invite{--band:33svh}}
 @media (max-height:620px){.s-invite{--band:30svh}.s-phere{--band:19svh}}
+/* review fixes 2 (Dec 2) */
+.scene>.in{z-index:24}
+.taphint{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:8px;font-family:var(--display);font-size:13px;color:var(--maroon);transition:opacity .4s,transform .4s}
+.taphint svg{width:20px;height:20px;animation:tap 1.2s ease-in-out infinite}
+@keyframes tap{50%{transform:translateY(-4px) scale(.92)}}
+.taphint.done{opacity:0;transform:translateY(-4px);pointer-events:none;height:0;margin:0;overflow:hidden}
+.lans.hint .lan .lamp{animation:invite 1.6s ease-in-out infinite}
+.lans.hint .lan:nth-child(2) .lamp{animation-delay:.25s}.lans.hint .lan:nth-child(3) .lamp{animation-delay:.5s}
+@keyframes invite{50%{filter:grayscale(0) brightness(1.08) drop-shadow(0 0 10px var(--c)) drop-shadow(0 0 18px var(--c))}}
+.lans.hint .lan:first-child:after{content:"";position:absolute;left:50%;bottom:-2px;width:46px;height:46px;margin-left:-23px;border-radius:50%;border:2px solid rgba(255,230,170,.9);animation:ring 1.6s ease-out infinite;pointer-events:none}
+@keyframes ring{from{transform:scale(.5);opacity:1}to{transform:scale(1.5);opacity:0}}
+.lan{position:relative}
+.flap{display:block;aspect-ratio:150/139;background:url(img/art/bird-sprite.webp) 0 0/300% 100% no-repeat}
+.flyer .flap{animation:flapS .26s steps(1) infinite}
+@keyframes flapS{0%{background-position:0 0}50%{background-position:50% 0}}
+@keyframes perchpos{to{background-position:100% 0}}
+.bird{width:44px!important}
+.bird.flap{animation:fly 3.4s cubic-bezier(.35,.1,.3,1) both 1.2s,flapS .26s steps(1) 13 1.2s,perchpos .01s 4.6s forwards}
+.perch{position:relative;display:inline-block}
+.pbird{position:absolute;left:50%;bottom:58%;width:34px;margin-left:-31px;opacity:0;pointer-events:none}
+.s-family.on .pbird{animation:perchin 2.4s cubic-bezier(.3,.1,.3,1) .5s both,flapS .26s steps(1) .5s 10,perchpos .01s 2.9s forwards}
+@keyframes perchin{0%{opacity:1;transform:translate(60vw,-30svh) scale(.8)}60%{transform:translate(16vw,-9svh) scale(.95)}100%{opacity:1;transform:none}}
+.doc img{flex:none;width:42px;height:42px;border-radius:50%;object-fit:cover;object-position:50% 20%;box-shadow:0 0 0 2px #C9A15A,0 0 12px rgba(255,210,122,.35)}
+.s-reception.on .doc{animation:lightup .8s var(--ease) both}
+.s-reception.on .doc:nth-child(1){animation-delay:0.35s}.s-reception.on .doc:nth-child(2){animation-delay:0.47s}.s-reception.on .doc:nth-child(3){animation-delay:0.59s}.s-reception.on .doc:nth-child(4){animation-delay:0.71s}.s-reception.on .doc:nth-child(5){animation-delay:0.83s}.s-reception.on .doc:nth-child(6){animation-delay:0.95s}
+@keyframes lightup{from{box-shadow:0 0 0 rgba(255,210,122,0);border-color:rgba(255,214,150,.25)}50%{box-shadow:0 0 22px rgba(255,210,122,.45);border-color:#FFD27A}to{box-shadow:0 0 0 rgba(255,210,122,0)}}
+.press2{margin-top:12px;padding:10px 10px 12px;border-radius:14px;border:1px solid #C9A15A;background:linear-gradient(180deg,rgba(255,224,160,.14),rgba(255,224,160,.04));position:relative;overflow:hidden}
+.press2:after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-50%;background:linear-gradient(90deg,transparent,rgba(255,240,200,.25),transparent);transform:skewX(-20deg)}
+.s-reception.on .press2:after{animation:shine 2.4s ease-in-out 1.2s 2}
+@keyframes shine{to{left:130%}}
+.pk{font-family:var(--display);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#FFD18A;margin-bottom:8px}
+.plogos{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.plogos span{background:#FFFDF6;border-radius:8px;height:34px;display:flex;align-items:center;justify-content:center;padding:3px 6px}
+.plogos img{max-height:100%;max-width:100%;object-fit:contain}
+@media (min-width:960px){.plogos{grid-template-columns:repeat(6,1fr)}.plogos span{height:40px}}
+@media (max-height:620px){.press2{display:none}}
 /* fit: small phones */
 @media (max-height:720px){:root{--top:calc(env(safe-area-inset-top) + 90px)}
  h1,h2{font-size:clamp(1.4rem,6vw,2.1rem)}.help div{padding:8px 12px}.help p{font-size:.82rem}.press,.venue,.for{display:none}
@@ -551,7 +588,7 @@ def scene(cls, sid, chap, inner, art='', extra_attr='', frame='thin'):
 
 DISC = 'Information, not a diagnosis. Drips and medicines only after a doctor\'s assessment. No result is guaranteed.'
 SCENES = ''.join([
- scene('s-invite', 'invite', 'The invite', f'''<div class="kal line"><img class="kalash" src="img/art/kalash.webp" alt="" decoding="async"><span class="bird" aria-hidden="true"><img src="img/art/redbird.webp" alt="" decoding="async"></span></div>
+ scene('s-invite', 'invite', 'The invite', f'''<div class="kal line"><img class="kalash" src="img/art/kalash.webp" alt="" decoding="async"><span class="bird flap" aria-hidden="true"></span></div>
 <span class="chap line">You're invited</span>
 <h1 class="line">Months of planning. A week of functions. <em>Every photo, every night.</em></h1>
 <p class="cap line">Haldi in the morning, sangeet till 2 am, the pheras the next day. The wedding asks a lot of you, and it starts weeks before.</p>
@@ -600,15 +637,15 @@ SCENES = ''.join([
 <p class="cap line" id="planFor">Pick your goals and the date above, and this becomes your plan.</p>
 <ol class="steps line" id="stepList"></ol><div class="addon line" id="addon"></div>''', widen(FIRE2, 'fire') + DECO('24svh', '<div class="fireglow"></div>' + P('havan','left:50%;margin-left:-18%;bottom:10%;height:78%',.3,'',True,'flick') + ''.join(f'<i class="ember" style="left:{40+k*2.6}%;animation-delay:-{k*.37:.2f}s"></i>' for k in range(8)))),
  scene('s-family', 'family', 'Family', '''<span class="chap line">The family</span>
-<h2 class="line">Safe first. <em>Bring the whole family.</em></h2>
+<h2 class="line">Safe first. <em>Bring the who<span class="perch">l<span class="pbird flap" aria-hidden="true"></span></span>e family.</em></h2>
 <p class="cap line">Weddings are a family affair, and so is getting ready for one.</p>
 <div class="help line"><div><b>Nothing new in the last week</b><p>We finish 5 to 7 days before the first function, so there are no surprises.</p></div>
-<div><b>Booking for a group?</b><p>Bride, groom, parents, the bridal party. [Group or bridal package to confirm]</p></div></div>''', FLY + widen(base(150, True), 'base') + DECO('22svh', P('jhula','left:50%;margin-left:-13%;bottom:22%;height:76%',.3,'',True,'rock') + P('tulsi','left:6%;bottom:20%;height:52%',.5) + P('tulsi','right:6%;bottom:20%;height:46%',.5,'wdonly'))),
+<div><b>Booking for a group?</b><p>Bride, groom, parents, the bridal party. [Group or bridal package to confirm]</p></div></div>''', widen(base(150, True), 'base') + DECO('22svh', P('jhula','left:50%;margin-left:-13%;bottom:22%;height:76%',.3,'',True,'rock') + P('tulsi','left:6%;bottom:20%;height:52%',.5) + P('tulsi','right:6%;bottom:20%;height:46%',.5,'wdonly'))),
  scene('s-reception dark', 'aliv', 'Reception', '''<span class="chap line">Reception &middot; Who's looking after you</span>
 <h2 class="line">Doctors first. <em>Then the drips.</em></h2>
 <p class="cap line">ALIV Regenerative Wellness: super-specialised doctors, ICU-trained nurses, clinics in Pune and Mumbai.</p>
-<div class="docs line">''' + ''.join(FAN_DOC(n, r) for n, r in [('Dr. Sunita Tandulwadkar', 'Medical Director &amp; Founder'), ('Dr. Rajesh Tandulwadkar', 'Medical Director'), ('Rishi Tandulwadkar', 'Founder &amp; CEO'), ('Dr. Samta Singhania', 'ObGyn'), ('[Skin lead]', '[To confirm]'), ('Dr. Labhdy Nirmal', 'Thyroid')]) + '''</div>
-<div class="press line"><span>As featured in</span><span>Femina</span><span>Mid-day</span><span>Pune Times</span><span>Pune Mirror</span><span>Sakal</span></div>''', '<div class="stars" aria-hidden="true"></div>' + FIREWORKS + DECO('18svh', P('palace','left:0;right:0;bottom:0;height:100%',.2,'full'))),
+<div class="docs line">''' + ''.join(FAN_DOC(n, r, ph) for n, r, ph in [('Dr. Sunita Tandulwadkar', 'Medical Director &amp; Founder', 'Dr-Sunita'), ('Dr. Rajesh Tandulwadkar', 'Medical Director', 'Dr-Rajesh'), ('Rishi Tandulwadkar', 'Founder &amp; CEO', 'rishi'), ('Dr. Samta Singhania', 'ObGyn', 'Dr-Samta'), ('[Skin lead]', '[To confirm]', ''), ('Dr. Labhdy Nirmal', 'Thyroid', 'Dr-Labdhy')]) + '''</div>
+<div class="press2 line"><p class="pk">As featured in</p><div class="plogos">''' + ''.join(f'<span><img src="img/press/{f}.webp" alt="{a}" loading="lazy" decoding="async"></span>' for f, a in [('femina','Femina'),('midday','Mid-day'),('pune-times','Pune Times'),('pune-mirror','Pune Mirror'),('sakal','Sakal'),('biospectrum','BioSpectrum')]) + '''</div></div>''', '<div class="stars" aria-hidden="true"></div>' + FIREWORKS + DECO('18svh', P('palace','left:0;right:0;bottom:0;height:100%',.2,'full'))),
  scene('s-faq', 'faq', 'Questions', f'''<span class="chap line">Before you RSVP</span>
 <h2 class="line">The questions <em>every couple asks.</em></h2>
 <div class="faq line"><details><summary>How early should I start?</summary><p>Two to three months gives the most room. Glow and energy can still help with less, and real weight change needs the most time.</p></details>
@@ -685,6 +722,7 @@ addEventListener('resize',onScroll);onScroll();
    ['After the wedding','A review, and a maintenance plan if you want to keep going.']].map(function(s,i){return {when:t[i],t:s[0],p:s[1]}})}
  function render(){var g=Object.keys(S.goals).filter(function(k){return S.goals[k]});
   $$('.scene[data-goal]').forEach(function(s){s.classList.toggle('off',g.length>0&&!S.goals[s.dataset.goal])});buildFilm();onScroll();
+  if(g.length){var lh=$('#lans');if(lh)lh.classList.remove('hint');var th=$('#taphint');if(th)th.classList.add('done')}
   var a=$('#all'),three=g.length===3;a.setAttribute('aria-pressed',three);a.textContent=three?'All three lit':'Light all three';
   var miss=['glow','energy','weight'].filter(function(k){return g.length&&!S.goals[k]});
   $('#addon').innerHTML=miss.map(function(k){return '<button type="button" data-add="'+k+'">+ Add '+NAMES[k].toLowerCase()+'</button>'}).join('');
@@ -696,7 +734,7 @@ addEventListener('resize',onScroll);onScroll();
   $('#sum').textContent=sumTxt;$('#hInterest').value=g.map(function(x){return NAMES[x]}).join(', ');$('#hGoal').value=g.join(',');$('#hPlan').value=sumTxt}
  render();
  function fit(){all.forEach(function(s){if(s.classList.contains('off'))return;var n=s.querySelector('.in'),w=n.firstElementChild;w.style.transform='';w.style.marginBottom='';
-  var h=n.clientHeight,H=w.scrollHeight;if(H>h+1){var r=Math.max(.6,h/H);w.style.transform='scale('+r.toFixed(3)+')';w.style.marginBottom=(-(H*(1-r))).toFixed(0)+'px'}})}
+  var h=n.clientHeight,H=w.scrollHeight+14;if(H>h+1){var r=Math.max(.6,h/H);w.style.transform='scale('+r.toFixed(3)+')';w.style.marginBottom=(-(H*(1-r))).toFixed(0)+'px'}})}
  fit();addEventListener('resize',fit);addEventListener('load',fit);if(document.fonts)document.fonts.ready.then(fit);
  document.addEventListener('toggle',function(){fit()},true);
  var _r=render;render=function(){_r();fit()};
