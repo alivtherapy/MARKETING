@@ -38,7 +38,7 @@ def corner(flip):
         g.append(L(x, y, rf(-60, 150), rf(1.4, 2.6), random.choice(G)))
     for _ in range(7): g.append(jasmine(rf(20, 120), rf(10, 65)))
     t = ' transform="translate(200 0) scale(-1 1)"' if flip else ''
-    return f'<svg viewBox="0 0 200 150" class="corner {"r" if flip else "l"}" aria-hidden="true"><g class="cg"><g{t}>{"".join(g)}</g></g></svg>'
+    return f'<span class="corner {"r" if flip else "l"}"><span class="cg"><img src="img/art/corner.webp" alt="" decoding="async"></span></span>'
 
 def garland(x, y0, y1, white=True):
     s = f'<line x1="{x}" y1="{y0}" x2="{x}" y2="{y1}" stroke="#7A5A2E" stroke-width=".6"/>'
@@ -121,16 +121,11 @@ def lantern_svg(lit=False, col='#F2B640'):
 
 def goal_btn(i, key, label, sub, col):
     return (f'<button class="goal lan" type="button" data-goal="{key}" aria-pressed="false" style="--c:{col};--d:{[30,52,30][i]}px;animation-delay:-{i*.7}s">'
-            f'<span class="chain"></span>{lantern_svg()}<b>{label}</b><small>{sub}</small></button>')
+            f'<span class="chain"></span><img class="lamp" src="img/art/lantern_{dict(glow="gold",energy="orange",weight="green")[key]}.webp" alt="" loading="lazy" decoding="async"><b>{label}</b><small>{sub}</small></button>')
 
-JHAROKHA = '''<div class="jharokha"><svg class="arch" viewBox="0 0 300 260" preserveAspectRatio="none" aria-hidden="true">
-<path d="M34 252V118C34 92 48 80 62 78C66 56 84 44 104 44C114 24 132 14 150 12C168 14 186 24 196 44C216 44 234 56 238 78C252 80 266 92 266 118V252Z" fill="url(#dusk)"/>
-<path d="M34 252V118C34 92 48 80 62 78C66 56 84 44 104 44C114 24 132 14 150 12C168 14 186 24 196 44C216 44 234 56 238 78C252 80 266 92 266 118V252" fill="none" stroke="#EAD8AE" stroke-width="14"/>
-<path d="M34 252V118C34 92 48 80 62 78C66 56 84 44 104 44C114 24 132 14 150 12C168 14 186 24 196 44C216 44 234 56 238 78C252 80 266 92 266 118V252" fill="none" stroke="#C9A15A" stroke-width="2.5"/>
-<g fill="#FFF6D8">''' + ''.join(f'<circle cx="{rf(50,250,0)}" cy="{rf(30,200,0)}" r="{rf(.5,1.4)}" opacity="{rf(.4,1)}"/>' for _ in range(24)) + '''</g>
-<rect x="20" y="236" width="260" height="24" fill="#D9C08E"/><rect x="20" y="236" width="260" height="4" fill="#C9A15A"/></svg>
+JHAROKHA = '''<div class="jharokha"><div class="dusk"></div><img class="arch" src="img/art/jharokha.webp" alt="" loading="lazy" decoding="async">
 <div class="lans" role="group" aria-label="Goals">''' + goal_btn(0, 'glow', 'Glow', 'Skin that holds up', '#F2B640') + goal_btn(1, 'energy', 'Energy', 'For every function', '#F07A3A') + goal_btn(2, 'weight', 'Weight', 'Feel strong, fit right', '#5FB07A') + '''</div>
-<svg class="parrot" id="parrot" viewBox="0 0 30 40" aria-hidden="true"><path d="M14 18C10 26 8 32 4 40L9 40C13 32 16 26 18 20Z" fill="#3F8A3A"/><ellipse cx="15" cy="16" rx="7" ry="10" fill="#5FB04A"/><circle cx="16" cy="6" r="5.5" fill="#6FC254"/><path d="M21 5C25 6 25 10 21 10Z" fill="#C0283C"/><circle cx="17.5" cy="5" r="1" fill="#222"/></svg></div>'''
+<img class="parrot" id="parrot" src="img/art/parrot.webp" alt="" loading="lazy" decoding="async"></div>'''
 
 DIYAS = base(90, False, ''.join(f'<use href="#diya" x="{x}" y="{38}" class="d" style="animation-delay:{i*.25}s"/>' for i, x in enumerate([70, 135, 200, 265, 330])))
 
@@ -140,7 +135,7 @@ URLIS = base(100, False, ''.join(
     '<g transform="translate(200 50)"><ellipse rx="20" ry="5" fill="#C9973E"/><path d="M-20 0C-18 12 18 12 20 0Z" fill="url(#brass)"/><ellipse rx="17" ry="3.5" fill="#E8B23A"/></g>')
 
 NIGHT_LANTERNS = '<div class="art top hang" aria-hidden="true">' + ''.join(
-    f'<span style="--d:{d}px;animation-delay:-{i*.8}s;--c:{c}">{lantern_svg(True, c)}</span>' for i, (d, c) in enumerate([(18, '#F07A3A'), (40, '#F2B640'), (24, '#E0406E'), (46, '#F07A3A'), (20, '#F2B640')])) + '</div>'
+    f'<span style="--d:{d}px;animation-delay:-{i*.8}s;--c:{c}"><img src="img/art/lantern_{n}.webp" alt="" loading="lazy" decoding="async"></span>' for i, (d, c, n) in enumerate([(18, '#F07A3A', 'orange'), (40, '#F2B640', 'gold'), (24, '#E0406E', 'pink'), (46, '#F07A3A', 'orange'), (20, '#5FB07A', 'green')])) + '</div>'
 
 HENNA = ('<svg class="art bot henna" viewBox="0 0 400 70" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect y="14" width="400" height="56" fill="#1D3A2A"/>'
          '<path d="M0 14H400" stroke="#C9A15A" stroke-width="2"/><g fill="none" stroke="#C9A15A" stroke-width="1" opacity=".8">' +
@@ -183,7 +178,18 @@ FIREWORKS = '<div class="fws" aria-hidden="true">' + burst(22, 30, '#FFD27A', 0)
 CHHATRI = base(150, True, '''<g transform="translate(200 98)"><path d="M-44 0H44" stroke="#C9A15A" stroke-width="4"/><rect x="-38" y="-40" width="6" height="40" fill="#E3C99A"/><rect x="32" y="-40" width="6" height="40" fill="#E3C99A"/>
 <rect x="-3" y="-40" width="6" height="40" fill="#E3C99A"/><path d="M-48-40H48L40-48H-40Z" fill="#D9C08E"/><path d="M-36-48Q0-96 36-48Z" fill="#EAD8AE" stroke="#C9A15A"/><path d="M0-84V-96" stroke="#B8892E" stroke-width="2"/><circle cy="-98" r="3" fill="#B8892E"/></g>''')
 
-FLY = '''<div class="flyer" aria-hidden="true"><span><svg viewBox="0 0 40 24"><path d="M6 14C12 8 24 8 30 11C33 9 36 9 38 11L34 12.5C32 16 24 19 14 17L2 19Z" fill="#C2185B"/><path class="wing" d="M18 12C16 2 22-2 28 0C24 4 22 8 22 13Z" fill="#E0406E"/></svg></span></div>'''
+FLY = '<div class="flyer" aria-hidden="true"><span><img src="img/art/redbird.webp" alt="" loading="lazy" decoding="async"></span></div>'
+def P(n, pos, d=0, cls='', lazy=True, img_cls=''):
+    """AI-painted cut-out (RunPod FLUX + rembg) in a depth wrapper; pos = CSS for the wrapper."""
+    lz = ' loading="lazy"' if lazy else ''
+    return f'<div class="dz {cls}" style="--d:{d};{pos}"><img class="{img_cls}" src="img/art/{n}.webp" alt=""{lz} decoding="async"></div>'
+def DECO(h, inner, extra=''):
+    return f'<div class="art bot deco{extra}" style="height:{h}" aria-hidden="true">{inner}</div>'
+LEAVES = ('<svg class="leaves" viewBox="0 0 1200 40" preserveAspectRatio="xMidYMax slice" aria-hidden="true">' + leafbed(1200, 16, 38, 110) +
+          ''.join(rose(x, 36, .9) for x in range(40, 1200, 130)) + '</svg>')
+TORAN = '<div class="art top toran-x" aria-hidden="true"><img src="img/art/toran.webp" alt="" loading="lazy" decoding="async"></div>'
+FIRE2 = ('<svg class="art bot fire" viewBox="0 0 400 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect y="96" width="400" height="24" fill="#4A0A16"/>'
+         '<path d="M0 96H400" stroke="#C9A15A" stroke-width="2"/>' + ''.join(marigold(x, 106, .9) for x in range(10, 400, 18)) + '</svg>')
 FAN_DOC = lambda n, r: f'<div class="doc"><i></i><div><b>{n}</b>{r}</div></div>'
 
 def widen(svg, kind, W=1200):
@@ -236,11 +242,10 @@ main{position:relative;max-width:760px;margin:0 auto;background:var(--paper);
  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .25 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
 /* persistent palace frame: pillars + jasmine corners */
 .frame{position:fixed;top:0;bottom:0;left:50%;width:min(100vw,760px);transform:translateX(-50%);pointer-events:none;z-index:20}
-.pillar{position:absolute;top:0;bottom:0;width:var(--pw);overflow:hidden;background:
- linear-gradient(90deg,#D9C08E 0 6%,#F3E6C6 6% 14%,#EAD8AE 14% 18%,#F6ECD2 18% 82%,#EAD8AE 82% 86%,#F3E6C6 86% 94%,#D9C08E 94%);
- box-shadow:inset 0 0 0 1px #CDB27C,0 0 18px rgba(60,30,10,.12);transition:transform .9s var(--ease)}
+.pillar{position:absolute;top:0;bottom:0;width:var(--pw);overflow:hidden;background:#EFE2C2;box-shadow:0 0 18px rgba(60,30,10,.14);transition:transform .9s var(--ease)}
+.pillar:before{content:"";position:absolute;left:0;right:0;top:0;aspect-ratio:160/148;background:url(img/art/pillar-cap.webp) center top/100% auto no-repeat;z-index:1}
 .pillar.l{left:0}.pillar.r{right:0}
-.pillar:after{content:"";position:absolute;left:0;right:0;top:-60px;bottom:-60px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='56' viewBox='0 0 40 56'%3E%3Cg fill='%23C9A15A'%3E%3Cpath d='M20 10c-4 6-4 12 0 16 4-4 4-10 0-16z'/%3E%3Cpath d='M20 26c-6-1-10 2-12 6 5 1 9-1 12-6zM20 26c6-1 10 2 12 6-5 1-9-1-12-6z'/%3E%3Ccircle cx='20' cy='38' r='2'/%3E%3C/g%3E%3C/svg%3E") center 0/46% auto repeat-y;transform:translate3d(0,var(--sy,0px),0);will-change:transform}
+.pillar:after{content:"";position:absolute;left:0;right:0;top:-120px;bottom:-120px;background:url(img/art/pillar-shaft.webp) center 0/100% auto repeat-y;transform:translate3d(0,var(--sy,0px),0);will-change:transform}
 .corner{position:absolute;top:-6px;width:min(38vw,250px);transition:transform 1s var(--ease) .1s,opacity .8s .1s}
 .corner.l{left:-14px}.corner.r{right:-14px}
 .frame.thin .pillar.l{transform:translateX(-60%)}.frame.thin .pillar.r{transform:translateX(60%)}.frame.thin .corner{transform:translateY(-28%) scale(.86)}
@@ -438,6 +443,39 @@ input:focus,select:focus{outline:none;border-bottom-color:#7A1426}
 .stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:#FFF6D8;animation:tw 2.2s ease-in-out infinite alternate}
 .no-js .art{--in:0px}
 @media (prefers-reduced-motion:reduce){.scene .art{--in:0px}}
+/* AI art layers (RunPod FLUX-schnell + rembg cut-outs in img/art/) */
+.deco{position:absolute;left:0;right:0;bottom:0}
+.deco .dz{position:absolute}.deco .dz img{display:block;height:100%;width:auto;margin:0 auto}
+.deco .dz.full img{width:100%;object-fit:cover;object-position:center bottom}
+.deco .leaves{width:100%;height:100%;display:block}
+.wdonly{display:none}
+.swayb{transform-origin:50% 100%;animation:sway3 7s ease-in-out infinite alternate}@keyframes sway3{from{transform:rotate(-1.2deg)}to{transform:rotate(1.2deg)}}
+.peck{transform-origin:60% 100%;animation:peck 6s ease-in-out infinite}
+.bounce{transform-origin:50% 100%;animation:bnc .9s ease-in-out infinite alternate}@keyframes bnc{to{transform:translateY(-4%) rotate(-2deg)}}
+.rock{transform-origin:50% 0;animation:rock 4s ease-in-out infinite alternate}
+.flick{transform-origin:50% 100%;animation:flk 1.6s ease-in-out infinite alternate}@keyframes flk{50%{transform:scale(1.02,.98)}to{transform:scale(.99,1.03)}}
+.diya:after{content:"";position:absolute;left:50%;top:-60%;width:120%;aspect-ratio:1;margin-left:-60%;border-radius:50%;background:radial-gradient(rgba(255,190,90,.55),transparent 65%);animation:tw 1.2s ease-in-out infinite alternate}
+.fireglow{position:absolute;left:50%;bottom:20%;width:70%;aspect-ratio:1;margin-left:-35%;border-radius:50%;background:radial-gradient(rgba(255,150,40,.55),transparent 62%);animation:tw 1.1s ease-in-out infinite alternate}
+.ember{position:absolute;bottom:45%;width:4px;height:4px;border-radius:50%;background:#FFC266;box-shadow:0 0 6px #FF8A1E;animation:rise2 2.6s linear infinite}
+@keyframes rise2{from{transform:translateY(0);opacity:1}to{transform:translate(8px,-14svh);opacity:0}}
+.toran-x{height:13svh;top:calc(max(8px,env(safe-area-inset-top)) + 80px);z-index:21;overflow:hidden}
+.toran-x img{display:block;width:max(100%,560px);height:100%;object-fit:cover;object-position:center top;margin:0 auto}
+.s-haldi .toran-x{height:14svh}
+.dusk{position:absolute;left:19%;right:19%;top:14%;bottom:12%;border-radius:40% 40% 4px 4px/22% 22% 4px 4px;background:linear-gradient(#1D2C4F,#4A3A66 60%,#B0607A);overflow:hidden}
+.dusk:after{content:"";position:absolute;inset:0;background-image:radial-gradient(1px 1px at 20% 30%,#FFF6D8,transparent),radial-gradient(1px 1px at 70% 20%,#FFF6D8,transparent),radial-gradient(1.5px 1.5px at 45% 55%,#FFF6D8,transparent),radial-gradient(1px 1px at 85% 60%,#FFF6D8,transparent),radial-gradient(1px 1px at 30% 75%,#FFF6D8,transparent)}
+.arch{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.lans{left:22%!important;right:22%!important;top:16%!important}
+.lamp{width:clamp(34px,10vw,54px);height:auto;filter:grayscale(.55) brightness(.72);transition:filter .45s,transform .15s}
+.lan[aria-pressed=true] .lamp{filter:brightness(1.15) drop-shadow(0 0 10px var(--c)) drop-shadow(0 0 22px var(--c))}
+.lan:active .lamp{transform:scale(.94)}
+.parrot{width:38px!important;bottom:9%!important}
+.hang img{width:clamp(20px,6vw,32px);height:auto;filter:drop-shadow(0 0 8px var(--c)) drop-shadow(0 0 18px var(--c))}
+.kalash{width:100%;height:100%;object-fit:contain}
+.bird{width:40px!important}.bird img{width:100%;display:block;transform:scaleX(-1)}
+.flyer span{width:34px!important}.flyer img{width:100%;display:block}
+.corner{display:block}.corner img{display:block;width:100%;transform:scaleY(-1)}.corner.r img{transform:scale(-1,-1)}
+.cg{display:block;transform-origin:0 0}.corner.r .cg{transform-origin:100% 0}
+@media (min-width:960px){.wdonly{display:block}.phonly{display:none}}
 /* fit: small phones */
 @media (max-height:720px){:root{--top:calc(env(safe-area-inset-top) + 90px)}
  h1,h2{font-size:clamp(1.4rem,6vw,2.1rem)}.help div{padding:8px 12px}.help p{font-size:.82rem}.press,.venue,.for{display:none}
@@ -485,11 +523,14 @@ def scene(cls, sid, chap, inner, art='', extra_attr='', frame='thin'):
 
 DISC = 'Information, not a diagnosis. Drips and medicines only after a doctor\'s assessment. No result is guaranteed.'
 SCENES = ''.join([
- scene('s-invite', 'invite', 'The invite', f'''<div class="kal line">{KALASH}{BIRD}</div>
+ scene('s-invite', 'invite', 'The invite', f'''<div class="kal line"><img class="kalash" src="img/art/kalash.webp" alt="" decoding="async"><span class="bird" aria-hidden="true"><img src="img/art/redbird.webp" alt="" decoding="async"></span></div>
 <span class="chap line">You're invited</span>
 <h1 class="line">Months of planning. A week of functions. <em>Every photo, every night.</em></h1>
 <p class="cap line">Haldi in the morning, sangeet till 2 am, the pheras the next day. The wedding asks a lot of you, and it starts weeks before.</p>
-<div class="line"><span class="count"><b id="wk">&mdash;</b><span id="wkTxt">weeks to go. Tell us the date ahead.</span></span></div>''', FLY + widen(GARDEN, 'garden'), frame='full'),
+<div class="line"><span class="count"><b id="wk">&mdash;</b><span id="wkTxt">weeks to go. Tell us the date ahead.</span></span></div>''', FLY + DECO('42svh', P('hills','left:0;right:0;bottom:20%;height:42%',-.6,'full',False) + P('jaali','left:0;right:0;bottom:11%;height:13%',.2,'full',False)
+ + P('tree','left:-6%;bottom:12%;height:82%',.3,'',False,'swayb') + P('tree','right:-4%;bottom:12%;height:74%',.3,'wdonly',True,'swayb')
+ + P('peacock','right:10%;bottom:16%;height:50%',.4,'',False,'peck') + P('shrub','right:-7%;bottom:4%;height:42%',.7,'phonly',False)
+ + P('shrub','left:22%;bottom:4%;height:34%',.7,'wdonly') + '<div class="dz" style="--d:1;left:0;right:0;bottom:0;height:17%">' + LEAVES + '</div>'), frame='full'),
  scene('s-pick', 'plan', 'Lanterns', f'''<span class="chap line">Light your lanterns</span>
 <h2 class="line">What do you want for <em>the big week?</em></h2>
 <p class="cap line">Tap as many as you like. Your plan builds around all of them.</p>
@@ -502,14 +543,14 @@ SCENES = ''.join([
 <button class="chip" type="button" data-v="lt4" aria-pressed="false">Under 4 weeks</button><button class="chip" type="button" data-v="1to3" aria-pressed="false">1 to 3 months</button><button class="chip" type="button" data-v="3plus" aria-pressed="false">3+ months</button></div></div>
 <div class="q line"><h3>Who is it for?</h3><div class="chips" role="group" aria-label="Who it is for" data-q="who">
 <button class="chip" type="button" data-v="Bride" aria-pressed="false">Bride</button><button class="chip" type="button" data-v="Groom" aria-pressed="false">Groom</button><button class="chip" type="button" data-v="Family" aria-pressed="false">Family or bridal party</button></div></div>
-<a class="btn go line" href="#haldi" id="see">See my plan &darr;</a>''', toran(cls='ph') + toran(1200, cls='wd') + widen(DIYAS, 'base'), frame='full'),
+<a class="btn go line" href="#haldi" id="see">See my plan &darr;</a>''', TORAN + widen(base(90, False), 'base') + DECO('13svh', ''.join(P('diya', f'left:{x}%;bottom:42%;height:34%', .4, 'diya') for x in (8, 27, 46, 65, 84))), frame='full'),
  scene('s-haldi', 'haldi', 'Haldi', '''<span class="chap line">Haldi &middot; Glow</span>
 <h2 class="line">Skin that's ready <em>before the haldi.</em></h2>
 <p class="cap line">Glow comes from what's underneath: sleep, water, food and the levels your skin runs on. We check those first, then add what helps.</p>
 <div class="help line"><div><b>Check</b><p>Iron, B12 and vitamin D, which show up in skin and hair.</p></div>
 <div><b>Basics</b><p>Sleep before midnight, 3 litres of water, protein at every meal.</p></div>
 <div><b>[Glow drip name]</b><p>[Ingredients to confirm]. Your doctor decides if it fits.</p><span class="tier">Evidence label to add</span></div></div>''',
-  '<div class="rays" aria-hidden="true"></div>' + toran(dense=True, cls='ph') + toran(1200, dense=True, cls='wd') + '<div class="petals" data-kind="marigold"></div>' + widen(URLIS, 'base'), ' data-goal="glow"'),
+  '<div class="rays" aria-hidden="true"></div>' + TORAN + '<div class="petals" data-kind="marigold"></div>' + widen(base(100, False), 'base') + DECO('12svh', P('urli','left:4%;bottom:26%;height:52%',.4) + P('urli','left:50%;margin-left:-14%;bottom:30%;height:44%',.4) + P('urli','right:4%;bottom:26%;height:52%',.4)), ' data-goal="glow"'),
  scene('s-mehendi dark', 'mehendi', 'Mehendi', '''<span class="chap line">Mehendi &middot; Energy</span>
 <h2 class="line">Hours of sitting. <em>Then the sangeet.</em></h2>
 <p class="cap line">Late nights back to back drain you fast. We look for what's running low, then plan around the functions.</p>
@@ -524,28 +565,28 @@ SCENES = ''.join([
 <div><b>Basics</b><p>Protein first, zone 2 walks, a 10 to 11 hour eating window.</p></div>
 <div><b>Medical support</b><p>Only if your doctor advises it after the checks.</p></div></div>
 <p class="sub line" id="wtNote" hidden>With under 4 weeks to go, we'll focus on energy, glow and feeling good. Real weight change takes longer.</p>''',
-  lights(cls='ph') + lights(1200, 'wd') + '<div class="petals" data-kind="confetti"></div>' + widen(DHOL, 'base'), ' data-goal="weight"'),
+  lights(cls='ph') + lights(1200, 'wd') + '<div class="petals" data-kind="confetti"></div>' + widen(base(110, False), 'base') + DECO('13svh', P('dhol','left:50%;margin-left:-15%;bottom:22%;height:70%',.4,'',True,'bounce')), ' data-goal="weight"'),
  scene('s-phere dark', 'steps', 'Saat phere', '''<span class="chap line">Saat phere &middot; Your plan</span>
 <h2 class="line">Seven steps, <em>timed to your date.</em></h2>
 <p class="cap line" id="planFor">Pick your goals and the date above, and this becomes your plan.</p>
-<ol class="steps line" id="stepList"></ol><div class="addon line" id="addon"></div>''', widen(FIRE, 'fire')),
+<ol class="steps line" id="stepList"></ol><div class="addon line" id="addon"></div>''', widen(FIRE2, 'fire') + DECO('24svh', '<div class="fireglow"></div>' + P('havan','left:50%;margin-left:-18%;bottom:10%;height:78%',.3,'',True,'flick') + ''.join(f'<i class="ember" style="left:{40+k*2.6}%;animation-delay:-{k*.37:.2f}s"></i>' for k in range(8)))),
  scene('s-family', 'family', 'Family', '''<span class="chap line">The family</span>
 <h2 class="line">Safe first. <em>Bring the whole family.</em></h2>
 <p class="cap line">Weddings are a family affair, and so is getting ready for one.</p>
 <div class="help line"><div><b>Nothing new in the last week</b><p>We finish 5 to 7 days before the first function, so there are no surprises.</p></div>
-<div><b>Booking for a group?</b><p>Bride, groom, parents, the bridal party. [Group or bridal package to confirm]</p></div></div>''', FLY + widen(JHULA, 'base')),
+<div><b>Booking for a group?</b><p>Bride, groom, parents, the bridal party. [Group or bridal package to confirm]</p></div></div>''', FLY + widen(base(150, True), 'base') + DECO('22svh', P('jhula','left:50%;margin-left:-13%;bottom:22%;height:76%',.3,'',True,'rock') + P('tulsi','left:6%;bottom:20%;height:52%',.5) + P('tulsi','right:6%;bottom:20%;height:46%',.5,'wdonly'))),
  scene('s-reception dark', 'aliv', 'Reception', '''<span class="chap line">Reception &middot; Who's looking after you</span>
 <h2 class="line">Doctors first. <em>Then the drips.</em></h2>
 <p class="cap line">ALIV Regenerative Wellness: super-specialised doctors, ICU-trained nurses, clinics in Pune and Mumbai.</p>
 <div class="docs line">''' + ''.join(FAN_DOC(n, r) for n, r in [('Dr. Sunita Tandulwadkar', 'Medical Director &amp; Founder'), ('Dr. Rajesh Tandulwadkar', 'Medical Director'), ('Rishi Tandulwadkar', 'Founder &amp; CEO'), ('Dr. Samta Singhania', 'ObGyn'), ('[Skin lead]', '[To confirm]'), ('Dr. Labhdy Nirmal', 'Thyroid')]) + '''</div>
-<div class="press line"><span>As featured in</span><span>Femina</span><span>Mid-day</span><span>Pune Times</span><span>Pune Mirror</span><span>Sakal</span></div>''', '<div class="stars" aria-hidden="true"></div>' + FIREWORKS + widen(PALACE, 'palace')),
+<div class="press line"><span>As featured in</span><span>Femina</span><span>Mid-day</span><span>Pune Times</span><span>Pune Mirror</span><span>Sakal</span></div>''', '<div class="stars" aria-hidden="true"></div>' + FIREWORKS + DECO('18svh', P('palace','left:0;right:0;bottom:0;height:100%',.2,'full'))),
  scene('s-faq', 'faq', 'Questions', f'''<span class="chap line">Before you RSVP</span>
 <h2 class="line">The questions <em>every couple asks.</em></h2>
 <div class="faq line"><details><summary>How early should I start?</summary><p>Two to three months gives the most room. Glow and energy can still help with less, and real weight change needs the most time.</p></details>
 <details><summary>The wedding is in 2 weeks. Is it too late?</summary><p>Not for checks, basics and energy. Your doctor will tell you honestly what fits the time left.</p></details>
 <details><summary>Can the groom or family join?</summary><p>Yes. Tell us who is coming and we'll plan visits together.</p></details>
 <details><summary>Is it safe right before the wedding?</summary><p>We finish 5 to 7 days before the first function and never start anything new in the last week.</p></details></div>
-<p class="disc line">{DISC}</p>''', widen(CHHATRI, 'base')),
+<p class="disc line">{DISC}</p>''', widen(base(150, True), 'base') + DECO('18svh', P('chhatri','left:50%;margin-left:-12%;bottom:24%;height:74%',.3) + P('shrub','right:-4%;bottom:10%;height:52%',.6))),
  scene('s-rsvp', 'rsvp', 'RSVP', f'''<div class="card line"><p class="kick">Shubh Vivah &middot; RSVP</p><h2>You're invited</h2>
 <p class="for">to a shaadi-prep consultation with ALIV's doctors</p><p class="summary" id="sum">Goals and date from above appear here.</p>
 <form method="post" class="lead-form" id="fm" novalidate>
@@ -575,7 +616,7 @@ JS = r'''
  function onScroll(){var vh=innerHeight,cur=0;scenes.forEach(function(s,i){var r=s.getBoundingClientRect(),p=Math.min(1,Math.max(0,(vh-r.top)/vh));
   ticks[i].style.setProperty('--p',p.toFixed(3));if(r.top<vh*.6)cur=i});
   var c=scenes[cur];lbl.textContent=(cur+1)+' / '+scenes.length+' · '+c.dataset.chap;
-  if(!RM){scenes.forEach(function(s){var r=s.getBoundingClientRect();if(r.bottom>-vh*.2&&r.top<vh*1.2)s.style.setProperty('--p',(r.top/vh).toFixed(3))});frame.style.setProperty('--sy',(-(scrollY*.22)%56).toFixed(1)+'px')}
+  if(!RM){scenes.forEach(function(s){var r=s.getBoundingClientRect();if(r.bottom>-vh*.2&&r.top<vh*1.2)s.style.setProperty('--p',(r.top/vh).toFixed(3))});frame.style.setProperty('--sy',(-(scrollY*.22)%100).toFixed(1)+'px')}
   frame.classList.toggle('thin',c.dataset.frame==='thin');document.body.classList.toggle('on-dark',c.classList.contains('dark'))}
  var tick=0;addEventListener('scroll',function(){if(!tick){tick=1;requestAnimationFrame(function(){tick=0;onScroll()})}},{passive:true});
  if(!RM&&matchMedia('(hover:hover) and (pointer:fine)').matches){var pm=0;addEventListener('pointermove',function(e){if(pm)return;pm=1;requestAnimationFrame(function(){pm=0;document.documentElement.style.setProperty('--mx',((e.clientX/innerWidth)*2-1).toFixed(3))})},{passive:true})}

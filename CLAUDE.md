@@ -186,6 +186,13 @@
   seeds (jobs: reference/runpod/jobs_shaadi.json, Pichwai miniature style, white bg) to /workspace/runpod-slim/ComfyUI/output/shaadi/
   + rembg venv at /workspace/shaadi/venv. MISTAKE: pod was left RUNNING idle ~17 h after a session restart (~$15). STOPPED Dec 2.
   RULE: every pod job must end with a self-stop inside the pod (runpodctl stop pod $RUNPOD_POD_ID) + a send_later check-in.
+- v0.6 AI art (Dec 2): 25 RunPod cut-outs (FLUX-schnell + rembg isnet, picks noted in reference/runpod/jobs_shaadi.json run)
+  in landing-pages/lp-shaadi/img/art/*.webp (573 KB total, q74, lazy except invite). Builder helpers P(name,pos,depth,cls,lazy,anim)
+  + DECO(height, inner) place them as .dz depth layers. Pillars = pillar-cap + pillar-shaft (shaft scrolls). Corners = corner.webp
+  flipped. Kept as drawn SVG: front leaves strip, jaali ground bands, henna border, string lights, marigold strip (flowerbed cut-out
+  failed). Jharokha opening has a CSS dusk sky behind. Tracking block injected from lp-weight-management on the live file only.
+  Downloads: exec-pod base64 parts <1 MiB (tool saves big outputs to files). Pods used Dec 2: rdmlw40qwaewbg (34 min, ~$0.61),
+  qshaz2tdi6bmz7 (2 min) both STOPPED. US-TX-3 capacity is often empty: consider moving art off volume btkpvph4z8.
 - 3D FILM v0.1 (Dec 1, Rish: 'three.js + react + vite, 3d motion graphic video'): apps/shaadi-film (Vite 8 + React 19 + R3F 9
   + drei + postprocessing Bloom/Vignette). 9 scenes x 4.6 s = 41.4 s, 9:16: invite (bird lands by kalash) -> lanterns light up
   (Glow/Energy/Weight chips) -> haldi -> mehendi -> sangeet -> saat phere (7 diya dots light) -> family -> reception (logo,
