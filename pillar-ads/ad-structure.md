@@ -94,3 +94,5 @@ Do not deliver finals before approval.
 - 2 Dec 2026: Use **"visceral deposits"** in ad copy, not "visceral fat" (user). **Weight runs for men and women equally**: every hook has a women's (38–50) and a men's (40–55) card 1; cards 2–4 shared.
 - 2 Dec 2026: **Every pillar ships per city** (Pune and Mumbai ad sets). City appears on the final card ("ALIV Pune" / "ALIV Mumbai"), in primary text and description; file names end _PUN / _MUM. Skin city packs in creatives/skin-final/{pune,mumbai}.
 - 2 Dec 2026: **No rough layouts or sketch drafts** (user). Always produce final creatives directly; user reviews finals and asks for changes. This replaces the "draft first" step of the approval workflow.
+- 2 Dec 2026: **Weight pillar approved** (12 ads per city, H01–H06 × women/men). Next: Energy & Fatigue.
+- Behaviour-linking method for every pillar (agreed direction): Moment (when it shows up in the day) → Workaround (what they do for a quick boost) → Mechanism (why the boost fades) → ALIV fix. Build hooks from real daily behaviour, not symptoms.
