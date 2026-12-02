@@ -216,6 +216,7 @@
 - v1.0 (Dec 2): Reception art = img/art/taj.webp (FLUX-schnell Pichwai-style Taj Mahal Palace at night, seed 29 of 4,
   pod caucvg6r7md08u 4 min ~$0.08, cropped sky + signature), band 22svh phone / 32svh desktop, top fades into the sky;
   doctor grid uses minmax(0,1fr) + compact cards under 360px wide. palace.webp removed.
+- Dec 2: Rish called the Shaadi LP done (v1.0). Open: drip names, group package, skin lead + photo, kalash/Ganesha.
 - 3D FILM v0.1 (Dec 1, Rish: 'three.js + react + vite, 3d motion graphic video'): apps/shaadi-film (Vite 8 + React 19 + R3F 9
   + drei + postprocessing Bloom/Vignette). 9 scenes x 4.6 s = 41.4 s, 9:16: invite (bird lands by kalash) -> lanterns light up
   (Glow/Energy/Weight chips) -> haldi -> mehendi -> sangeet -> saat phere (7 diya dots light) -> family -> reception (logo,
@@ -240,6 +241,12 @@
   sessions the built-in Playwright + Chromium (/opt/pw-browsers/chromium) already works without it.
 
 ## Brand facts (from alivtherapy.in, Nov 2026)
+- Service list (reference/alivtherapy-lp.html, form options + cards): NAD+ Vitality, Fatigue Fighter, Trim & Tone Elixir,
+  FatLoss Max, Liver Health & Detox ('Deep Cleanse, Lasting Vitality'), ALIV Myers' Cocktail, De-Tan & De-Pigment, Ageless
+  Glow Elixir / Glow on the Glow, PCOS Balancer, Alcohol Liver Reset ('Your Yearly Detox'), Fibromyalgia Relief, Workout
+  Support. NO dedicated gut service on the site (Dec 2). Gut angle today = Dr Rajesh (gastro surgeon + liver expert) +
+  the two liver drips. Clinic data (PT Registration sheet) also shows B12 / D3 booster shots, FCM (iron) infusions.
+
 - Homepage: "Pioneering Regenerative Medicine & Longevity Since 2016" (therapy pages say "since 2015": unresolved).
 - Panel (about-us): Rishi Tandulwadkar (Founder & CEO), Dr Rajesh Tandulwadkar (Gastro Surgeon & Liver Expert),
   Dr Sunita Tandulwadkar (ObGyn & Infertility), Dr Ramesh Bhonde (Scientific Expert), Dr Sattyasheel Naik (Ortho),
