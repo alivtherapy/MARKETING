@@ -99,3 +99,4 @@ Do not deliver finals before approval.
 - 2 Dec 2026: Energy finals built (P02, 12 ads per city, behaviour-moment hooks; no coffee).
 - 2 Dec 2026: **Energy pillar approved.** Liver started. Liver rules: never judge drinking amount, no glamorous alcohol visuals, say 'supports the liver's own repair/cleaning system', not 'detox'.
 - 2 Dec 2026: Liver finals built (12 ads per city, behaviour-moment hooks).
+- 2 Dec 2026: **Brevity rule (user):** reply with exactly what was asked, nothing extra, unless the user writes <write all>.
