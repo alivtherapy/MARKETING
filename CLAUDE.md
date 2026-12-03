@@ -276,6 +276,32 @@
   Advanced Metabolic Reset (microdose tirzepatide, NAD+, Tesamorelin; diagnostics HOMA-IR, ApoB, Lp(a), hs-CRP,
   HbA1c, liver enzymes, FibroScan, body composition). Also IV League membership, corporate plans, Gift of Health.
 
+## Rishi's final LP audit (Dec 3, his 'Performance marketing strategy and Meta restrictions' chat) - SUPERSEDES older rules below
+- His Claude rebuilt NAD+ (v1.2), Weight (v0.13) and Shaadi into Landing_Pages_Final_2026-12-03.zip (folders lp-nad-plus,
+  lp-weight-management, lp-shaadi: index.html + assets/) + Landing_Pages_Team_Brief_2026-12-03.md. Those files are the
+  source of truth now; our repo copies are behind until the zip is imported.
+- Forms: send only name, mobile (country code, +91 default, 8+ digits), centre (Pune/Mumbai), page, form_position, utm_*,
+  gclid, fbclid, whatsapp_ok, updates_ok, measurement_ok, consent_version LP-2026-12-03b, hidden 'website' spam trap; Shaadi
+  adds wedding_date, group. What people tick/pick goes ONLY to the lead sheet column M 'What they asked'. POST to a Zapier
+  Catch Hook (HOOK_URL); until set, forms show Call/WhatsApp. No OTP (DLT). 3 unticked tick boxes (WhatsApp / updates list /
+  measurement). Thank-you: 'Our team will call you, usually within 30 minutes in clinic hours.'
+- Under every main form, word for word: 'ALIV Regenerative Medicine & Longevity Clinic · Pune & Mumbai. Your first
+  consultation: 30 to 60 minutes with ALIV's medical team. They hear your full story first. Any plan and its costs are
+  explained before anything starts. Packages start from ₹25,000.' No other prices anywhere (Meta Instant Form keeps ₹1,500).
+- Tracking: Meta pixel = PageView only, NEVER a Lead event (Meta blocks lead events from alivtherapy.in since Apr 2025) and no
+  custom events; Google = one generate_lead with form_position only (no page/goal). Leads go back via CAPI / offline
+  conversions from the sheet only if measurement_ok. noindex on all LPs. Mask checklists/chat in Clarity.
+- Mobile: Book · WhatsApp · Call bar fixed from screen 1; Book button on the opening screen; first form by screen ~2-3;
+  body 16 px+, labels 12 px+, taps ~44 px; first load <1.5 MB (images as separate lazy files). Shaadi scenes may grow
+  taller than the screen (no shrink-to-fit); pillars hidden under 400 px.
+- Copy rules: clinic not test lab (tests never the offer); NO doctor photo tiles - credit line 'Medically reviewed by Dr.
+  Sunita Tandulwadkar (Obstetrics & Gynaecology) and Dr. Rajesh Tandulwadkar (GI & Liver Surgery), pioneers in regenerative
+  medicine. Last reviewed [date].' + founder tile (Rishi, 'Founder, longevity engineer') + 'Meet our medical team' link;
+  no year counts ('since 2016'); no named steps/pillars (no 'Listen. Plan. Review.', no Protect/Predict/Prevent/Pilot on
+  pages); no session counts; name = 'ALIV Regenerative Medicine & Longevity Clinic'; footer 'Live Better Now, Age Better
+  Later.'; 'client' not 'patient'; 'aging'; no 'best'/'cure'; no weight-loss drug mentions at all (Google refuses).
+- Mumbai number used: +91 98220 93069 (from the website; team to confirm). Shaadi = its own Meta lead campaign.
+
 ## Page rules from Rish (Nov 2026)
 - Say "weight management", never "fat loss" or "weight loss" (body-fat physiology wording is fine; verbs like
   "lose weight" are OK in chat replies).
