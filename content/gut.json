@@ -1,0 +1,134 @@
+{
+  "slug": "gut",
+  "title": "Gut health that holds | ALIV Regenerative Wellness",
+  "description": "Bloating, acidity and a gut that keeps asking for the same quick fix. What's going on, what the research says, and how ALIV's doctors test first.",
+  "whatsapp": "917719988811",
+  "hero": {
+    "eyebrow": "Gut health",
+    "h1": "Same bloating. Same antacid. Same result.",
+    "em": "The gut keeps asking for a fix that doesn't last.",
+    "lead": "Heaviness after meals, acidity at night, a stomach that changes with stress. Quick fixes quiet the signal. They rarely change what's behind it.",
+    "cta": "Take the 30-second gut check",
+    "art": "gut-hero.svg",
+    "swaps": {
+      "antacid": "Another antacid, another evening. The acidity comes back.",
+      "bloating": "Bloated by evening, every evening. It isn't just the food."
+    }
+  },
+  "check": {
+    "eyebrow": "30-second check",
+    "h2": "How much is your gut getting to work with?",
+    "lead": "Tick what's already true for most weeks. Nothing is stored or sent until you choose to book.",
+    "note": "Want a doctor to look at this with you?",
+    "link": "Book a gut review",
+    "items": [
+      {"t": "I eat 20 or more different plant foods a week (vegetables, fruit, dals, whole grains, nuts, seeds, herbs)", "tip": "Count plants, not calories. Add one new vegetable, dal or seed each day.", "cite": "1"},
+      {"t": "Most of my meals have fibre in them", "tip": "Add a bowl of dal, sabzi or salad to the meal you skip it in most.", "cite": "2"},
+      {"t": "I have something fermented most days (curd, chaas, idli or dosa, kanji)", "tip": "One bowl of curd or a glass of chaas a day is an easy start.", "cite": "3"},
+      {"t": "I sleep 7 or more hours on most nights", "tip": "Keep the same bedtime most nights. The gut keeps a body clock too."},
+      {"t": "I move for 30 minutes on most days", "tip": "A brisk 30-minute walk on most days is enough to begin.", "cite": "6"},
+      {"t": "I rarely need an antacid", "tip": "Needing antacids often is worth a doctor's look. Don't stop a prescribed one on your own.", "cite": "5"},
+      {"t": "My last meal is 2 to 3 hours before bed", "tip": "Move dinner a little earlier so the stomach isn't working at bedtime."},
+      {"t": "I have a way to switch off from stress most days", "tip": "Ten minutes of slow breathing or a walk without your phone counts.", "cite": "7"}
+    ],
+    "levels": [
+      [2, "Running on empty", "Start with one habit at a time."],
+      [5, "Some basics in place", "A few changes could make a real difference."],
+      [7, "A strong base", "Your base is strong. Tests show what else is going on."],
+      [8, "A great base", "Your base looks great. If symptoms continue, tests show what else is going on."]
+    ]
+  },
+  "explain": {
+    "eyebrow": "What's going on",
+    "h2": "Your gut is an ecosystem, a wall and a phone line.",
+    "lead": "Three things work together. When one slips, the others feel it, and symptoms follow.",
+    "art": "gut-explain.svg",
+    "caption": "Illustration, not to scale.",
+    "tabs": [
+      {"k": "microbes", "tab": "The microbes", "t": "Trillions of microbes, fed by fibre", "p": "Gut bacteria break down the fibre you can't digest and turn it into short-chain fatty acids. These feed the cells of your gut lining and help keep it healthy. The more kinds of plants you eat, the more kinds of microbes tend to live there."},
+      {"k": "lining", "tab": "The lining", "t": "A one-cell-thick wall", "p": "A layer of mucus and a single row of cells keep the gut's contents where they belong. Tight junctions seal the gaps between the cells. The microbes' fatty acids help keep this wall in good repair."},
+      {"k": "brain", "tab": "Gut and brain", "t": "A two-way phone line", "p": "The gut and brain talk through the vagus nerve, immune signals and chemicals made by microbes. That's why stress can upset your stomach, and why gut trouble can affect mood and sleep. Much of this research is still in animals."}
+    ]
+  },
+  "research": {
+    "eyebrow": "What the research says",
+    "h2": "Every claim carries its evidence.",
+    "lead": "Strong means many good human studies agree. Mixed means results differ or come from observation. Early means small or first studies.",
+    "key": "Evidence labels follow ALIV's rule: no claim without a source.",
+    "cards": [
+      {"tier": "Strong", "h": "Fibre feeds the lining", "p": "Gut bacteria ferment fibre into short-chain fatty acids, which fuel the cells of the gut lining and support immune balance.", "cite": "2"},
+      {"tier": "Strong", "h": "A guided diet can ease IBS", "p": "In a controlled trial, a low-FODMAP diet reduced symptoms in people with irritable bowel syndrome compared with a typical diet. It is a short, guided plan, not a forever diet.", "cite": "4"},
+      {"tier": "Mixed", "h": "Long-term acid reducers change the microbiome", "p": "In 1,815 people, regular use of acid-reducing medicines was linked with fewer kinds of gut bacteria and more mouth bacteria in the gut.", "cite": "5"},
+      {"tier": "Mixed", "h": "The gut and brain are linked", "p": "Nerves, immune signals and microbial chemicals carry messages both ways between gut and brain. Much of the evidence comes from animal studies.", "cite": "7"},
+      {"tier": "Early", "h": "Plant variety, microbe variety", "p": "In a large citizen-science study, people who ate more than 30 kinds of plants a week had more diverse gut microbes than those who ate fewer than 10.", "cite": "1"},
+      {"tier": "Early", "h": "Fermented foods and movement both help", "p": "Ten weeks of fermented foods raised microbiome diversity and lowered inflammation markers in a small trial. Six weeks of exercise changed gut microbes too, and the change faded when people stopped.", "cite": "3,6"}
+    ]
+  },
+  "base": {
+    "eyebrow": "Fix the basics first",
+    "h2": "Three habits before any treatment.",
+    "lead": "This is ALIV's first pillar: protect what you already have. Treatment works better on a good base.",
+    "habits": [
+      {"tag": "Eat", "h": "Count plants, not calories", "p": "Dals, vegetables, fruit, whole grains, nuts, seeds, herbs and spices all count. Variety feeds a wider mix of microbes.", "cite": "1,2"},
+      {"tag": "Ferment", "h": "Something fermented, most days", "p": "Curd, chaas, idli, dosa or kanji. Small amounts, regularly, are the habit to build.", "cite": "3"},
+      {"tag": "Move and rest", "h": "Walk daily, wind down nightly", "p": "Thirty minutes of movement on most days and a steady sleep time help both the microbes and the gut-brain line.", "cite": "6,7"}
+    ]
+  },
+  "how": {
+    "eyebrow": "How ALIV does it",
+    "lead": "We look for the reason before we treat the symptom. Every plan starts with a conversation and the right tests.",
+    "pillars": [["01 Protect", "Habits first: food, sleep, movement, stress"], ["02 Predict", "Test before adding anything"], ["03 Prevent", "Correct what's actually low"], ["04 Pilot", "Advanced options last, only if your doctor advises"]],
+    "steps": [["Listen", "A doctor goes through your symptoms, food, sleep, stress and any medicines you take."], ["Plan", "You get the tests that fit your symptoms, then a written plan built around the results."], ["Review", "We check in on how you feel and adjust the plan. Progress is measured, not guessed."]],
+    "tests_h": "What we may check first",
+    "tests": [["Iron, B12 and vitamin D", "Low levels are common and can follow gut problems."], ["Thyroid", "An under- or over-active thyroid can change digestion."], ["Coeliac screen", "A blood test for gluten-related gut damage."], ["H. pylori", "A stomach infection that can cause acidity, when symptoms fit."], ["Inflammation markers", "CRP in blood, and a stool test if your doctor needs one."], ["Liver and blood sugar", "Liver enzymes and sugar control both affect digestion."]],
+    "tests_note": "Your doctor chooses the tests that fit your symptoms. [ALIV to confirm the exact gut panel.]"
+  },
+  "safety": {
+    "h2": "Some symptoms need a doctor first, not a diet.",
+    "urgent_h": "See a doctor promptly if you notice",
+    "urgent": ["Blood in your stool, or black stools", "Weight loss you can't explain", "Trouble swallowing, or vomiting that keeps coming back", "Pain or diarrhoea that wakes you at night", "New gut symptoms after 50, or bowel cancer in the family"],
+    "items": [["Don't stop prescribed medicines on your own", "If you take an acid reducer or another gut medicine, change it only with your doctor."], ["Pregnant, or have a long-term condition?", "Tell us first. Your plan will be built around it."]]
+  },
+  "aliv": {
+    "h2": "Doctors who test first, for a gut that holds.",
+    "lead": "ALIV Regenerative Wellness is led by super-specialised doctors, with ICU-trained nurses and clinics in Pune and Mumbai.",
+    "creds": [["10", "Doctors and scientists on the ALIV panel"], ["2", "Clinics: Pune and Mumbai"], ["ICU", "Trained nurses in every clinic"], ["1", "Written plan after your first visit"]],
+    "team": [
+      {"img": "Dr-Sunita.webp", "name": "Dr. Sunita Tandulwadkar", "role": "Medical Director & Founder", "for": "Hormone-linked gut symptoms, pregnancy and menopause"},
+      {"img": "Dr-Rajesh.webp", "name": "Dr. Rajesh Tandulwadkar", "role": "Medical Director · Gastro surgeon & liver expert", "for": "Gut, liver and digestion"},
+      {"img": "rishi.webp", "name": "Rishi Tandulwadkar", "role": "Founder & CEO", "for": "Leads ALIV's test-first approach"},
+      {"img": "Dr-Ramesh.webp", "name": "Dr. Ramesh Bhonde", "role": "Scientific Expert", "for": "The science behind regenerative care"}
+    ],
+    "proof": "",
+    "gallery": [["pune-2.webp", "ALIV reception in Pune"], ["pune-3.webp", "The IV lounge in Pune"], ["pune-4.webp", "Recliners in the Pune lounge"], ["mumbai-1.webp", "ALIV Mumbai"]],
+    "press": ["femina.webp", "midday.webp", "pune-times.webp", "pune-mirror.webp", "biospectrum.webp", "sakal.webp"]
+  },
+  "form": {
+    "h2": "Talk to a doctor about your gut.",
+    "lead": "Leave your name and number. A doctor's team calls you back to plan your first visit.",
+    "walk_h": "What you walk away with from the first visit",
+    "walkaway": ["A doctor's review of your symptoms, food and medicines", "The tests that fit your symptoms, explained", "A written plan you can start the same week"],
+    "wa_text": "Hi ALIV, I'd like help with my gut health.",
+    "button": "Book a consultation",
+    "privacy": "We only use your details to call you about your consultation.",
+    "interest": ["Bloating or heaviness after meals", "Acidity or reflux", "Constipation or loose motions", "Gut symptoms with stress", "Food intolerances", "Not sure yet, help me understand"]
+  },
+  "clinics": [["Pune", "6th Floor, Kumar Business Centre, Bund Garden Rd, Pune 411001"], ["Mumbai", "7th Floor, K L Regalia, Linking Rd, above Helios Luxe Showroom, Khar West, Mumbai 400052"]],
+  "faq": [
+    ["Is some bloating normal?", "Yes, a little after a big or high-fibre meal is normal. Bloating most days, or with pain, changes in your stool or weight, is worth a doctor's look."],
+    ["Do I need a stool microbiome test?", "Not usually to start. Blood tests and a good history answer most questions first. Your doctor will tell you if a stool test would change the plan."],
+    ["Can I stop my antacid?", "Not on your own. Some people need them. If you've taken one for a long time, your doctor can review whether you still do and how to step down safely."],
+    ["Do probiotics help?", "Some strains help some conditions, but results vary. Food first: plant variety and fermented foods. Your doctor can advise if a specific probiotic fits your case."],
+    ["How long before I notice a change?", "Microbes respond to diet within days, but symptoms settle over weeks. We review with you regularly and adjust the plan. No result is guaranteed."]
+  ],
+  "refs": [
+    ["McDonald D, et al. American Gut: an open platform for citizen science microbiome research. mSystems. 2018;3(3):e00031-18.", "10.1128/mSystems.00031-18"],
+    ["Makki K, et al. The impact of dietary fiber on gut microbiota in host health and disease. Cell Host Microbe. 2018;23(6):705-715.", "10.1016/j.chom.2018.05.012"],
+    ["Wastyk HC, et al. Gut-microbiota-targeted diets modulate human immune status. Cell. 2021;184(16):4137-4153.", "10.1016/j.cell.2021.06.019"],
+    ["Halmos EP, et al. A diet low in FODMAPs reduces symptoms of irritable bowel syndrome. Gastroenterology. 2014;146(1):67-75.", "10.1053/j.gastro.2013.09.046"],
+    ["Imhann F, et al. Proton pump inhibitors affect the gut microbiome. Gut. 2016;65(5):740-748.", "10.1136/gutjnl-2015-310376"],
+    ["Allen JM, et al. Exercise alters gut microbiota composition and function in lean and obese humans. Med Sci Sports Exerc. 2018;50(4):747-757.", "10.1249/MSS.0000000000001495"],
+    ["Cryan JF, et al. The microbiota-gut-brain axis. Physiol Rev. 2019;99(4):1877-2013.", "10.1152/physrev.00018.2018"]
+  ],
+  "disclaimer": "Information only, not a diagnosis or a promise of results. Medicines are prescribed only after a doctor's assessment. References checked on PubMed, Dec 2026."
+}

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{DESC}}">
+<meta name="theme-color" content="#075330">
+<link rel="preload" as="font" type="font/woff2" href="fonts/avenir_heavy-webfont.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/gordita-regular-webfont.woff2" crossorigin>
+{{TRACKING}}
+<style>{{CSS}}</style>
+</head>
+<body>
+<nav><div class="wrap nav-in">
+  <img src="img/logo/aliv-green.webp" alt="ALIV Regenerative Wellness by Dr. Tandulwadkar" width="360" height="214">
+  <a class="wa" href="#book">Talk to a doctor</a>
+</div></nav>
+<main>
+{{SECTIONS}}
+</main>
+<footer><div class="wrap">
+  <img src="img/logo/aliv-white.webp" alt="ALIV" width="360" height="214" loading="lazy">
+  <p>ALIV Regenerative Wellness by Dr. Tandulwadkar · Pune · Mumbai · <a href="https://wa.me/{{WA}}" style="color:#A9CBC4">WhatsApp</a></p>
+  <p>This page is information, not a diagnosis. Your doctor decides what's right for you after an assessment.</p>
+</div></footer>
+<button class="btn fab" id="fab" type="button">Book a consultation</button>
+<dialog id="quick" aria-label="Book a consultation"><button class="x" type="button" aria-label="Close">&times;</button>
+  <h3>Book a consultation</h3><p class="note">A doctor reviews your details and calls you back.</p>
+  {{QUICKFORM}}
+</dialog>
+<script>window.LP={{LPDATA}};</script>
+<script>{{JS}}</script>
+</body>
+</html>

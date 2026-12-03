@@ -1,0 +1,59 @@
+<svg viewBox="0 0 640 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Inside the gut: microbes feeding on fibre, the gut lining, and the nerve link to the brain">
+  <style>
+    .gx{transition:opacity .5s}.gx-lbl{font:600 12px "Avenir Heavy",system-ui,sans-serif;fill:#DDEFEA;letter-spacing:.04em}
+    .gx-dim{opacity:.28}
+    [data-k=microbes] .g-microbes,[data-k=lining] .g-lining,[data-k=brain] .g-brain{opacity:1}
+    [data-k=microbes] .l-microbes,[data-k=lining] .l-lining,[data-k=brain] .l-brain{opacity:1}
+    .lb{opacity:0;transition:opacity .5s}
+    .scfa circle{animation:gxUp 3.2s ease-in infinite;opacity:0}
+    @keyframes gxUp{0%{opacity:0;transform:translateY(0)}25%{opacity:1}100%{opacity:0;transform:translateY(70px)}}
+    [data-k=microbes] .scfa circle{animation-play-state:running}.scfa circle{animation-play-state:paused}
+    .bug{animation:gxWig 4s ease-in-out infinite}
+    @keyframes gxWig{50%{transform:translate(6px,-4px)}}
+    .jn{transition:fill .5s,r .5s}[data-k=lining] .jn{fill:#5FF2DF}
+    .leak{animation:gxLeak 3s ease-in-out infinite}
+    @keyframes gxLeak{0%{transform:translateY(0)}60%{transform:translateY(46px)}100%{transform:translateY(0)}}
+    .pulse{stroke-dasharray:10 160;animation:gxPulse 2.4s linear infinite}
+    @keyframes gxPulse{to{stroke-dashoffset:-170}}
+    [data-k=brain] .pulse{stroke:#F2C200}
+    @media (prefers-reduced-motion:reduce){.scfa circle,.bug,.leak,.pulse{animation:none}.scfa circle{opacity:1}}
+  </style>
+  <rect width="640" height="420" fill="#072B28"/>
+  <!-- inside the gut (lumen) -->
+  <g class="gx gx-dim g-microbes">
+    <g stroke="#7BBF8E" stroke-width="5" stroke-linecap="round" fill="none" opacity=".9">
+      <path d="M30 60q40-26 80 0t80 0"/><path d="M300 44q34-20 68 0t68 0"/><path d="M470 110q30-18 60 0t60 0"/><path d="M120 128q26-16 52 0"/>
+    </g>
+    <g class="bug"><rect x="210" y="70" width="54" height="22" rx="11" fill="#17766B"/><rect x="420" y="70" width="46" height="18" rx="9" fill="#F59E6B"/></g>
+    <g class="bug" style="animation-delay:-1.5s"><rect x="70" y="96" width="42" height="17" rx="8.5" fill="#5BA7D8" transform="rotate(-20 91 104)"/>
+      <circle cx="330" cy="110" r="10" fill="#F2C200"/><circle cx="347" cy="118" r="10" fill="#F2C200"/><circle cx="560" cy="60" r="9" fill="#17766B"/></g>
+    <g class="bug" style="animation-delay:-2.6s"><rect x="520" y="140" width="44" height="17" rx="8.5" fill="#17766B" transform="rotate(16 542 148)"/><circle cx="160" cy="58" r="8" fill="#F59E6B"/></g>
+    <g class="scfa" fill="#F2C200"><circle cx="236" cy="96" r="4"/><circle cx="340" cy="132" r="4" style="animation-delay:.8s"/><circle cx="444" cy="92" r="4" style="animation-delay:1.6s"/><circle cx="92" cy="118" r="4" style="animation-delay:2.4s"/><circle cx="540" cy="160" r="4" style="animation-delay:1.2s"/></g>
+  </g>
+  <!-- mucus layer + gut lining cells with tight junctions -->
+  <g class="gx gx-dim g-lining">
+    <rect x="0" y="176" width="640" height="26" fill="#5FF2DF" opacity=".12"/>
+    <g fill="#E8A796" stroke="#C9705E" stroke-width="2">
+      <rect x="6" y="204" width="74" height="74" rx="14"/><rect x="86" y="204" width="74" height="74" rx="14"/><rect x="166" y="204" width="74" height="74" rx="14"/>
+      <rect x="246" y="204" width="74" height="74" rx="14"/><rect x="326" y="204" width="74" height="74" rx="14"/><rect x="406" y="204" width="74" height="74" rx="14"/>
+      <rect x="486" y="204" width="74" height="74" rx="14"/><rect x="566" y="204" width="74" height="74" rx="14"/>
+    </g>
+    <g fill="#B75A48"><circle cx="43" cy="244" r="9"/><circle cx="123" cy="244" r="9"/><circle cx="203" cy="244" r="9"/><circle cx="283" cy="244" r="9"/><circle cx="363" cy="244" r="9"/><circle cx="443" cy="244" r="9"/><circle cx="523" cy="244" r="9"/><circle cx="603" cy="244" r="9"/></g>
+    <g fill="#8FB5AD"><circle class="jn" cx="83" cy="210" r="4"/><circle class="jn" cx="163" cy="210" r="4"/><circle class="jn" cx="243" cy="210" r="4"/><circle class="jn" cx="323" cy="210" r="4"/><circle class="jn" cx="403" cy="210" r="4"/><circle class="jn" cx="483" cy="210" r="4"/><circle class="jn" cx="563" cy="210" r="4"/></g>
+    <g class="leak"><circle cx="403" cy="150" r="5" fill="#C8102E" opacity=".75"/></g>
+  </g>
+  <!-- below the lining: immune cells and the nerve to the brain -->
+  <g class="gx gx-dim g-brain">
+    <g fill="#7BE39A" opacity=".85"><circle cx="70" cy="320" r="12"/><circle cx="200" cy="336" r="10"/><circle cx="330" cy="318" r="12"/></g>
+    <path d="M20 372 C 160 352, 300 392, 440 368 S 560 330, 590 300" fill="none" stroke="#C2E0DB" stroke-width="4"/>
+    <path class="pulse" d="M20 372 C 160 352, 300 392, 440 368 S 560 330, 590 300" fill="none" stroke="#5FF2DF" stroke-width="5" stroke-linecap="round"/>
+    <g transform="translate(560 238)"><path d="M30 6c14 0 26 9 26 24 0 9-4 14-10 18v10H18V48C10 44 4 38 4 28 4 15 16 6 30 6z" fill="#F3B9C6" stroke="#C97A8E" stroke-width="2"/>
+      <path d="M22 18q8 4 4 12M38 16q-6 6 0 14" stroke="#C97A8E" stroke-width="2" fill="none"/></g>
+  </g>
+  <!-- labels (shown for the active tab) -->
+  <g class="gx-lbl">
+    <g class="lb l-microbes"><text x="24" y="30">Fibre (green strands)</text><text x="410" y="30">Gut microbes</text><text x="250" y="166">Short-chain fatty acids feed the lining ↓</text></g>
+    <g class="lb l-lining"><text x="24" y="196">Mucus layer</text><text x="24" y="298">Gut lining cells</text><text x="420" y="196">Tight junctions seal the gaps</text></g>
+    <g class="lb l-brain"><text x="24" y="304">Immune cells</text><text x="250" y="404">Vagus nerve: gut ↔ brain signals</text><text x="520" y="230">Brain</text></g>
+  </g>
+</svg>

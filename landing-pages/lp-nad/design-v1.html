@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NAD+ Design Preview | ALIV</title>
+<link rel="preload" as="font" type="font/woff2" href="fonts/avenir_heavy-webfont.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/gordita-regular-webfont.woff2" crossorigin>
+<style>
+@font-face{font-family:'avenirheavy';src:url('fonts/avenir_heavy-webfont.woff2') format('woff2');font-weight:400 800;font-display:swap}
+@font-face{font-family:'gorditaregular';src:url('fonts/gordita-regular-webfont.woff2') format('woff2');font-weight:300 600;font-display:swap}
+:root{
+  --midnight:#031A1C; --deep:#05282A; --teal-900:#083B36; --teal-700:#0C544D; --teal-600:#17766B; --teal-500:#2E9187;
+  --teal-300:#8FC4BD; --teal-200:#C2E0DB; --aqua:#EDF7F4; --green-700:#075330;
+  --glow:#5FF2DF; --glow-soft:rgba(95,242,223,.18);
+  --yellow:#F2C200; --yellow-600:#CEA500; --cta-text:#172003; --link:#1257A8;
+  --ink-soft:#A9CFC9; --text:#3A4744; --white:#fff;
+  --display:'avenirheavy','Avenir Next','Segoe UI',system-ui,sans-serif;
+  --body:'gorditaregular','Avenir','Segoe UI',system-ui,sans-serif;
+  --max:1120px; --pad:20px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{font-family:var(--body);background:var(--midnight);color:var(--white);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip;
+  font-kerning:none;font-feature-settings:"kern" 0}
+h1,h2,h3,b,.eyebrow,.btn{font-kerning:normal;font-feature-settings:normal}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--glow)}
+.eyebrow::before{content:'';width:22px;height:2px;background:var(--yellow)}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(2.1rem,7.4vw,3.6rem);line-height:1.08;letter-spacing:-.01em}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--glow),#9AF7EC);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(1.6rem,5vw,2.4rem);line-height:1.15}
+.lead{font-size:1.06rem;color:var(--ink-soft);max-width:520px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 28px;border-radius:30px;background:var(--yellow);color:var(--cta-text);
+  font-family:var(--display);font-weight:700;text-decoration:none;font-size:.98rem;transition:background .2s,transform .2s}
+.btn:hover{background:var(--yellow-600);transform:translateY(-1px)}
+.ghost{color:var(--teal-200);text-decoration:none;font-family:var(--display);font-weight:700;border-bottom:1px solid rgba(194,224,219,.35);padding-bottom:2px}
+.cite{font-size:.62em;vertical-align:super;color:var(--teal-300);text-decoration:none;margin-left:1px}
+.tag-note{font-size:.72rem;letter-spacing:.06em;color:var(--teal-300);text-transform:uppercase;font-family:var(--display);font-weight:700}
+
+/* nav */
+nav{position:sticky;top:0;z-index:50;background:rgba(3,26,28,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(95,242,223,.08)}
+.nav-in{max-width:var(--max);margin:0 auto;padding:12px var(--pad);display:flex;align-items:center;justify-content:space-between}
+.nav-in img{height:40px;width:auto;display:block}
+.meter{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:.78rem;color:var(--teal-200)}
+.meter svg{width:34px;height:34px;transform:rotate(-90deg)}
+.meter .trk{fill:none;stroke:rgba(255,255,255,.12);stroke-width:4}
+.meter .lvl{fill:none;stroke:var(--glow);stroke-width:4;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:62;transition:stroke-dashoffset .3s,stroke .3s;filter:drop-shadow(0 0 4px var(--glow))}
+.meter.low .lvl{stroke:#F59E6B;filter:drop-shadow(0 0 4px #F59E6B)}
+
+/* ambient background */
+.ambient{position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(60% 50% at 80% 10%,rgba(23,118,107,.35),transparent 70%),radial-gradient(50% 40% at 10% 60%,rgba(95,242,223,.08),transparent 70%),linear-gradient(180deg,var(--midnight),var(--deep) 60%,var(--midnight))}
+.ambient i{position:absolute;width:3px;height:3px;border-radius:50%;background:var(--glow);opacity:.0;animation:float 12s linear infinite;box-shadow:0 0 8px var(--glow)}
+@keyframes float{0%{transform:translateY(20px);opacity:0}15%{opacity:.5}85%{opacity:.35}100%{transform:translateY(-140px);opacity:0}}
+
+/* hero */
+.hero{min-height:calc(100svh - 100px);display:grid;align-items:center;gap:20px;padding:40px 0 30px}
+.hero .lead{margin-top:16px}
+.hero .cta{display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin-top:26px}
+.cell-wrap{position:relative;width:min(380px,86vw);aspect-ratio:1;margin:10px auto 0}
+.cell{width:100%;height:100%}
+.cell .mem{fill:url(#cellFill);stroke:rgba(95,242,223,.35);stroke-width:1.5}
+.cell .ring-t{fill:none;stroke:rgba(255,255,255,.08);stroke-width:10}
+.cell .ring{fill:none;stroke:url(#ringGrad);stroke-width:10;stroke-linecap:round;stroke-dasharray:1143.5;stroke-dashoffset:709;transform:rotate(-90deg);transform-origin:200px 200px;
+  transition:stroke-dashoffset .6s cubic-bezier(.3,.7,.3,1);filter:drop-shadow(0 0 10px rgba(95,242,223,.55))}
+.cell .mito{fill:rgba(95,242,223,.12);stroke:var(--glow);stroke-width:1.4;opacity:.45;transition:opacity .6s}
+.cell .mito path{fill:none;stroke:var(--glow);stroke-width:1.1}
+.cell .nucleus{fill:rgba(194,224,219,.08);stroke:rgba(194,224,219,.35)}
+.cell-read{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none}
+.cell-read b{font-family:var(--display);font-size:clamp(2.4rem,9vw,3.4rem);line-height:1;color:var(--white);text-shadow:0 0 24px rgba(95,242,223,.4)}
+.cell-read span{font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--teal-200);margin-top:6px;font-family:var(--display)}
+.cell-read small{font-size:.8rem;color:var(--ink-soft);margin-top:6px;max-width:200px;line-height:1.35}
+.scroll-cue{display:block;text-align:center;font-size:.76rem;color:var(--teal-300);letter-spacing:.14em;text-transform:uppercase;margin-top:8px}
+
+/* sections */
+section{padding:70px 0}
+.glass{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid rgba(95,242,223,.16);border-radius:22px;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 20px 60px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.06)}
+
+/* age slider */
+.age{padding:28px 22px}
+.age-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px;margin-top:18px}
+.age-num{font-family:var(--display);font-size:clamp(3.4rem,12vw,5.2rem);line-height:.9;color:var(--white)}
+.age-num small{font-size:.28em;color:var(--teal-200);letter-spacing:.12em;margin-left:8px;vertical-align:middle}
+.age-msg{max-width:440px;font-size:.98rem;color:var(--teal-200);min-height:3.2em}
+.age-msg b{color:var(--glow);font-family:var(--display)}
+.chart{width:100%;height:auto;margin-top:18px;overflow:visible}
+.chart .grid line{stroke:rgba(255,255,255,.07)}
+.chart .area{fill:url(#areaGrad)}
+.chart .curve{fill:none;stroke:var(--glow);stroke-width:3;filter:drop-shadow(0 0 6px rgba(95,242,223,.6))}
+.chart .lbl{fill:var(--teal-300);font-size:11px;font-family:var(--body)}
+.chart .pin-line{stroke:rgba(242,194,0,.6);stroke-dasharray:3 4}
+.chart .pin{fill:var(--yellow);stroke:var(--midnight);stroke-width:3}
+input[type=range]:focus{outline:none}input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 8px rgba(242,194,0,.45)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;margin-top:6px;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:linear-gradient(90deg,var(--glow) var(--p,30%),rgba(255,255,255,.14) var(--p,30%))}
+input[type=range]::-moz-range-track{height:6px;border-radius:6px;background:rgba(255,255,255,.14)}
+input[type=range]::-moz-range-progress{height:6px;border-radius:6px;background:var(--glow)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-12px;border-radius:50%;background:var(--white);border:6px solid var(--glow);box-shadow:0 0 0 6px rgba(95,242,223,.2),0 4px 14px rgba(0,0,0,.4)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--white);border:6px solid var(--glow)}
+.age-foot{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font-size:.78rem;color:var(--ink-soft)}
+.age-foot span::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--glow);margin-right:7px;vertical-align:1px}
+
+/* salvage pathway (light section) */
+.light{background:var(--aqua);color:var(--green-700);box-shadow:0 0 0 100vmax var(--aqua);clip-path:inset(0 -100vmax)}
+.light .eyebrow{color:var(--teal-600)}
+.light h2{color:var(--green-700)}
+.light p{color:var(--text)}
+.path-grid{display:grid;gap:26px;align-items:center;margin-top:26px}
+.pw{width:100%;height:auto;background:var(--white);border-radius:22px;box-shadow:0 18px 50px rgba(4,48,28,.12)}
+.pw .outside{fill:#F3FAF8}.pw .inside{fill:#E2F2EE}
+.pw .membrane{fill:none;stroke:var(--teal-500);stroke-width:6;stroke-dasharray:2 8;stroke-linecap:round}
+.pw .gate{fill:var(--teal-700)}
+.pw .t{font-family:var(--display);font-weight:700;font-size:13px;fill:var(--green-700)}
+.pw .ts{font-family:var(--body);font-size:11px;fill:var(--teal-600)}
+.mol{fill:var(--teal-600);stroke:var(--white);stroke-width:2}
+.molbig{animation:molIn 7s ease-in-out infinite}
+.piece{opacity:0;animation:piece 7s ease-in-out infinite}
+.p2{animation-delay:.25s}.p3{animation-delay:.5s}
+.rebuilt{opacity:0;animation:rebuild 7s ease-in-out infinite}
+.spark{opacity:0;animation:spark 7s ease-in-out infinite}
+@keyframes molIn{0%{transform:translate(0,0);opacity:0}8%{opacity:1}26%{transform:translate(70px,0);opacity:1}32%{opacity:0}100%{opacity:0}}
+@keyframes piece{0%,28%{opacity:0;transform:translate(0,0)}34%{opacity:1;transform:translate(0,0)}58%{opacity:1;transform:translate(150px,0)}66%{opacity:0;transform:translate(170px,0)}100%{opacity:0}}
+@keyframes rebuild{0%,62%{opacity:0;transform:scale(.6)}72%{opacity:1;transform:scale(1.08)}80%,92%{opacity:1;transform:scale(1)}100%{opacity:0}}
+@keyframes spark{0%,72%{opacity:0;transform:scale(.4)}80%{opacity:.9;transform:scale(1.4)}92%{opacity:0;transform:scale(2)}100%{opacity:0}}
+.steps3{display:grid;gap:12px}
+.st{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start;background:var(--white);border-radius:16px;padding:16px}
+.st b{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:var(--teal-700);color:var(--white);font-family:var(--display)}
+.st h3{font-family:var(--display);font-size:1rem;color:var(--green-700)}
+.st p{font-size:.9rem;margin-top:2px}
+
+/* routes */
+.routes{display:grid;gap:18px;margin-top:28px}
+.route{padding:26px 22px;position:relative;overflow:hidden}
+.route .k{font-family:var(--display);font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--teal-300)}
+.route h3{font-family:var(--display);font-size:1.5rem;margin:6px 0 4px}
+.route .role{display:inline-block;font-family:var(--display);font-size:.78rem;padding:5px 12px;border-radius:14px;background:var(--glow-soft);color:var(--glow);margin-bottom:14px}
+.bar{margin-top:12px}
+.bar .bl{display:flex;justify-content:space-between;font-size:.8rem;color:var(--teal-200)}
+.bar .bt{height:8px;border-radius:8px;background:rgba(255,255,255,.1);margin-top:6px;overflow:hidden}
+.bar .bt i{display:block;height:100%;width:var(--w);border-radius:8px;background:linear-gradient(90deg,var(--teal-500),var(--glow));transform-origin:left;transform:scaleX(0);transition:transform 1.2s cubic-bezier(.3,.7,.3,1)}
+.in .bar .bt i{transform:scaleX(1)}
+.route p{font-size:.9rem;color:var(--ink-soft);margin-top:14px}
+.route.inj{border-color:rgba(95,242,223,.4)}
+.route.inj::after{content:'';position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(95,242,223,.22),transparent 70%)}
+.motto{margin-top:26px;text-align:center;font-family:var(--display);font-size:clamp(1.2rem,4vw,1.7rem)}
+.motto em{font-style:normal;color:var(--glow)}
+.honest{max-width:720px;margin:14px auto 0;text-align:center;font-size:.88rem;color:var(--ink-soft)}
+.refs{font-size:.74rem;color:var(--teal-300);padding:30px 0 60px;line-height:1.7}
+.refs a{color:var(--teal-200)}
+.design-note{background:var(--yellow);color:var(--cta-text);font-family:var(--display);font-weight:700;font-size:.78rem;text-align:center;padding:8px 16px}
+
+@media(min-width:960px){
+  :root{--pad:36px}
+  .hero{grid-template-columns:1.1fr 1fr;gap:40px}
+  .cell-wrap{width:440px}
+  .age{padding:40px 44px}
+  .path-grid{grid-template-columns:1.25fr 1fr;gap:40px}
+  .routes{grid-template-columns:1fr 1fr;gap:24px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}.piece,.rebuilt{opacity:1}}
+</style>
+</head>
+<body>
+<div class="design-note">Design preview of 4 sections · not the full page</div>
+<div class="ambient" aria-hidden="true" id="ambient"></div>
+<nav><div class="nav-in">
+  <img src="img/logo/aliv-white.webp" alt="ALIV Regenerative Wellness" width="360" height="214">
+  <div class="meter low" id="meter" aria-hidden="true"><span id="meterT">Cell energy 38%</span>
+    <svg viewBox="0 0 40 40"><circle class="trk" cx="20" cy="20" r="16"/><circle class="lvl" id="meterR" cx="20" cy="20" r="16" pathLength="100"/></svg></div>
+</div></nav>
+
+<main class="wrap">
+
+<!-- 1. HERO: the problem only. The cell drains on load and recharges as you scroll. -->
+<header class="hero">
+  <div>
+    <span class="eyebrow">NAD+ therapy</span>
+    <h1 style="margin-top:14px">Your cells run on a battery. <em>It's draining faster than it used to.</em></h1>
+    <p class="lead">The 3 PM drop. Recovery that takes an extra day. A fog that sleep doesn't lift. Falling NAD+ is part of the reason.</p>
+    <div class="cta"><a class="ghost" href="#age">See where yours might be &darr;</a></div>
+  </div>
+  <div>
+    <div class="cell-wrap">
+      <svg class="cell" viewBox="0 0 400 400" aria-hidden="true">
+        <defs>
+          <radialGradient id="cellFill" cx="45%" cy="40%" r="65%"><stop offset="0" stop-color="rgba(95,242,223,.16)"/><stop offset="1" stop-color="rgba(8,59,54,.2)"/></radialGradient>
+          <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2E9187"/><stop offset="1" stop-color="#5FF2DF"/></linearGradient>
+        </defs>
+        <circle class="ring-t" cx="200" cy="200" r="182"/>
+        <circle class="ring" id="cellRing" cx="200" cy="200" r="182"/>
+        <path class="mem" d="M200 48c70 0 140 40 150 120s-30 150-110 170-170-10-185-100S120 48 200 48z"/>
+        <ellipse class="nucleus" cx="262" cy="292" rx="34" ry="28"/>
+        <g class="mito" id="mitos">
+          <g transform="translate(110 130) rotate(-20)"><rect x="-30" y="-12" width="60" height="24" rx="12"/><path d="M-22 0q6-10 11 0t11 0 11 0 11 0"/></g>
+          <g transform="translate(290 150) rotate(25)"><rect x="-26" y="-11" width="52" height="22" rx="11"/><path d="M-18 0q5-9 9 0t9 0 9 0 9 0"/></g>
+          <g transform="translate(120 280) rotate(15)"><rect x="-28" y="-11" width="56" height="22" rx="11"/><path d="M-20 0q5-9 10 0t10 0 10 0 10 0"/></g>
+          <g transform="translate(150 300) rotate(-30)" style="display:none"><rect x="-24" y="-10" width="48" height="20" rx="10"/><path d="M-16 0q4-8 8 0t8 0 8 0 8 0"/></g>
+        </g>
+      </svg>
+      <div class="cell-read"><b id="cellPct">38%</b><span>Cell energy</span><small id="cellMsg">Running on less than it used to</small></div>
+    </div>
+    <span class="scroll-cue">Scroll to recharge</span>
+  </div>
+</header>
+
+<!-- 2. DRAG YOUR AGE -->
+<section id="age">
+  <span class="eyebrow">The decline</span>
+  <h2 style="margin-top:12px;max-width:640px">Drag to your age. See where the curve is heading.</h2>
+  <div class="glass age" style="margin-top:24px">
+    <div class="age-top">
+      <div class="age-num"><span id="ageN">35</span><small>YEARS</small></div>
+      <p class="age-msg" id="ageMsg"></p>
+    </div>
+    <svg class="chart" viewBox="0 0 640 220" role="img" aria-label="Illustrative curve: NAD+ falls steadily with age">
+      <defs><linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgba(95,242,223,.28)"/><stop offset="1" stop-color="rgba(95,242,223,0)"/></linearGradient></defs>
+      <g class="grid"><line x1="40" y1="30" x2="620" y2="30"/><line x1="40" y1="100" x2="620" y2="100"/><line x1="40" y1="170" x2="620" y2="170"/></g>
+      <path class="area" id="area"/><path class="curve" id="curve"/>
+      <line class="pin-line" id="pinLine" y1="20" y2="180"/>
+      <circle class="pin" id="pin" r="9"/>
+      <text class="lbl" x="40" y="205">20</text><text class="lbl" x="323" y="205">45</text><text class="lbl" x="598" y="205">75</text>
+      <text class="lbl" x="40" y="18">Higher NAD+</text><text class="lbl" x="530" y="18">Lower NAD+</text>
+    </svg>
+    <input type="range" id="ageR" min="20" max="75" value="35" aria-label="Your age">
+    <div class="age-foot"><span>Falls with age in human skin<a class="cite" href="#refs">1</a></span><span>Brain<a class="cite" href="#refs">2</a></span><span>Muscle<a class="cite" href="#refs">3</a></span>
+      <span style="color:var(--teal-300)">The curve shows the direction, not exact values for you.</span></div>
+  </div>
+</section>
+
+<!-- 3. SALVAGE PATHWAY -->
+<section class="light" id="pathway">
+  <span class="eyebrow">"NAD+ can't enter a cell"</span>
+  <h2 style="margin-top:12px;max-width:680px">Correct, and incomplete. Your cells rebuild it inside.</h2>
+  <div class="path-grid">
+    <svg class="pw" viewBox="0 0 520 300" role="img" aria-label="NAD+ is broken into smaller parts outside the cell, carried in, and rebuilt inside">
+      <rect class="outside" x="0" y="0" width="260" height="300" rx="22"/>
+      <rect class="inside" x="260" y="0" width="260" height="300" rx="22"/>
+      <rect x="250" y="0" width="20" height="300" fill="#E2F2EE"/>
+      <path class="membrane" d="M260 10v280"/>
+      <rect class="gate" x="252" y="128" width="16" height="44" rx="8"/>
+      <text class="t" x="24" y="34">Outside the cell</text><text class="t" x="290" y="34">Inside the cell</text>
+      <g class="molbig"><g transform="translate(80 150)">
+        <circle class="mol" r="16"/><circle class="mol" cx="26" cy="-10" r="12"/><circle class="mol" cx="22" cy="16" r="11"/><circle class="mol" cx="-22" cy="12" r="10"/>
+        <text x="-14" y="44" class="ts">NAD+</text></g></g>
+      <g transform="translate(150 150)">
+        <g class="piece"><circle class="mol" r="9"/></g>
+        <g class="piece p2"><circle class="mol" cx="0" cy="-18" r="7"/></g>
+        <g class="piece p3"><circle class="mol" cx="0" cy="18" r="7"/></g>
+      </g>
+      <text x="120" y="246" class="ts">Broken into smaller parts</text>
+      <g transform="translate(410 150)">
+        <circle class="spark" r="40" fill="rgba(95,242,223,.35)"/>
+        <g class="rebuilt"><circle class="mol" r="16"/><circle class="mol" cx="26" cy="-10" r="12"/><circle class="mol" cx="22" cy="16" r="11"/><circle class="mol" cx="-22" cy="12" r="10"/></g>
+      </g>
+      <text x="360" y="246" class="ts">Rebuilt as NAD+</text>
+    </svg>
+    <div class="steps3">
+      <div class="st"><b>1</b><div><h3>Broken down outside</h3><p>The intact molecule doesn't cross the membrane. It doesn't need to.</p></div></div>
+      <div class="st"><b>2</b><div><h3>Carried in as smaller parts</h3><p>A built-in salvage pathway moves the pieces across.</p></div></div>
+      <div class="st"><b>3</b><div><h3>Rebuilt inside</h3><p>How efficiently you rebuild it differs between people. That's what your consultation looks at.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. ORAL VS INJECTABLE (replaces the pyramid) -->
+<section id="routes">
+  <span class="eyebrow">The routes</span>
+  <h2 style="margin-top:12px">Oral or injectable. Not rivals: different phases.</h2>
+  <div class="routes" id="routesBox">
+    <div class="glass route">
+      <span class="k">Oral · NMN precursor</span><h3>To maintain</h3><span class="role">Daily, at home</span>
+      <div class="bar"><div class="bl"><span>Raises blood NAD+</span><span>Shown in trials<a class="cite" href="#refs">4</a></span></div><div class="bt"><i style="--w:45%"></i></div></div>
+      <div class="bar"><div class="bl"><span>Dose you can reach</span><span>Modest</span></div><div class="bt"><i style="--w:35%"></i></div></div>
+      <p>Well evidenced and well tolerated. Usually enough to support the system, usually not enough to feel.</p>
+    </div>
+    <div class="glass route inj">
+      <span class="k">Injectable · at the clinic</span><h3>To start</h3><span class="role">IV or subcutaneous, supervised</span>
+      <div class="bar"><div class="bl"><span>Reaches the bloodstream</span><span>Complete (IV)</span></div><div class="bt"><i style="--w:100%"></i></div></div>
+      <div class="bar"><div class="bl"><span>Time per session</span><span>Minutes (SC) to a few hours (IV)</span></div><div class="bt"><i style="--w:70%"></i></div></div>
+      <p>In ALIV's clinical experience, this is where the response becomes measurable. Which route suits you is a clinical decision.</p>
+    </div>
+  </div>
+  <p class="motto">Injectable to start. <em>Oral to maintain.</em></p>
+  <p class="honest">What we won't tell you: that oral is useless. It isn't. Anyone dismissing it entirely to sell you an infusion is overselling.</p>
+  <p class="honest" style="margin-top:22px"><span class="tag-note">Where NAD+ sits in ALIV's pillars</span><br>Protect first (sleep, movement, food) · Predict with bloodwork · oral to Prevent · injectable as the careful Pilot step</p>
+</section>
+
+<div class="refs" id="refs">
+  1. Massudi H, et al. PLoS One 2012;7(7):e42357. <a href="https://doi.org/10.1371/journal.pone.0042357" target="_blank" rel="noopener">doi</a> ·
+  2. Zhu XH, et al. PNAS 2015;112(9):2876-81. <a href="https://doi.org/10.1073/pnas.1417921112" target="_blank" rel="noopener">doi</a> ·
+  3. Janssens GE, et al. Nature Aging 2022;2(3):254-63 ·
+  4. Martens CR, et al. Nat Commun 2018;9:1286
+</div>
+</main>
+
+<script>
+/* ambient particles */
+(function(){ if(matchMedia('(prefers-reduced-motion: reduce)').matches) return; var a=document.getElementById('ambient');
+  for(var i=0;i<28;i++){ var s=document.createElement('i'); s.style.left=(Math.random()*100)+'%'; s.style.top=(30+Math.random()*70)+'%'; s.style.animationDelay=(Math.random()*12)+'s'; s.style.animationDuration=(9+Math.random()*8)+'s'; a.appendChild(s);} })();
+
+/* cell + nav meter: drains to 38% on load, recharges with scroll to 100% at the routes section */
+(function(){
+  var ring=document.getElementById('cellRing'), pct=document.getElementById('cellPct'), msg=document.getElementById('cellMsg'),
+      mitos=document.getElementById('mitos'), mR=document.getElementById('meterR'), mT=document.getElementById('meterT'), meter=document.getElementById('meter'),
+      target=document.getElementById('routes'), base=38, cur=100;
+  function show(v){ v=Math.round(v); ring.style.strokeDashoffset=(1143.5*(1-v/100)).toFixed(1); pct.textContent=v+'%'; mR.style.strokeDashoffset=100-v; mT.textContent='Cell energy '+v+'%';
+    meter.classList.toggle('low',v<60); mitos.style.opacity=(0.25+v/130).toFixed(2);
+    msg.textContent= v<50?'Running on less than it used to': v<85?'Recharging…':'Back where it should be'; }
+  show(100); setTimeout(function(){ show(base); },700);
+  function onScroll(){ var end=target.getBoundingClientRect().top+scrollY-innerHeight*0.5, k=Math.max(0,Math.min(1,scrollY/Math.max(1,end)));
+    show(base+(100-base)*k); }
+  setTimeout(function(){ addEventListener('scroll',onScroll,{passive:true}); },1300);
+})();
+
+/* drag your age: illustrative decline curve (direction only) */
+(function(){
+  var r=document.getElementById('ageR'), n=document.getElementById('ageN'), m=document.getElementById('ageMsg'),
+      curve=document.getElementById('curve'), area=document.getElementById('area'), pin=document.getElementById('pin'), pl=document.getElementById('pinLine');
+  function X(a){ return 40+(a-20)/55*580; } function Y(a){ var t=(a-20)/55; return 34+130*(0.15*t+0.85*t*t*0.9+0.1*t); }
+  var d=''; for(var a=20;a<=75;a++){ d+=(a===20?'M':'L')+X(a).toFixed(1)+' '+Y(a).toFixed(1); }
+  curve.setAttribute('d',d); area.setAttribute('d',d+'L620 180L40 180Z');
+  var M=[[30,'In your 20s, levels are near their highest. <b>The habits you build now</b> decide how fast they fall.'],
+         [40,'The fall is already under way. <b>Sleep, inflammation and long sitting days</b> spend NAD+ faster.'],
+         [50,'Studies in human skin, brain and muscle find <b>steadily lower NAD+</b> with each decade.'],
+         [60,'This is where many people notice it: <b>slower recovery, flatter energy.</b> Bloodwork shows what else is going on.'],
+         [99,'Levels are well below where they started. <b>A doctor-led plan</b> starts with what your results show.']];
+  function set(){ var a=+r.value; n.textContent=a; r.style.setProperty('--p',((a-20)/55*100)+'%');
+    pin.setAttribute('cx',X(a)); pin.setAttribute('cy',Y(a)); pl.setAttribute('x1',X(a)); pl.setAttribute('x2',X(a));
+    for(var i=0;i<M.length;i++){ if(a<M[i][0]){ m.innerHTML=M[i][1]; break; } } }
+  r.addEventListener('input',set); set();
+})();
+
+/* route bars fill when in view */
+(function(){ var b=document.getElementById('routesBox'); if(!('IntersectionObserver' in window)){ b.classList.add('in'); return; }
+  var o=new IntersectionObserver(function(e){ if(e[0].isIntersecting){ b.classList.add('in'); o.disconnect(); } },{threshold:.3}); o.observe(b); })();
+</script>
+</body>
+</html>

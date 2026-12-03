@@ -1,0 +1,5 @@
+/* Embedded in the landing page: no preflight reset, prefixed utilities so nothing clashes with the page CSS. */
+@layer theme, utilities;
+@import "tailwindcss/theme.css" layer(theme) prefix(tw);
+@import "tailwindcss/utilities.css" layer(utilities) prefix(tw);
+@source "./";

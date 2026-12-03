@@ -1,0 +1,28 @@
+@font-face{font-family:"Avenir Heavy";src:url(/fonts/avenir_heavy-webfont.woff2) format("woff2");font-display:block}
+@font-face{font-family:"Gordita";src:url(/fonts/gordita-regular-webfont.woff2) format("woff2");font-display:block}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body,#root{height:100%;background:#1A0D08;overflow:hidden}
+body{font-family:Gordita,system-ui,sans-serif;font-kerning:none;-webkit-font-smoothing:antialiased}
+.stage{position:relative;height:100vh;aspect-ratio:9/16;max-width:100vw;margin:0 auto;overflow:hidden;background:#FBF6EA}
+.ov{position:absolute;inset:0;pointer-events:none;container-type:size}
+.bar{position:absolute;left:10%;right:10%;top:2.2cqh;height:3px;border-radius:3px;background:rgba(120,80,40,.2);overflow:hidden}
+.bar b{position:absolute;inset:0;background:#B8892E;transform-origin:left;transform:scaleX(0)}
+.cap{position:absolute;left:14%;right:14%;top:24cqh;text-align:center;opacity:0;color:#3A2414}
+.cap.lanterns{top:9cqh;left:12%;right:12%}.cap.rsvp{top:16cqh!important}.cap.haldi,.cap.sangeet{top:24cqh}.cap.mehendi{top:27cqh}.cap.phere,.cap.family,.cap.reception{top:22cqh}.cap.rsvp{top:20cqh}
+.k{font-family:"Avenir Heavy";font-size:2.7cqw;letter-spacing:.16em;white-space:nowrap;text-transform:uppercase;color:#8C1C3A;display:flex;justify-content:center;align-items:center;gap:2.5cqw}
+.k:before,.k:after{content:"";width:6cqw;height:1px;background:#B8892E}
+h1{font-family:"Avenir Heavy";font-weight:400;font-kerning:normal;font-size:7.6cqw;line-height:1.1;margin-top:2.2cqw;color:#075330;letter-spacing:-.01em}
+h1 em{font-style:normal;color:#8C1C3A}
+.s{font-size:3.6cqw;line-height:1.45;margin-top:2.6cqw;color:#5E4632}
+.dark{color:#FFF3E2}.dark h1{color:#FFF3E2}.dark h1 em{color:#FFC266}.dark .k{color:#FFD18A}.dark .s{color:#F2DCC6}
+.chips{display:flex;justify-content:center;gap:2cqw;margin-top:4cqw}
+.chips span{font-family:"Avenir Heavy";font-size:3.3cqw;padding:1.6cqw 3.2cqw;border-radius:99px;border:1.5px solid #D8C49A;color:#8A6A4A;background:rgba(255,251,241,.7);transition:all .35s}
+.chips span.on{background:#8C1C3A;border-color:#8C1C3A;color:#FFF3D6;box-shadow:0 0 18px rgba(242,182,64,.6)}
+.dots{display:flex;justify-content:center;gap:2.2cqw;margin-top:5cqw}
+.dots i{font-style:normal;font-family:"Avenir Heavy";font-size:3.2cqw;width:8cqw;height:8cqw;border-radius:50%;display:grid;place-items:center;background:#6E3A2A;color:#C9A0A0;transition:all .4s}
+.dots i.on{background:radial-gradient(circle at 50% 40%,#FFE08A,#F59E2A);color:#3A0912;box-shadow:0 0 16px rgba(255,180,60,.85)}
+.logo{height:9cqw;margin-top:5cqw}
+.end{display:flex;flex-direction:column;align-items:center;gap:3.5cqw;margin-top:6cqw}
+.btn{font-family:"Avenir Heavy";font-size:4.4cqw;padding:3.6cqw 8cqw;border-radius:99px;background:linear-gradient(180deg,#F5CF5B,#D4A24C);color:#3A0912;box-shadow:0 10px 30px rgba(212,162,76,.45)}
+.end .logo{margin-top:2cqw}
+.end small{font-size:2.6cqw;color:#F2DCC6;max-width:80%;line-height:1.4}

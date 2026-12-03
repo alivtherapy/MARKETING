@@ -1,0 +1,28 @@
+<svg viewBox="0 0 460 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A healthy gut lining with its folds and friendly bacteria">
+  <defs>
+    <linearGradient id="hgV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7B9A6"/><stop offset="1" stop-color="#E58C78"/></linearGradient>
+    <linearGradient id="hgB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9F6F3"/><stop offset="1" stop-color="#CFEAE4"/></linearGradient>
+    <clipPath id="hgC"><circle cx="230" cy="200" r="186"/></clipPath>
+  </defs>
+  <circle cx="230" cy="200" r="190" fill="#fff" stroke="#D7E6E2" stroke-width="4"/>
+  <g clip-path="url(#hgC)">
+    <rect x="0" y="0" width="460" height="400" fill="url(#hgB)"/>
+    <!-- villi: finger-like folds of a healthy gut lining -->
+    <g fill="url(#hgV)" stroke="#C9705E" stroke-width="2">
+      <path d="M40 400V250q0-40 30-40t30 40v150z"/><path d="M100 400V215q0-44 32-44t32 44v185z"/>
+      <path d="M164 400V235q0-42 32-42t32 42v165z"/><path d="M228 400V205q0-46 32-46t32 46v195z"/>
+      <path d="M292 400V230q0-42 32-42t32 42v170z"/><path d="M356 400V248q0-40 30-40t30 40v152z"/>
+    </g>
+    <g fill="#F9D3C6" opacity=".7"><circle cx="70" cy="262" r="5"/><circle cx="132" cy="228" r="5"/><circle cx="196" cy="248" r="5"/><circle cx="260" cy="220" r="5"/><circle cx="324" cy="244" r="5"/><circle cx="386" cy="260" r="5"/></g>
+    <rect x="0" y="372" width="460" height="28" fill="#E58C78"/>
+    <!-- friendly bacteria and fibre in the space above -->
+    <g stroke="#7BBF8E" stroke-width="5" stroke-linecap="round" fill="none" opacity=".85">
+      <path d="M60 120q30-22 60 0t60 0"/><path d="M250 92q26-18 52 0t52 0"/><path d="M300 150q22-14 44 0"/>
+    </g>
+    <g><rect x="140" y="70" width="44" height="18" rx="9" fill="#17766B"/><rect x="330" y="118" width="40" height="16" rx="8" fill="#F59E6B"/>
+      <rect x="92" y="160" width="36" height="15" rx="7.5" fill="#5BA7D8" transform="rotate(-24 110 167)"/>
+      <circle cx="220" cy="140" r="9" fill="#F2C200"/><circle cx="234" cy="148" r="9" fill="#F2C200"/>
+      <circle cx="388" cy="176" r="8" fill="#17766B"/><circle cx="196" cy="100" r="7" fill="#F59E6B"/>
+      <rect x="250" y="164" width="38" height="15" rx="7.5" fill="#17766B" transform="rotate(18 269 171)"/></g>
+  </g>
+</svg>

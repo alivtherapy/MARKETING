@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weight Management v0.12 Wireframe</title>
+<style>
+:root{--ink:#2b2f2e;--mute:#7a817f;--line:#c9cfcd;--box:#e6e9e8;--box2:#d7dcda;--dark:#3a3f3e;--dark2:#4a504f;
+  --new:#1f8a4c;--chg:#c27c0e;--keep:#6b7470;--cut:#b3261e;--accent:#9a8a4a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#f4f5f4}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header.top{padding:28px 0 18px;border-bottom:1px solid var(--line);background:#fff}
+header.top h1{font-size:1.5rem}
+header.top p{color:var(--mute);margin-top:4px;max-width:820px}
+.legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.tag{display:inline-block;font:700 .68rem/1 system-ui;letter-spacing:.08em;text-transform:uppercase;padding:5px 8px;border-radius:4px;color:#fff}
+.t-new{background:var(--new)}.t-chg{background:var(--chg)}.t-keep{background:var(--keep)}.t-cut{background:var(--cut)}
+.row{display:grid;grid-template-columns:1fr 300px;gap:24px;padding:22px 0;border-bottom:1px dashed var(--line);align-items:start}
+.note{font-size:.86rem;color:var(--ink);background:#fff;border:1px solid var(--line);border-left:4px solid var(--keep);border-radius:6px;padding:12px 14px;position:sticky;top:12px}
+.note.n-new{border-left-color:var(--new)}.note.n-chg{border-left-color:var(--chg)}
+.note b{display:block;margin:6px 0 4px}
+.note ul{margin:4px 0 0 16px}.note li{margin:2px 0}
+.sec{border-radius:10px;padding:26px;position:relative}
+.light{background:#fff;border:1px solid var(--line)}
+.dark{background:var(--dark);color:#eef0ef}
+.dark .bx,.dark .card{background:var(--dark2);border-color:#5d6362;color:#eef0ef}
+.sec > .tag{position:absolute;top:10px;right:10px}
+.eb{font:700 .66rem/1 ui-monospace,Menlo,monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.h{height:20px;background:var(--box2);border-radius:4px;margin:6px 0}
+.dark .h{background:#6b7170}
+.h.l{width:70%;height:30px}.h.m{width:50%}.h.s{width:30%;height:12px}.h.t{height:10px;width:90%}
+.bx{background:var(--box);border:1px solid var(--line);border-radius:8px;padding:14px;font-size:.82rem;color:var(--mute)}
+.dark .bx{color:#c8cecc}
+.grid{display:grid;gap:12px}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g5{grid-template-columns:repeat(5,1fr)}
+.split{display:grid;grid-template-columns:1.3fr 1fr;gap:20px;align-items:center}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;font-size:.82rem}
+.card .q{font-weight:600;color:var(--ink);margin-bottom:8px}
+.dark .card .q{color:#fff}
+.link{display:block;margin-top:8px;padding:8px 10px;border-radius:6px;background:#eef2f0;font-size:.76rem;color:var(--new);font-weight:700}
+.dark .link{background:#59605f;color:#bfe7cf}
+.btn{display:inline-block;margin-top:12px;padding:10px 18px;border-radius:6px;background:#bdb38a;color:#2b2f2e;font-weight:700;font-size:.8rem}
+.img{background:repeating-linear-gradient(45deg,#d4d9d7 0 10px,#dfe3e1 10px 20px);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--mute);font-size:.78rem;font-weight:700}
+.dark .img{background:repeating-linear-gradient(45deg,#555b5a 0 10px,#5f6564 10px 20px);color:#d0d5d3}
+.stat{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border:1px solid #8f8460;border-radius:6px;font-weight:700;font-size:.8rem}
+.pyr{display:grid;grid-template-columns:240px 1fr;gap:16px}
+.band{height:46px;margin:0 auto 4px;background:var(--box2);clip-path:polygon(15% 0,85% 0,100% 100%,0 100%);display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700}
+.form{display:grid;grid-template-columns:1fr 1fr .7fr auto;gap:8px;margin-top:10px}
+.form span{background:#fff;border:1px solid var(--line);border-radius:6px;height:38px;font-size:.72rem;color:var(--mute);display:flex;align-items:center;padding:0 10px}
+.dark .form span{background:#5b6160;border-color:#6d7372;color:#d0d5d3}
+.form span.b{background:#bdb38a;color:#2b2f2e;font-weight:700;border:none}
+.quote{font-style:italic;font-size:.95rem;line-height:1.7;padding:18px 22px;border:1px solid #5d6362;border-radius:8px;background:#444a49}
+.faq div{background:#fff;border-radius:8px;padding:12px 14px;margin-top:8px;color:var(--ink);font-weight:600;font-size:.85rem;display:flex;justify-content:space-between}
+.float{position:fixed;left:16px;bottom:16px;background:#bdb38a;color:#2b2f2e;font-weight:700;font-size:.8rem;padding:12px 16px;border-radius:24px;box-shadow:0 6px 16px rgba(0,0,0,.2)}
+.float.r{left:auto;right:16px;background:#3a3f3e;color:#fff}
+@media(max-width:860px){.row{grid-template-columns:1fr}.note{position:static}.g4,.g5{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:1fr}.split,.pyr{grid-template-columns:1fr}.form{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <h1>Weight Management landing page: v0.12 wireframe</h1>
+  <p>Proposed structure after studying srtacademia.com. Grey boxes are placeholders, not final design. Visual direction for all sections: one card style, one label style, strict dark/light alternation, a subtle textured background in ALIV greens. Target length: about 10 desktop screens and 20 on a phone (now 14 and 29).</p>
+  <div class="legend"><span class="tag t-new">New</span><span class="tag t-chg">Changed</span><span class="tag t-keep">Kept (restyled)</span><span class="tag t-cut">Removed</span></div>
+</div></header>
+
+<main class="wrap">
+
+<!-- 1 HERO -->
+<div class="row">
+  <div class="sec dark"><span class="tag t-keep">Kept</span>
+    <div class="split">
+      <div><div class="eb">Weight management</div><div class="h l"></div><div class="h l" style="width:55%"></div><div class="h t"></div><div class="h t" style="width:75%"></div><span class="btn">See why it stalls ↓</span></div>
+      <div class="bx">Side panel: "What can quietly stall your progress" (7 causes)</div>
+    </div>
+  </div>
+  <div class="note"><span class="tag t-keep">Hero</span><b>Same rule: the problem only.</b>No ALIV name, no booking button. Only the background texture and type get restyled.</div>
+</div>
+
+<!-- 2 CREDENTIALS BAND -->
+<div class="row">
+  <div class="sec dark"><span class="tag t-new">New</span>
+    <div class="eb" style="text-align:center">Who's behind this</div>
+    <div class="grid g4">
+      <div class="bx"><b>RCOG</b><br>Honorary Fellow<br>Dr. Sunita</div>
+      <div class="bx"><b>ISAR</b><br>President 2026–28<br>Dr. Sunita</div>
+      <div class="bx"><b>FOGSI</b><br>Past President<br>Dr. Sunita</div>
+      <div class="bx"><b>[Honour]</b><br>[Role]<br>Dr. Rajesh</div>
+    </div>
+  </div>
+  <div class="note n-new"><span class="tag t-new">Like SRT's "standing in the profession"</span><b>Authority straight after the problem.</b>Four credential cards. Still no booking button.<b>Needs from you:</b>Dr. Rajesh's top honours. Confirm Dr. Sunita's titles are OK to use on an ALIV page.</div>
+</div>
+
+<!-- 3 SOUND FAMILIAR -->
+<div class="row">
+  <div class="sec light"><span class="tag t-new">New · replaces the causes list</span>
+    <div class="eb" style="text-align:center">Sound familiar?</div>
+    <div class="h l" style="margin:0 auto 14px;width:55%"></div>
+    <div class="grid g2">
+      <div class="card"><div class="q">"Lost 6 kg on a diet. Gained 8 back."</div><span class="link">What we'd check: insulin resistance →</span></div>
+      <div class="card"><div class="q">"Irregular periods, weight around the waist."</div><span class="link">What we'd check: PMOS and hormones →</span></div>
+      <div class="card"><div class="q">"Normal BMI, but my sugar keeps creeping up."</div><span class="link">What we'd check: metabolic markers →</span></div>
+      <div class="card"><div class="q">"Tired all the time. Nothing moves the scale."</div><span class="link">What we'd check: thyroid →</span></div>
+      <div class="card" style="grid-column:1/-1;max-width:50%;margin:0 auto"><div class="q">"Gym five days a week. The scale won't budge."</div><span class="link">What we'd check: body composition (inches, not kilos) →</span></div>
+    </div>
+  </div>
+  <div class="note n-new"><span class="tag t-new">Like SRT's case cards</span><b>Visitors see their own situation.</b>Each card jumps to the matching check further down. The BMI chart stays under this section, smaller.<span class="tag t-cut" style="margin-top:8px">Removed</span> The "What actually drives fat storage" list. Its content moves into these cards.</div>
+</div>
+
+<!-- 4 RESEARCH -->
+<div class="row">
+  <div class="sec dark"><span class="tag t-keep">Kept</span>
+    <div class="eb">The numbers behind the plan</div><div class="h m"></div>
+    <div class="grid g3"><div class="bx" style="height:110px">Chart: sleep</div><div class="bx" style="height:110px">Chart: protein</div><div class="bx" style="height:110px">Chart: regain</div></div>
+  </div>
+  <div class="note"><span class="tag t-keep">Research</span><b>Same charts and animation.</b>Moved onto the shared card style; the glass effect is kept subtle.</div>
+</div>
+
+<!-- 5 APPROACH -->
+<div class="row">
+  <div class="sec light"><span class="tag t-chg">Changed</span>
+    <div class="eb">The approach · ALIV's four pillars</div><div class="h m"></div>
+    <div class="pyr">
+      <div><div class="band" style="width:45%">04 Pilot</div><div class="band" style="width:65%">03 Prevent</div><div class="band" style="width:85%">02 Predict</div><div class="band" style="width:100%">01 Protect</div></div>
+      <div class="grid"><div class="card"><div class="q">04 "Do I need medication?"</div>Pilot: carefully, last.</div><div class="card"><div class="q">03 "Am I low in something?"</div>Prevent: correct what's actually low.</div><div class="card"><div class="q">02 "What's going on underneath?"</div>Predict: measure before you add.</div><div class="card"><div class="q">01 "Where do I start?"</div>Protect: sleep, nutrition, mobility.</div></div>
+    </div>
+  </div>
+  <div class="note n-chg"><span class="tag t-chg">Like SRT's lecture questions</span><b>Each layer leads with the patient's question.</b>The evidence tags and citations stay.<span class="tag t-cut" style="margin-top:8px">Removed</span> The "Medication can start it" quote and the "What we won't tell you" box. Too many pull-outs.</div>
+</div>
+
+<!-- 6 BASE -->
+<div class="row">
+  <div class="sec dark"><span class="tag t-chg">Changed</span>
+    <div class="eb">Get the base right · Sleep | Nutrition | Mobility</div><div class="h m"></div>
+    <div class="grid g3"><div class="bx"><div class="img" style="height:70px">Sleep animation</div>3 short points</div><div class="bx"><div class="img" style="height:70px">Nutrition animation</div>3 short points</div><div class="bx"><div class="img" style="height:70px">Mobility animation</div>3 short points</div></div>
+    <div class="split" style="margin-top:14px"><div class="bx">"Are you ready?" check (8 ticks) + guide character</div><div class="bx">Video slot: "Are you really ready?"</div></div>
+    <div class="form"><span>Name</span><span>Phone</span><span>City</span><span class="b">Book</span></div>
+  </div>
+  <div class="note n-chg"><span class="tag t-chg">Base</span><b>Tighter.</b>Three short points per card. The video sits beside the readiness check, not above it. The form under the check stays.<b>Your call:</b>keep or drop the guide character. It's fun, but SRT's calm feel comes from restraint.</div>
+</div>
+
+<!-- 7 FOUNDER NOTE -->
+<div class="row">
+  <div class="sec dark"><span class="tag t-new">New</span>
+    <div class="eb">A note from Dr. Sunita</div><div class="h m"></div>
+    <div class="quote">"For years I've watched patients blame themselves for weight that wouldn't move… [3 short paragraphs in her words: why ALIV tests first, why lifestyle comes before anything else, what she wants patients to expect]."</div>
+  </div>
+  <div class="note n-new"><span class="tag t-new">Like SRT's "Why I built STAR Academy"</span><b>A human reason to trust the method.</b>I can draft it from the pre-consultation video. It must be approved in her words.</div>
+</div>
+
+<!-- 8 ABOUT + GALLERY -->
+<div class="row">
+  <div class="sec light"><span class="tag t-keep">Kept</span>
+    <div class="eb">Who can help</div><div class="h m"></div>
+    <div class="grid g4" style="margin-bottom:12px"><div class="bx">Since 2016</div><div class="bx">10 doctors</div><div class="bx">9+ markers</div><div class="bx">2 clinics</div></div>
+    <div class="img" style="height:200px">Slideshow gallery · Pune / Mumbai · thumbnail strip</div>
+    <div class="bx" style="margin-top:10px;text-align:center">As featured in: press logos</div>
+  </div>
+  <div class="note"><span class="tag t-keep">About ALIV</span><b>Numbers, gallery and press stay.</b>The floating "Book" button still starts here.</div>
+</div>
+
+<!-- 9 DOCTORS -->
+<div class="row">
+  <div class="sec dark"><span class="tag t-chg">Changed</span>
+    <div class="grid g2">
+      <div class="bx"><div class="split"><div class="img" style="height:120px">Dr. Sunita photo</div><div><b style="color:#fff">Dr. Sunita Tandulwadkar</b><br>Medical Director &amp; Founder<br><span class="stat">35+ yrs</span><span class="stat">[N] trained</span><span class="stat">[N] papers</span></div></div><div class="h t" style="margin-top:10px"></div><div class="h t"></div></div>
+      <div class="bx"><div class="split"><div class="img" style="height:120px">Dr. Rajesh photo</div><div><b style="color:#fff">Dr. Rajesh Tandulwadkar</b><br>Medical Director<br><span class="stat">[N] yrs</span><span class="stat">[stat]</span><span class="stat">[stat]</span></div></div><div class="h t" style="margin-top:10px"></div><div class="h t"></div></div>
+    </div>
+    <div class="grid g4" style="margin-top:12px"><div class="bx">Rishi</div><div class="bx">Dr. Samta</div><div class="bx">Dr. Labhdy</div><div class="bx">Dr. Naik</div></div>
+  </div>
+  <div class="note n-chg"><span class="tag t-chg">Like SRT's teacher bio</span><b>Two featured bios with proof.</b>Stat chips and 3–4 honours each; the rest of the team as a smaller row.<b>Needs from you:</b>verified years, numbers and honours for both.</div>
+</div>
+
+<!-- 10 HOW IT WORKS -->
+<div class="row">
+  <div class="sec light"><span class="tag t-keep">Kept</span>
+    <div class="eb">How it works</div><div class="h m"></div>
+    <div class="grid g3"><div class="bx" style="height:90px">01 Listen (sketch)</div><div class="bx" style="height:90px">02 Plan (wheel)</div><div class="bx" style="height:90px">03 Review (report)</div></div>
+    <div class="grid g4" style="margin-top:12px"><div class="card"><div class="q">"Is it fat or muscle?"</div>Body composition</div><div class="card"><div class="q">"Is my thyroid slowing me down?"</div>Thyroid</div><div class="card"><div class="q">"Why does it come back?"</div>Insulin resistance</div><div class="card"><div class="q">"Is medicine safe for me?"</div>Safety screening</div></div>
+    <div class="form"><span>Name</span><span>Phone</span><span>City</span><span class="b">Book your checks</span></div>
+  </div>
+  <div class="note"><span class="tag t-keep">How it works</span><b>Same content.</b>The 4 checks are rewritten as patient questions, matching the "Sound familiar?" cards.</div>
+</div>
+
+<!-- 11 PROGRAMMES + FIRST STEP -->
+<div class="row">
+  <div class="sec dark"><span class="tag t-chg">Changed</span>
+    <div class="eb">Where your plan can lead</div>
+    <div class="grid g3"><div class="bx" style="height:90px">Trim &amp; Tone Elixir</div><div class="bx" style="height:90px">FatLoss Max</div><div class="bx" style="height:90px">Advanced Metabolic Reset</div></div>
+    <div class="bx" style="margin-top:12px;display:flex;justify-content:space-between;align-items:center"><span><b style="color:#fff">Not sure where you fit?</b> Start with a consultation and the checks. No fee shown.</span><span class="btn" style="margin:0">Start here →</span></div>
+  </div>
+  <div class="note n-chg"><span class="tag t-chg">Like SRT's "buy one lecture first"</span><b>A clear first step.</b>A slim bar under the programmes that names the entry point. No prices.</div>
+</div>
+
+<!-- 12 FAQ -->
+<div class="row">
+  <div class="sec dark"><span class="tag t-chg">Changed</span>
+    <div class="eb" style="text-align:center">Before you book</div>
+    <div class="faq"><div>01 Is this a diet plan? <span>+</span></div><div>02 Can I just get the injection? <span>+</span></div><div>03 Will the weight come back? <span>+</span></div><div>04 Why inches, not kilos? <span>+</span></div><div>… <span>+</span></div></div>
+  </div>
+  <div class="note n-chg"><span class="tag t-chg">Like SRT's FAQ</span><b>Numbered question cards on dark.</b>The first one opens automatically.</div>
+</div>
+
+<!-- 13 CLOSE + FORM + MAP -->
+<div class="row">
+  <div class="sec light"><span class="tag t-chg">Changed</span>
+    <div style="text-align:center"><div class="h l" style="margin:0 auto;width:65%"></div><div class="h s" style="margin:8px auto"></div></div>
+    <p style="text-align:center;color:var(--mute);font-size:.85rem;margin-bottom:12px">e.g. "Your next plateau is already on its way. Find out why before it arrives."</p>
+    <div class="split"><div class="bx" style="height:150px">Main form (name, phone, city, concern)</div><div class="img" style="height:150px">Map + Pune / Mumbai info</div></div>
+  </div>
+  <div class="note n-chg"><span class="tag t-chg">Like SRT's closing band</span><b>One punchy line, then the form and map.</b>References move below as a single "See the studies" line.</div>
+</div>
+
+<!-- 14 FOOTER -->
+<div class="row" style="border-bottom:none">
+  <div class="sec dark" style="padding:18px"><span class="tag t-keep">Kept</span><div class="h s"></div><div class="h t" style="width:60%"></div></div>
+  <div class="note"><span class="tag t-keep">Footer</span><b>Same.</b>Logo, links, contact, disclaimer.</div>
+</div>
+
+</main>
+<span class="float">Book a consultation</span><span class="float r">Ask about weight</span>
+</body>
+</html>

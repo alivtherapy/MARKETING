@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en" data-motion="off" data-version="v0.1">
+<head>
+<meta charset="utf-8">
+<meta name="aliv-lp-version" content="break-the-loop v0.1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Break the Loop | ALIV Regenerative Wellness, Pune &amp; Mumbai</title>
+<meta name="description" content="Same problem, same quick fix, same result. Find what keeps the loop going: doctor-led checks for energy, gut, liver, skin and weight at ALIV, Pune and Mumbai.">
+<link rel="preload" as="font" type="font/woff2" href="fonts/avenir_heavy-webfont.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/gordita-regular-webfont.woff2" crossorigin>
+<!-- ===== Tracking: same accounts as /lp-nad-plus/ ===== -->
+<!-- Microsoft Clarity: loads after the page has rendered -->
+<script type="text/javascript">
+  window.addEventListener('load', function () { setTimeout(function () {
+  (function (c, l, a, r, i, t, y) {
+    c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments) };
+    t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
+    y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+  })(window, document, "clarity", "script", "uxteeaz5rs");
+  }, 1500); });
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-11058315015"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', 'AW-11058315015');
+</script>
+<!-- Meta Pixel Code -->
+<script>
+  /* fbq() is queued immediately (PageView and Lead are never lost); the library itself loads after the page */
+  !function (f, b, e, v, n, t, s) {
+    if (f.fbq) return; n = f.fbq = function () {
+      n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+    };
+    if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0';
+    n.queue = []; t = b.createElement(e); t.async = !0;
+    t.src = v;
+    window.addEventListener('load', function () { s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s) });
+  }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '429598552784651');
+  fbq('track', 'PageView');
+</script>
+<noscript>
+  <img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=429598552784651&ev=PageView&noscript=1" />
+</noscript>
+<style>
+/* ==========================================================================
+   ALIV — Weight management landing page · v0.6 (static infographics; research charts animate; conversational guided chat; no menu; base + checks sections; animated basics cards; habit guide; Pune gallery photos; 4 lead forms, map, merged sections; review round 1). Same system as /lp-nad-plus/.
+   Mobile first (single column), then a desktop layer from 960px:
+   wider container, sticky side headings, multi-column steps and grids.
+   ========================================================================== */
+
+@font-face{
+  font-family:'avenirheavy';
+  src:url('fonts/avenir_heavy-webfont.woff2') format('woff2');
+  font-weight:400 800; font-style:normal; font-display:swap;
+}
+@font-face{
+  font-family:'gorditaregular';
+  src:url('fonts/gordita-regular-webfont.woff2') format('woff2');
+  font-weight:300 600; font-style:normal; font-display:swap;
+}
+
+:root{
+  --green-900:#04301C; --green-700:#075330; --green-600:#0A6230; --green-200:#CDEADD;
+  --teal-900:#083B36; --teal-700:#0C544D; --teal-600:#17766B; --teal-500:#2E9187;
+  --teal-400:#5AA79E; --teal-300:#8FC4BD; --teal-200:#C2E0DB; --teal-100:#DCEEEA;
+  --aqua:#EDF7F4;
+  --yellow-500:#F2C200; --yellow-600:#CEA500;
+  --link:#1257A8; --link-dark:#0E4483;
+  --neutral-900:#16211E; --neutral-800:#3A4744; --neutral-700:#5F6E6A;
+  --neutral-300:#C6D3CF; --neutral-200:#DFE7E4; --neutral-100:#EEF3F1; --white:#FFFFFF;
+
+  --text:var(--green-700);
+  --text-longform:var(--neutral-800);
+  --ground:var(--white);
+  --ground-dark:var(--teal-700);
+  --border:var(--neutral-200);
+  --cta:var(--yellow-500); --cta-text:#172003; --cta-hover:var(--yellow-600);
+
+  --t-strong:var(--green-700); --t-mixed:var(--teal-600); --t-early:var(--teal-400);
+
+  --display:'avenirheavy','Avenir Heavy','Avenir Next','Segoe UI',system-ui,sans-serif;
+  --body:'gorditaregular',Gordita,Avenir,'Segoe UI',system-ui,sans-serif;
+
+  /* SWAP: hero still. Falls back to the gradient if the file is missing. */
+  --hero-img:url("img/band.webp");
+
+  --pad:22px; --max:660px; --radius:4px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;overflow-x:hidden;overflow-x:clip}
+[id]{scroll-margin-top:78px}
+body{overflow-x:hidden;overflow-x:clip;background:var(--ground);color:var(--text);
+  font-family:var(--body);font-size:16px;line-height:1.6;font-weight:400;
+  -webkit-font-smoothing:antialiased;padding-bottom:88px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+img{max-width:100%}
+
+/* ---------- nav ---------- */
+nav{position:sticky;top:0;z-index:60;background:var(--white);box-shadow:0 0 10px rgba(12,84,77,.15)}
+.nav-in{max-width:var(--max);margin:0 auto;padding:14px var(--pad);
+  display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-family:var(--display);font-weight:700;font-size:1.5rem;letter-spacing:.02em;
+  color:var(--green-700);text-decoration:none;line-height:1}
+.logo span{display:block;font-family:var(--body);font-weight:400;font-size:.53rem;
+  letter-spacing:.06em;color:var(--teal-600);margin-top:3px}
+.nav-links{display:none}
+.nav-cta{font-family:var(--display);font-weight:700;font-size:.9rem;color:var(--green-700);
+  text-decoration:none;border:1px solid var(--green-700);padding:11px 20px;border-radius:var(--radius);
+  line-height:1.4;min-height:44px;display:flex;align-items:center;transition:background .18s,color .18s}
+.nav-cta:hover,.nav-cta:focus-visible{background:var(--green-700);color:var(--white)}
+
+/* ---------- type ---------- */
+.eyebrow{font-family:var(--display);font-weight:700;font-size:.82rem;color:var(--teal-600);
+  margin-bottom:14px;display:block;line-height:1.4}
+.eyebrow::before{content:'';display:inline-block;width:18px;height:2px;background:var(--teal-500);
+  vertical-align:.28em;margin-right:9px}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(1.85rem,7vw,2.5rem);
+  line-height:1.14;letter-spacing:-.01em;margin-bottom:20px;color:var(--green-700);text-wrap:balance}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(1.5rem,5.5vw,2rem);
+  line-height:1.2;letter-spacing:-.005em;margin-bottom:15px;color:var(--green-700);text-wrap:balance}
+h3{font-family:var(--display);font-weight:700;font-size:1.06rem;line-height:1.4;margin-bottom:9px;color:var(--green-700)}
+p{margin-bottom:15px;color:var(--text)}
+p.lead{font-size:1.12rem;color:var(--green-700);line-height:1.55}
+strong{font-family:var(--display);font-weight:700;color:var(--green-700)}
+a{color:var(--link)}
+.body a,.ac-b a,p a,li a{color:var(--link);text-decoration:underline;text-underline-offset:2px}
+.body a:hover,.ac-b a:hover,p a:hover,li a:hover{color:var(--link-dark)}
+.cite{font-family:var(--body);font-size:.62em;font-weight:400;vertical-align:super;
+  color:var(--link);text-decoration:none !important;padding:0 1px;line-height:0}
+.cite:hover{text-decoration:underline !important}
+
+/* ---------- section rhythm ---------- */
+section{padding:44px 0}
+.wash{background:var(--aqua);box-shadow:0 0 0 100vmax var(--aqua);clip-path:inset(0 -100vmax)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;isolation:isolate;padding:52px 0 54px}
+.hero-media{position:absolute;z-index:-1;top:0;bottom:0;left:50%;transform:translateX(-50%);
+  width:100vw;overflow:hidden;background-color:var(--teal-900);
+  background-image:var(--hero-img);background-size:cover;background-position:center}
+.hero-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:699px){ :root{--hero-img:url("img/band-sm.webp")} }
+.hero-media::after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(8,59,54,.82),rgba(12,84,77,.62))}
+.hero h1,.hero h1 em,.hero .lead{color:var(--white)}
+.hero h1 em{font-style:normal;color:var(--teal-200)}
+.hero .eyebrow{color:#BFDDD7}
+.hero .eyebrow::before{background:var(--yellow-500)}
+.hero .trust{color:#BFDDD7}
+.hero .trust span::before{background:var(--yellow-500)}
+.hero .btn-ghost{color:var(--white);border-bottom-color:rgba(255,255,255,.32)}
+.hero .btn-ghost:hover{color:var(--yellow-500)}
+.hero .disc{border-color:rgba(255,255,255,.45);border-left-color:var(--teal-500)}
+
+
+/* ---------- buttons ---------- */
+.btn{display:block;width:100%;text-align:center;background:var(--cta);color:var(--cta-text);
+  font-family:var(--display);font-weight:700;font-size:1rem;padding:16px;border-radius:var(--radius);
+  text-decoration:none;border:none;cursor:pointer;transition:background .18s}
+.btn:hover,.btn:focus-visible{background:var(--cta-hover)}
+.btn-ghost{display:block;text-align:center;margin-top:12px;min-height:48px;color:var(--green-700);
+  font-family:var(--display);font-weight:700;font-size:.94rem;text-decoration:none;padding:12px;
+  border-bottom:1px solid var(--border)}
+footer .btn{background:var(--green-700);color:var(--white)}
+footer .btn:hover,footer .btn:focus-visible{background:var(--green-600)}
+.trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:26px;font-size:.82rem;color:var(--neutral-700)}
+.trust span{display:flex;align-items:center;gap:7px}
+.trust span::before{content:'';width:5px;height:5px;background:var(--teal-500);border-radius:50%}
+
+/* ---------- evidence tier chip ---------- */
+.tier{display:inline-flex;align-items:center;gap:8px;font-family:var(--display);font-weight:700;
+  font-size:.72rem;padding:6px 11px 5px;border:1px solid currentColor;border-radius:2px;
+  margin-bottom:12px;line-height:1.2}
+.tier::before{content:'';width:22px;height:4px;background:currentColor;border-radius:1px}
+.t-strong{color:var(--t-strong)}
+.t-mixed{color:var(--t-mixed)} .t-mixed::before{width:14px}
+.t-early{color:var(--t-early)} .t-early::before{width:7px}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 22px}
+.legend .tier{margin:0;background:var(--white)}
+
+/* ---------- blocks ---------- */
+.note{font-size:.86rem;color:var(--neutral-700);line-height:1.55;margin-top:8px}
+.pull{font-family:var(--display);font-weight:700;font-size:1.32rem;line-height:1.32;color:var(--green-700);
+  padding:20px 0 20px 20px;border-left:3px solid var(--teal-500);margin:26px 0}
+.job{padding:18px 0;border-bottom:1px solid var(--border)}
+.job:first-of-type{border-top:1px solid var(--border)}
+.job h3{margin-bottom:5px}
+.job p{margin:0;font-size:.95rem;color:var(--text-longform)}
+.job p + p{margin-top:11px}
+.disc{background:var(--white);padding:18px 20px;font-size:.83rem;line-height:1.62;color:var(--neutral-800);
+  margin-top:26px;border:1px solid var(--border);border-left:3px solid var(--teal-300)}
+.disc strong{color:var(--neutral-900);font-size:.83rem}
+
+
+/* ---------- accordion ---------- */
+.ac-list{border-top:1px solid var(--border);margin-top:22px}
+.ac{border-bottom:1px solid var(--border);background:var(--white)}
+.ac > summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:13px;
+  padding:15px 8px 15px 0;min-height:56px;font-family:var(--display);font-weight:700;font-size:.98rem;
+  line-height:1.35;color:var(--green-700)}
+.ac > summary::-webkit-details-marker{display:none}
+.ac-ico{flex:none;width:24px;height:24px;color:var(--teal-600);display:block}
+.ac-ico svg{width:24px;height:24px;display:block}
+.ac-t{flex:1}
+.ac-chev{flex:none;width:9px;height:9px;margin-right:6px;border-right:2px solid var(--link);
+  border-bottom:2px solid var(--link);transform:rotate(-45deg);transition:transform .2s ease}
+.ac[open] > summary .ac-chev{transform:rotate(45deg)}
+.ac[open] > summary,.ac[open] .ac-b{background:var(--teal-100)}
+.ac[open] > summary{color:var(--teal-700)}
+@media (hover:hover){ .ac:hover > summary{background:var(--teal-100)} }
+.ac-b{padding:0 34px 20px 37px;font-size:.95rem;line-height:1.62;color:var(--text-longform)}
+.ac-b p{margin:0;color:var(--text-longform)}
+.ac-b p + p{margin-top:11px}
+
+/* ---------- evidence timeline ---------- */
+.ev{position:relative;padding:24px 0 24px 36px}
+.ev::after{content:'';position:absolute;left:6px;top:0;bottom:0;width:1px;background:var(--teal-200)}
+.ev::before{content:'';position:absolute;left:0;top:30px;width:13px;height:13px;border-radius:50%;
+  background:var(--green-700);z-index:1;box-shadow:0 0 0 4px var(--aqua)}
+.ev-mixed::before{width:11px;height:11px;left:1px;top:31px;background:var(--teal-600)}
+.ev-early::before{width:9px;height:9px;left:2px;top:32px;background:var(--aqua);border:2px solid var(--teal-400)}
+.ev-first::after{top:36px}
+.ev-last::after{bottom:auto;height:36px}
+.ev h3{margin-bottom:7px}
+.ev > p{margin:0;font-size:.95rem;color:var(--text-longform);line-height:1.62}
+.more{margin-top:10px}
+.more > summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--display);font-weight:700;font-size:.86rem;color:var(--link);padding:8px 0;min-height:40px}
+.more > summary::-webkit-details-marker{display:none}
+.more .ac-chev{width:8px;height:8px;margin:0}
+.more[open] > summary .ac-chev{transform:rotate(45deg)}
+.more > summary:hover{color:var(--link-dark)}
+.more .ac-b{padding:2px 0 4px;background:none}
+
+/* ---------- steps ---------- */
+.step{display:grid;grid-template-columns:38px 1fr;gap:14px;padding:17px 0;border-bottom:1px solid var(--border)}
+.step:first-of-type{border-top:1px solid var(--border)}
+.num{font-family:var(--display);font-weight:700;font-size:.9rem;color:var(--teal-500);padding-top:3px}
+.step p{margin:0;font-size:.95rem;color:var(--text-longform)}
+
+/* ---------- FAQ ---------- */
+details.q{border-bottom:1px solid var(--border)}
+details.q:first-of-type{border-top:1px solid var(--border)}
+details.q summary{list-style:none;cursor:pointer;padding:17px 30px 17px 0;position:relative;
+  font-family:var(--display);font-weight:700;font-size:1rem;line-height:1.42;color:var(--green-700)}
+details.q summary::-webkit-details-marker{display:none}
+details.q summary::after{content:'';position:absolute;right:6px;top:22px;width:9px;height:9px;
+  border-right:2px solid var(--link);border-bottom:2px solid var(--link);transform:rotate(-45deg);transition:transform .2s ease}
+details.q[open] summary::after{transform:rotate(45deg)}
+details.q .body{padding:0 0 19px;font-size:.95rem;color:var(--text-longform);line-height:1.62}
+details.q .body p{color:var(--text-longform)}
+details.q .body p:last-child{margin-bottom:0}
+
+/* ---------- why ---------- */
+.why{padding:19px 0;border-top:1px solid var(--border)}
+.why:last-of-type{border-bottom:1px solid var(--border)}
+.why p{margin:0;font-size:.94rem;color:var(--text-longform)}
+
+/* ---------- references ---------- */
+.refs{counter-reset:r;list-style:none;margin-top:6px}
+.refs li{counter-increment:r;position:relative;padding:13px 0 13px 30px;border-bottom:1px solid var(--border);
+  font-size:.88rem;line-height:1.55;color:var(--text-longform)}
+.refs li::before{content:counter(r);position:absolute;left:0;top:14px;font-family:var(--display);
+  font-weight:700;font-size:.78rem;color:var(--teal-500)}
+.refs .who{display:block;font-size:.8rem;color:var(--neutral-700);margin-top:3px}
+.review{font-size:.82rem;color:var(--neutral-700);margin-top:20px;padding-top:14px;border-top:1px solid var(--border)}
+
+/* ---------- form ---------- */
+.form{background:var(--ground-dark);color:var(--white);margin:0 calc(var(--pad)*-1);padding:46px var(--pad)}
+.form h2{color:var(--white)}
+.form p{color:#C7E0DB}
+.form .eyebrow{color:#8FBDB5}
+.form .eyebrow::before{background:var(--yellow-500)}
+.form label{display:block;font-family:var(--display);font-weight:700;font-size:.76rem;color:#8FBDB5;margin:20px 0 7px}
+.form input,.form select{width:100%;background:transparent;border:none;border-bottom:1px solid #2B6D64;
+  color:var(--white);padding:11px 0;font-family:var(--body);font-size:1rem;border-radius:0}
+.form input:focus,.form select:focus{outline:none;border-bottom-color:var(--yellow-500)}
+.form select option{background:var(--teal-700);color:var(--white)}
+.form .btn{margin-top:30px}
+.form .fine{font-size:.76rem;color:#8FBDB5;margin-top:16px;line-height:1.7;text-align:center}
+.form .alert{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.28);
+  border-left:3px solid var(--yellow-500);border-radius:var(--radius);padding:14px 16px;margin-top:22px;
+  font-size:.88rem;line-height:1.6;color:var(--white)}
+.form input.is-err,.form select.is-err{border-bottom-color:var(--yellow-500)}
+.form-points{list-style:none;margin-top:18px}
+.form-points li{color:#C7E0DB;font-size:.9rem;padding:6px 0 6px 20px;position:relative}
+.form-points li::before{content:'';position:absolute;left:0;top:15px;width:6px;height:6px;border-radius:50%;background:var(--yellow-500)}
+
+/* ---------- footer ---------- */
+footer{background:var(--white);padding:52px 0 38px;border-top:1px solid var(--border)}
+.tag{font-family:var(--display);font-weight:700;font-size:.82rem;color:var(--teal-600);margin-bottom:14px}
+.tag::before{content:'';display:inline-block;width:18px;height:2px;background:var(--teal-500);vertical-align:.28em;margin-right:9px}
+footer .cols{display:flex;flex-wrap:wrap;gap:28px;margin:30px 0;font-size:.9rem;color:var(--neutral-700)}
+footer .cols a{color:var(--link);text-decoration:none;display:block;padding:9px 0;min-height:44px}
+footer .cols a:hover{color:var(--link-dark);text-decoration:underline}
+footer h4{font-family:var(--display);font-weight:700;font-size:.76rem;color:var(--neutral-700);margin-bottom:9px}
+.legal{font-size:.75rem;line-height:1.65;color:var(--neutral-700);margin-top:26px;padding-top:20px;border-top:1px solid var(--border)}
+.legal strong{color:var(--neutral-900)}
+
+/* ---------- sticky cta (mobile + desktop) ---------- */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:70;background:var(--white);border-top:1px solid var(--border);
+  box-shadow:0 -2px 10px rgba(12,84,77,.10);padding:11px var(--pad) calc(11px + env(safe-area-inset-bottom));
+  transform:translateY(110%);transition:transform .3s cubic-bezier(.4,0,.2,1)}
+.sticky.show{transform:none}
+.sticky-in{max-width:var(--max);margin:0 auto;display:flex;align-items:center;gap:14px}
+.sticky .meta{flex:1;font-size:.76rem;color:var(--neutral-700);line-height:1.45}
+.sticky .btn{width:auto;padding:13px 24px;font-size:.9rem;white-space:nowrap}
+
+/* ---------- images ---------- */
+.fig{margin:28px 0 6px}
+.fig img{display:block;width:100%;height:auto;border:1px solid var(--border)}
+.fig-band{position:relative;left:50%;transform:translateX(-50%);width:100vw;max-width:100vw;margin:0;
+  background:var(--teal-200)}
+.fig-band img{display:block;width:100%;border:none;height:300px;object-fit:cover;object-position:center 40%}
+@media(max-width:559px){ .fig-band img{height:56vw;max-height:240px} }
+
+/* ---------- reveal + focus ---------- */
+.rv{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none;transition:none}
+  html{scroll-behavior:auto}
+  .hero-media video{display:none}
+  .ac-chev,details.q summary::after{transition:none}
+}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{
+  outline:2px solid var(--link);outline-offset:3px}
+
+/* credentials + press */
+.creds{display:grid;grid-template-columns:1fr 1fr;gap:24px 18px;padding:38px 0 30px;border-bottom:1px solid var(--border)}
+.cred b{display:block;font-family:var(--display);font-weight:700;font-size:2.2rem;line-height:1;color:var(--green-700);letter-spacing:-.01em}
+.cred b small{font-size:.5em;margin-left:2px;color:var(--teal-600)}
+.cred > span{display:block;font-size:.8rem;color:var(--neutral-700);margin-top:8px;line-height:1.4}
+.press{padding:24px 0 6px;overflow:hidden}
+.press > p{font-family:var(--display);font-weight:700;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--neutral-700);text-align:center;margin-bottom:12px}
+.press-mask{-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.marquee{display:flex;align-items:center;width:max-content;gap:44px;animation:marq 38s linear infinite}
+.press:hover .marquee,.press.off .marquee{animation-play-state:paused}
+.marquee img{height:40px;width:auto;filter:grayscale(1) contrast(1.1);opacity:.62;transition:opacity .2s,filter .2s}
+.marquee img:hover{opacity:1;filter:none}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+.team{display:grid;grid-template-columns:1fr 1fr;gap:16px 14px}
+.member{margin:0}
+.member .ph{aspect-ratio:4/3;overflow:hidden;border-radius:6px;background:var(--teal-100)}
+.member img{width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block;transition:transform .7s cubic-bezier(.2,.7,.3,1)}
+.member:hover img{transform:scale(1.05)}
+.member b{display:block;font-family:var(--display);font-weight:700;font-size:.86rem;color:var(--green-700);margin-top:9px;line-height:1.3}
+.member span{display:block;font-size:.75rem;color:var(--neutral-700);line-height:1.35;margin-top:2px}
+.team-more{font-size:.82rem;color:var(--neutral-700);margin-top:14px}
+/* ==========================================================================
+   v1 ADDITIONS: logo, contents drawer, hero drivers, static (no-motion) mode
+   ========================================================================== */
+.logo img{display:block;height:50px;width:auto}
+.nav-in{position:relative}
+.read-bar{position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--teal-500);transform-origin:left;transform:scaleX(var(--p,0))}
+.drivers{list-style:none;counter-reset:d}
+.drivers li{counter-increment:d;display:grid;grid-template-columns:26px 1fr;gap:10px;padding:9px 0;
+  border-top:1px solid rgba(255,255,255,.1);font-size:.9rem;color:#D9ECE8;line-height:1.4}
+.drivers li:first-child{border-top:none}
+.drivers li::before{content:counter(d,decimal-leading-zero);font-family:var(--display);font-weight:700;font-size:.72rem;color:var(--yellow-500);padding-top:2px}
+
+.aliv-intro{max-width:640px}
+.form-logo{display:block;height:54px;width:auto;margin-bottom:26px}
+.foot-logo{display:block;height:64px;width:auto;margin-bottom:22px}
+
+/* STATIC MODE (this version): infographics show in their final state, nothing moves.
+   The advanced version sets data-motion="on" to switch the animations back on. */
+[data-motion="off"] .rv{opacity:1;transform:none;transition:none}
+[data-motion="off"] .mk i::after,[data-motion="off"] .seg,
+[data-motion="off"] .layer,[data-motion="off"] .steps::before{transition:none !important;transform:none !important;opacity:1}
+[data-motion="off"] .lc circle,[data-motion="off"] .pin{transition:none;opacity:1}
+[data-motion="off"] .scan,[data-motion="off"] .live::before{animation:none}
+[data-motion="off"] .marquee{animation:none;flex-wrap:wrap;justify-content:center;width:auto;gap:18px 40px}
+[data-motion="off"] .marquee .dup{display:none}
+[data-motion="off"] .press-mask{-webkit-mask-image:none;mask-image:none}
+/* ---------- lead forms (inline, modal) ---------- */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.lead-box{margin-top:26px;background:var(--green-700);border-radius:14px;padding:22px 22px 18px;color:var(--white)}
+.lead-box h3{color:var(--white);font-size:1.15rem;margin-bottom:4px}
+.lead-sub{font-size:.9rem;color:#C7E0DB;margin-bottom:14px}
+.mini-row{display:grid;gap:10px}
+.mini input,.mini select{width:100%;min-height:48px;padding:11px 14px;border-radius:8px;border:1px solid var(--neutral-300);background:var(--white);
+  font-family:var(--body);font-size:1rem;color:var(--neutral-900)}
+.mini input:focus,.mini select:focus{outline:2px solid var(--yellow-500);outline-offset:1px}
+.mini input.is-err{border-color:var(--yellow-600);outline:2px solid var(--yellow-500)}
+.mini .btn{width:100%;margin:0;min-height:48px}
+.mini .alert{margin-top:10px;padding:10px 12px;border-radius:8px;background:#FFF6D6;color:var(--cta-text);font-size:.86rem}
+.fine-sm{font-size:.76rem;color:#C7E0DB;margin:10px 0 0}
+@media(min-width:760px){ .mini-row{grid-template-columns:1.2fr 1.2fr .8fr auto;align-items:center} .mini .btn{width:auto;padding:0 26px} }
+.mini.stack label{display:block;font-family:var(--display);font-weight:700;font-size:.8rem;color:var(--green-700);margin:12px 0 0}
+.mini.stack label input,.mini.stack label select{margin-top:6px;font-weight:400}
+.mini.stack .btn{margin-top:18px}
+/* floating button + modal */
+.fab-book{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:76;border:none;border-radius:28px;
+  background:var(--yellow-500);color:var(--cta-text);font-family:var(--display);font-weight:700;font-size:.92rem;padding:14px 22px;cursor:pointer;
+  box-shadow:0 8px 24px rgba(4,48,28,.28);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .25s,transform .25s}
+.fab-book.show{opacity:1;transform:none;pointer-events:auto}
+.fab-book:hover{background:var(--yellow-600)}
+body.chat-open .fab-book{opacity:0;pointer-events:none}
+body.cta-on .chat-fab{bottom:calc(16px + env(safe-area-inset-bottom))}
+@media(max-width:520px){ body.cta-on .chat-fab .chat-fab-t{display:none} body.cta-on .chat-fab{padding:14px} }
+.lead-modal{border:none;border-radius:16px;padding:26px 24px 22px;width:calc(100% - 32px);max-width:440px;box-shadow:0 24px 60px rgba(4,48,28,.35)}
+.lead-modal::backdrop{background:rgba(4,48,28,.55)}
+.lead-modal h2{font-size:1.4rem;margin-bottom:4px}
+.lead-modal .lead-sub{color:var(--neutral-700)}
+.lead-modal .fine-sm{color:var(--neutral-700)}
+.lm-x{position:absolute;top:8px;right:8px;width:44px;height:44px;border:none;background:none;font-size:1.6rem;color:var(--green-700);cursor:pointer}
+/* map + clinic info */
+.visit{display:grid;gap:18px;margin-top:22px;border:1px solid var(--border);border-radius:14px;overflow:hidden;background:var(--white)}
+.visit-map{min-height:260px;background:var(--aqua)}
+.visit-map iframe{display:block;width:100%;height:100%;min-height:260px;border:0}
+.visit-info{padding:0 22px 22px}
+.clinic h3{margin:4px 0 6px}
+.clinic p{font-size:.94rem;color:var(--text-longform);margin-bottom:8px}
+.dir{font-family:var(--display);font-weight:700;color:var(--link);text-decoration:none}
+@media(min-width:760px){ .visit{grid-template-columns:3fr 2fr;gap:0} .visit-map,.visit-map iframe{min-height:340px} .visit-info{padding:26px} }
+/* video slot */
+.vid{margin:22px 0 6px;max-width:760px}
+.vid-frame{position:relative;display:block;width:100%;aspect-ratio:16/9;border:none;padding:0;border-radius:14px;overflow:hidden;background:var(--teal-900);cursor:pointer}
+.vid-frame img{width:100%;height:100%;object-fit:cover;object-position:center 40%;opacity:.55;display:block}
+.vid-play{position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;background:var(--yellow-500);box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.vid-play::after{content:'';position:absolute;left:27px;top:21px;border-left:20px solid var(--cta-text);border-top:13px solid transparent;border-bottom:13px solid transparent}
+.vid-soon{position:absolute;left:12px;top:12px;background:rgba(255,255,255,.92);color:var(--green-700);font-family:var(--display);font-weight:700;font-size:.74rem;padding:5px 10px;border-radius:14px}
+.vid video{width:100%;aspect-ratio:16/9;border-radius:14px;background:#000;display:block}
+.vid figcaption{font-size:.88rem;color:var(--text-longform);margin-top:10px}
+.vid figcaption b{font-family:var(--display);color:var(--green-700)}
+/* references collapsed */
+.refs-box > summary{cursor:pointer;font-family:var(--display);font-weight:700;color:var(--link);padding:10px 0;list-style:none}
+.refs-box > summary::-webkit-details-marker{display:none}
+.refs-box > summary::after{content:' +';}
+.refs-box[open] > summary::after{content:' −';}
+.pyr-text .tier{margin-bottom:6px}
+.pyr-text em.inline{margin:0 0 6px 6px;vertical-align:top}
+.lead-modal{margin:auto;max-height:calc(100dvh - 24px);overflow:auto}
+@media(max-width:520px){ .lead-modal{padding:20px 18px 18px} .mini.stack label{margin-top:8px} .lead-modal h2{font-size:1.25rem} }
+
+
+/* Gordita's kerning table squeezes the space after a full stop (10.4px -> 4.9px), so sentences
+   look glued together ("one.Each"). Turn kerning off for body text; headings keep it. */
+body{font-kerning:none;font-feature-settings:"kern" 0}
+h1,h2,h3,.eyebrow,.btn,.tier,strong,b{font-kerning:normal;font-feature-settings:normal}
+.eyebrow-caps{text-transform:uppercase;letter-spacing:.12em}
+.drivers li{align-items:baseline}
+.drivers li::before{font-size:.9rem;font-family:var(--body);font-weight:400;color:var(--yellow-500)}
+.drv-list{margin-top:18px;border-top:1px solid var(--border)}
+.drv{padding:16px 0;border-bottom:1px solid var(--border)}
+.drv h3{display:flex;align-items:center;gap:12px;margin-bottom:6px;font-size:1rem}
+.drv h3 .ac-ico{flex:none}
+.drv p{margin:0 0 0 36px;font-size:.94rem;color:var(--text-longform);line-height:1.6}
+.base-tag{font-family:var(--display);font-weight:700;font-size:1.05rem;color:var(--teal-600);letter-spacing:.04em;margin:-6px 0 12px}
+.base-tag i{font-style:normal;color:var(--teal-300);margin:0 8px}
+.band b{letter-spacing:.06em;text-transform:uppercase}
+
+
+/* ---------- gallery: slideshow + thumbnail strip ---------- */
+.gx{margin:28px 0 8px}
+.gx-top{display:flex;justify-content:flex-end;margin-bottom:10px}
+.gx-top .gal-tabs{margin:0;max-width:280px;width:100%}
+.gx-stage{position:relative;border-radius:14px;overflow:hidden;background:#0b1f1c;aspect-ratio:3/2;box-shadow:0 18px 40px rgba(4,48,28,.18)}
+.gx-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:opacity .35s ease}
+.gx-img.fade{opacity:0}
+.gx-cap{position:absolute;left:14px;top:14px;display:flex;gap:10px;align-items:center;background:rgba(4,48,28,.78);color:var(--white);
+  border-radius:20px;padding:6px 12px;font-size:.78rem}
+.gx-cap b{font-family:var(--display);font-weight:700}
+.gx-cap span{opacity:.75}
+.gx-nav{position:absolute;top:42%;width:46px;height:46px;margin-top:-23px;border:none;border-radius:50%;background:rgba(255,255,255,.9);
+  cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.gx-nav::after{content:'';position:absolute;left:50%;top:50%;width:10px;height:10px;border-top:2.5px solid var(--green-700);border-right:2.5px solid var(--green-700)}
+.gx-prev{left:12px}.gx-prev::after{transform:translate(-30%,-50%) rotate(-135deg)}
+.gx-next{right:12px}.gx-next::after{transform:translate(-70%,-50%) rotate(45deg)}
+.gx-nav:hover{background:var(--white)}
+.gx-strip{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);display:flex;gap:6px;padding:6px;max-width:calc(100% - 24px);
+  overflow-x:auto;scrollbar-width:none;background:rgba(10,20,18,.72);border-radius:8px}
+.gx-strip::-webkit-scrollbar{display:none}
+.gx-th{flex:none;width:72px;height:48px;padding:0;border:2px solid transparent;border-radius:4px;overflow:hidden;cursor:pointer;background:none;opacity:.7;transition:opacity .2s,border-color .2s}
+.gx-th img{width:100%;height:100%;object-fit:cover;display:block}
+.gx-th:hover{opacity:1}
+.gx-th.on{opacity:1;border-color:var(--yellow-500)}
+.gx-empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#C7E0DB;font-family:var(--display);font-weight:700;background:#0C544D}
+.gx.empty .gx-nav,.gx.empty .gx-strip,.gx.empty .gx-cap{display:none}
+.gx-empty[hidden],.gx-img[hidden]{display:none}
+@media(max-width:620px){
+  .gx-stage{aspect-ratio:4/3;overflow:visible;border-radius:12px 12px 0 0;margin-bottom:58px}
+  .gx-img{border-radius:12px 12px 0 0}
+  .gx-strip{top:100%;bottom:auto;left:0;right:0;transform:none;max-width:none;border-radius:0 0 12px 12px;background:#0b1f1c;padding:8px}
+  .gx-th{width:60px;height:40px}
+  .gx-nav{width:40px;height:40px;top:50%;margin-top:-20px}
+  .gx-top .gal-tabs{max-width:none}
+}
+@media(min-width:960px){ .gx-th{width:88px;height:58px} }
+
+.ver{font-size:.7rem;color:var(--neutral-300);margin-top:12px}
+
+.gal-tabs{display:flex;gap:6px;margin-bottom:10px}
+.gal-tabs button{flex:1;min-height:44px;padding:9px 12px;border:1px solid var(--border);border-radius:22px;background:var(--white);
+  font-family:var(--display);font-weight:700;font-size:.8rem;color:var(--green-700);cursor:pointer}
+.gal-tabs button[aria-selected="true"]{background:var(--green-700);border-color:var(--green-700);color:var(--white)}
+.gal-addr{font-size:.82rem;color:var(--neutral-700);margin:10px 0 0}
+.gal-addr a{color:var(--link)}
+
+
+/* ===== Break the Loop additions ===== */
+:root{--hero-img:none}
+.hero{padding:44px 0 40px}
+.hero-media{background:linear-gradient(160deg,var(--teal-900),var(--green-900))}
+.hero-media::after{display:none}
+.hero .lead{margin-top:14px;max-width:520px}
+.hero-line{display:block;font-family:var(--display);font-weight:700;color:var(--teal-200);font-size:1.02rem;margin-top:10px;min-height:1.6em}
+.hero .btn{max-width:320px;margin-top:22px}
+.ring{position:relative;width:min(300px,80vw);aspect-ratio:1;margin:26px auto 0}
+.ring::before{content:'';position:absolute;inset:16%;border:2px dashed rgba(194,224,219,.4);border-radius:50%}
+.orbit{position:absolute;inset:16%;animation:spin 8s linear infinite}
+.orbit::after{content:'';position:absolute;top:-7px;left:50%;margin-left:-7px;width:14px;height:14px;border-radius:50%;background:var(--teal-200);box-shadow:0 0 0 6px rgba(194,224,219,.18)}
+.ring-c{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:1.9rem;color:var(--teal-300)}
+.node{position:absolute;transform:translate(-50%,-50%);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);color:var(--white);
+  font-family:var(--display);font-weight:700;font-size:.76rem;line-height:1.25;padding:7px 11px;border-radius:16px;max-width:44%;text-align:center;
+  animation:nodeOn 8s linear infinite}
+.n0{top:16%;left:50%}.n1{top:50%;left:84%;animation-delay:2s}.n2{top:84%;left:50%;animation-delay:4s}.n3{top:50%;left:16%;animation-delay:6s}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes nodeOn{0%,4%{background:var(--teal-600);border-color:var(--teal-300)}22%,100%{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22)}}
+@media (prefers-reduced-motion:reduce){.orbit,.node{animation:none}}
+.ptabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:18px -4px 14px;padding:2px 4px}
+.ptabs::-webkit-scrollbar{display:none}
+.pt{flex:none;border:1px solid var(--neutral-300);background:var(--white);color:var(--green-700);font-family:var(--display);font-weight:700;font-size:.84rem;
+  padding:10px 16px;border-radius:22px;cursor:pointer;min-height:42px}
+.pt[aria-selected=true]{background:var(--green-700);border-color:var(--green-700);color:var(--white)}
+.lcs{display:grid;gap:10px}
+.lc{display:block;text-align:left;width:100%;background:var(--white);border:1px solid var(--border);border-radius:12px;padding:14px 16px;cursor:pointer;color:inherit;font:inherit}
+.lc b{display:block;font-family:var(--display);color:var(--green-700);font-size:.98rem}
+.lc span{display:block;font-size:.82rem;color:var(--neutral-700);margin-top:4px}
+.lc[aria-expanded=true]{border-color:var(--teal-500);box-shadow:inset 3px 0 0 var(--teal-500)}
+.lc[hidden]{display:none}
+.lc-hint{font-size:.85rem;color:var(--neutral-700);margin-top:12px}
+.ld{margin-top:14px;background:var(--white);border:1px solid var(--teal-300);border-radius:14px;padding:20px 20px 18px;scroll-margin-top:84px}
+.ld:focus{outline:none}
+.ld-k{font-family:var(--display);font-weight:700;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--teal-600);margin-bottom:4px}
+.ld h3{font-size:1.25rem}
+.ld-cyc{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 16px;counter-reset:c}
+.ld-cyc li{font-size:.8rem;background:var(--teal-100);color:var(--green-700);border-radius:14px;padding:5px 10px;font-family:var(--display);font-weight:700}
+.ld-cyc li:not(:last-child)::after{content:' \2192';color:var(--teal-500)}
+.ld-cyc li:last-child::after{content:' \21BB';color:var(--teal-500)}
+.ld-grid{display:grid;gap:16px}
+.ld h4{font-family:var(--display);font-weight:700;font-size:.88rem;color:var(--green-700);margin-bottom:6px}
+.ld p,.ld li{font-size:.92rem;color:var(--text-longform);line-height:1.55}
+.ld ul{list-style:none}
+.ld ul li{position:relative;padding:4px 0 4px 16px}
+.ld ul li::before{content:'';position:absolute;left:2px;top:12px;width:6px;height:6px;border-radius:50%;background:var(--teal-500)}
+.ld ul.ck li::before{width:9px;height:5px;border-radius:0;background:none;border-left:2px solid var(--teal-600);border-bottom:2px solid var(--teal-600);transform:rotate(-45deg);top:10px}
+.ld-why .tier{margin-bottom:6px}
+.ld-cta{margin-top:18px}
+.dark{background:var(--teal-900);box-shadow:0 0 0 100vmax var(--teal-900);clip-path:inset(0 -100vmax)}
+.dark h2,.dark h3{color:var(--white)} .dark p{color:#C7E0DB} .dark .eyebrow{color:#8FBDB5} .dark .eyebrow::before{background:var(--yellow-500)}
+.film{display:grid;gap:22px;align-items:center}
+.vid-frame{position:relative;display:block;width:100%;aspect-ratio:16/9;border:none;padding:0;border-radius:14px;overflow:hidden;background:#04201c;cursor:pointer}
+.vid-frame img{width:100%;height:100%;object-fit:cover;opacity:.5;display:block}
+.vid-play{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:var(--white)}
+.vid-play::after{content:'';position:absolute;left:26px;top:20px;border-left:18px solid var(--green-700);border-top:12px solid transparent;border-bottom:12px solid transparent}
+.vid-soon{position:absolute;left:12px;top:12px;background:rgba(255,255,255,.92);color:var(--green-700);font-family:var(--display);font-weight:700;font-size:.74rem;padding:5px 10px;border-radius:14px}
+.film video{width:100%;aspect-ratio:16/9;border-radius:14px;background:#000;display:block}
+.film .who{font-size:.82rem;color:#8FBDB5;margin-top:10px}
+.pillars4{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.p4{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:14px}
+.p4 b{display:block;font-family:var(--display);color:var(--teal-600);font-size:.74rem;letter-spacing:.1em}
+.p4 h3{margin:4px 0 2px;font-size:1rem}
+.p4 p{font-size:.84rem;color:var(--text-longform);margin:0;line-height:1.45}
+.lpr{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:20px;font-family:var(--display);font-weight:700;color:var(--green-700);font-size:1.15rem}
+.lpr small{font-family:var(--body);font-weight:400;font-size:.88rem;color:var(--text-longform);flex-basis:100%}
+.book{background:var(--green-700);border-radius:16px;padding:24px 22px;color:var(--white)}
+.book h2{color:var(--white)} .book p{color:#C7E0DB}
+.book .mini.stack label{color:var(--white)}
+.wa{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;min-height:48px;border:1px solid rgba(255,255,255,.4);border-radius:8px;color:var(--white);text-decoration:none;font-family:var(--display);font-weight:700}
+.wa:hover{background:rgba(255,255,255,.08)}
+.book .fine-sm{font-size:.78rem;color:#C7E0DB;margin-top:10px}
+.clinics{display:grid;gap:12px;margin-top:22px}
+.clinic{border:1px solid var(--border);border-radius:12px;padding:16px}
+.clinic h3{font-size:.98rem;margin-bottom:4px}
+.clinic p{font-size:.88rem;color:var(--text-longform);margin:0 0 6px}
+.clinic a{color:var(--link);font-family:var(--display);font-weight:700;font-size:.88rem;text-decoration:none}
+.refs-box{margin-top:6px}
+.refs li i{font-style:normal;color:var(--neutral-700)}
+.refs li a{color:var(--link);font-size:.8rem;word-break:break-all}
+@media(min-width:700px){.lcs{grid-template-columns:1fr 1fr}.pillars4{grid-template-columns:repeat(4,1fr)}.clinics{grid-template-columns:1fr 1fr}}
+@media(min-width:960px){
+  :root{--max:1080px;--pad:32px}
+  .hero{padding:72px 0 64px}
+  .hero-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:48px;align-items:center}
+  .ring{margin:0 auto;width:340px}
+  .lcs{grid-template-columns:repeat(3,1fr)}
+  .ld{padding:26px 28px 24px}
+  .ld-grid{grid-template-columns:1.3fr 1fr 1fr;gap:28px}
+  .ld-cta{width:auto;display:inline-block;padding-left:30px;padding-right:30px}
+  .film{grid-template-columns:1.3fr 1fr;gap:44px}
+  .team{grid-template-columns:repeat(6,1fr)}
+  .book-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
+  .creds{grid-template-columns:repeat(4,1fr)}
+}
+
+</style>
+</head>
+<body>
+<nav><div class="nav-in"><a class="logo" href="#top"><img src="img/logo/aliv-green-sm.webp" alt="ALIV Regenerative Wellness by Dr. Tandulwadkar" width="200" height="119"></a></div></nav>
+
+<div id="top" class="wrap">
+
+  <!-- ============ 1. HERO: the problem only (no ALIV, no booking) ============ -->
+  <header class="hero">
+    <div class="hero-media" aria-hidden="true"></div>
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow eyebrow-caps">Break the loop</span>
+        <h1>Same problem. Same quick fix. Same result.</h1>
+        <span class="hero-line" id="heroLine" aria-live="polite">Problem &rarr; quick fix &rarr; relief &rarr; problem again.</span>
+        <p class="lead">Most everyday problems come back because the quick fix treats the feeling, not the cause. Reports can say "normal" while something underneath keeps the loop going.</p>
+        <a class="btn" href="#loops">See what's underneath &nbsp;&darr;</a>
+      </div>
+      <div class="ring" aria-hidden="true">
+        <div class="orbit"></div><div class="ring-c">&#8635;</div>
+        <span class="node n0" id="n0">Problem</span><span class="node n1" id="n1">Quick fix</span><span class="node n2" id="n2">Relief</span><span class="node n3" id="n3">Problem again</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ 2. PILLARS + LOOPS (deep links: ?pillar=gut or ?loop=antacid) ============ -->
+  <section id="loops">
+    <span class="eyebrow">Pick a loop</span>
+    <h2>Which loop sounds familiar?</h2>
+    <div class="ptabs" role="tablist" aria-label="Choose an area"><button type="button" role="tab" class="pt" data-pillar="weight" aria-selected="false">Weight</button><button type="button" role="tab" class="pt" data-pillar="energy" aria-selected="false">Energy &amp; immunity</button><button type="button" role="tab" class="pt" data-pillar="gut" aria-selected="false">Gut</button><button type="button" role="tab" class="pt" data-pillar="liver" aria-selected="false">Liver</button><button type="button" role="tab" class="pt" data-pillar="skin" aria-selected="false">Skin</button></div>
+    <div class="lcs" id="lcs"><button type="button" class="lc" data-loop="crash-diet" data-pillar="weight" aria-expanded="false" aria-controls="ld-crash-diet"><b>The crash-diet loop</b><span>Cut hard &rarr; Weight drops &rarr; Body pushes back &rarr; Weight returns &#8635;</span></button><button type="button" class="lc" data-loop="caffeine" data-pillar="energy" aria-expanded="false" aria-controls="ld-caffeine"><b>The caffeine loop</b><span>Tired &rarr; Coffee &rarr; Poor sleep &rarr; More tired &#8635;</span></button><button type="button" class="lc" data-loop="energy" data-pillar="energy" aria-expanded="false" aria-controls="ld-energy"><b>The 3 PM slump loop</b><span>Afternoon slump &rarr; Something sweet &rarr; Quick lift &rarr; Bigger crash &#8635;</span></button><button type="button" class="lc" data-loop="immunity" data-pillar="energy" aria-expanded="false" aria-controls="ld-immunity"><b>The immunity loop</b><span>Fall sick &rarr; Quick meds &rarr; Back to work &rarr; Sick again &#8635;</span></button><button type="button" class="lc" data-loop="antacid" data-pillar="gut" aria-expanded="false" aria-controls="ld-antacid"><b>The antacid loop</b><span>Acidity &rarr; Antacid &rarr; Relief &rarr; Acidity again &#8635;</span></button><button type="button" class="lc" data-loop="bloating" data-pillar="gut" aria-expanded="false" aria-controls="ld-bloating"><b>The bloating loop</b><span>Bloated &rarr; Skip a meal &rarr; Eat big later &rarr; Bloated again &#8635;</span></button><button type="button" class="lc" data-loop="weekend-detox" data-pillar="liver" aria-expanded="false" aria-controls="ld-weekend-detox"><b>The weekend detox loop</b><span>Overdo it &rarr; Detox &rarr; Monday reset &rarr; Repeat &#8635;</span></button><button type="button" class="lc" data-loop="serum" data-pillar="skin" aria-expanded="false" aria-controls="ld-serum"><b>The serum loop</b><span>Dull skin &rarr; New serum &rarr; No change &rarr; Next serum &#8635;</span></button></div>
+    <p class="lc-hint" id="lcHint">Tap a loop to see why it keeps coming back and what we'd check.</p>
+    <div class="ld" id="ld-crash-diet" data-loop="crash-diet" hidden tabindex="-1"><p class="ld-k">Weight</p><h3>The crash-diet loop</h3><ol class="ld-cyc" aria-label="How the loop goes"><li>Cut hard</li><li>Weight drops</li><li>Body pushes back</li><li>Weight returns</li></ol><div class="ld-grid"><div class="ld-why"><span class="tier t-strong">Meta-analysis</span><h4>Why it keeps coming back</h4><p>Very strict diets often cost muscle and slow the body down, so the weight finds its way back. Across 29 long-term studies, most people had regained most of what they lost within five years.<a class="cite" href="#references">1</a></p></div><div><h4>What's often underneath</h4><ul><li>Insulin resistance</li><li>An underactive thyroid</li><li>Muscle lost while dieting</li><li>Short sleep and stress</li></ul></div><div><h4>What we'd check first</h4><ul class="ck"><li>Body composition: fat vs muscle</li><li>Thyroid panel</li><li>Fasting insulin and HbA1c</li></ul></div></div><button class="btn ld-cta" type="button" data-open-form>Book these checks</button></div><div class="ld" id="ld-caffeine" data-loop="caffeine" hidden tabindex="-1"><p class="ld-k">Energy &amp; immunity</p><h3>The caffeine loop</h3><ol class="ld-cyc" aria-label="How the loop goes"><li>Tired</li><li>Coffee</li><li>Poor sleep</li><li>More tired</li></ol><div class="ld-grid"><div class="ld-why"><span class="tier t-mixed">Randomised trial</span><h4>Why it keeps coming back</h4><p>Caffeine stays in the body for hours. In a controlled trial, caffeine taken even six hours before bed still disturbed sleep.<a class="cite" href="#references">2</a> Less sleep means more coffee the next day.</p></div><div><h4>What's often underneath</h4><ul><li>Short or broken sleep</li><li>Low iron or B12</li><li>Thyroid</li><li>Blood sugar swings</li></ul></div><div><h4>What we'd check first</h4><ul class="ck"><li>Blood count and ferritin</li><li>B12 and vitamin D</li><li>Thyroid panel</li></ul></div></div><button class="btn ld-cta" type="button" data-open-form>Book these checks</button></div><div class="ld" id="ld-energy" data-loop="energy" hidden tabindex="-1"><p class="ld-k">Energy &amp; immunity</p><h3>The 3 PM slump loop</h3><ol class="ld-cyc" aria-label="How the loop goes"><li>Afternoon slump</li><li>Something sweet</li><li>Quick lift</li><li>Bigger crash</li></ol><div class="ld-grid"><div class="ld-why"><span class="tier t-strong">Meta-analysis</span><h4>Why it keeps coming back</h4><p>The “sugar rush” doesn't hold up. A review of 31 studies found sugar didn't lift mood, and people felt more tired and less alert within the hour.<a class="cite" href="#references">3</a></p></div><div><h4>What's often underneath</h4><ul><li>Blood sugar swings</li><li>Low-protein meals</li><li>Sleep debt</li><li>Low iron</li></ul></div><div><h4>What we'd check first</h4><ul class="ck"><li>HbA1c and fasting insulin</li><li>Ferritin</li><li>Vitamin D and B12</li></ul></div></div><button class="btn ld-cta" type="button" data-open-form>Book these checks</button></div><div class="ld" id="ld-immunity" data-loop="immunity" hidden tabindex="-1"><p class="ld-k">Energy &amp; immunity</p><h3>The immunity loop</h3><ol class="ld-cyc" aria-label="How the loop goes"><li>Fall sick</li><li>Quick meds</li><li>Back to work</li><li>Sick again</li></ol><div class="ld-grid"><div class="ld-why"><span class="tier t-mixed">Controlled study</span><h4>Why it keeps coming back</h4><p>Sleep is part of immunity. When healthy adults were exposed to a cold virus, those sleeping under six hours were about four times more likely to catch it than those sleeping over seven.<a class="cite" href="#references">4</a></p></div><div><h4>What's often underneath</h4><ul><li>Short sleep</li><li>Low vitamin D</li><li>Long-term stress</li><li>Gut health</li></ul></div><div><h4>What we'd check first</h4><ul class="ck"><li>Vitamin D</li><li>Blood count</li><li>Inflammation marker (hs-CRP)</li></ul></div></div><button class="btn ld-cta" type="button" data-open-form>Book these checks</button></div><div class="ld" id="ld-antacid" data-loop="antacid" hidden tabindex="-1"><p class="ld-k">Gut</p><h3>The antacid loop</h3><ol class="ld-cyc" aria-label="How the loop goes"><li>Acidity</li><li>Antacid</li><li>Relief</li><li>Acidity again</li></ol><div class="ld-grid"><div class="ld-why"><span class="tier t-mixed">Randomised trial</span><h4>Why it keeps coming back</h4><p>Relief can feed the loop. In a trial with healthy volunteers, 44% had acid symptoms after stopping 8 weeks of a common acid-reducing medicine, against 15% on placebo.<a class="cite" href="#references">5</a> Never stop a prescribed medicine without your doctor.</p></div><div><h4>What's often underneath</h4><ul><li>Late, heavy dinners</li><li>Trigger foods and alcohol</li><li>Stress and sleep</li><li>Stomach infection (H. pylori)</li></ul></div><div><h4>What we'd check first</h4><ul class="ck"><li>A doctor's review of the pattern</li><li>H. pylori test where indicated</li><li>B12 and iron</li></ul></div></div><button class="btn ld-cta" type="button" data-open-form>Book these checks</button></div><div class="ld" id="ld-bloating" data-loop="bloating" hidden tabindex="-1"><p class="ld-k">Gut</p><h3>The bloating loop</h3><ol class="ld-cyc" aria-label="How the loop goes"><li>Bloated</li><li>Skip a meal</li><li>Eat big later</li><li>Bloated again</li></ol><div class="ld-grid"><div class="ld-why"><h4>Why it keeps coming back</h4><p>Bloating has many possible triggers. Eating less doesn't remove the trigger; finding it does.</p></div><div><h4>What's often underneath</h4><ul><li>Food triggers such as lactose</li><li>Gut bacteria balance</li><li>Thyroid</li><li>Eating fast</li></ul></div><div><h4>What we'd check first</h4><ul class="ck"><li>Food and symptom diary review</li><li>Thyroid panel</li><li>Coeliac screen where indicated</li></ul></div></div><button class="btn ld-cta" type="button" data-open-form>Book these checks</button></div><div class="ld" id="ld-weekend-detox" data-loop="weekend-detox" hidden tabindex="-1"><p class="ld-k">Liver</p><h3>The weekend detox loop</h3><ol class="ld-cyc" aria-label="How the loop goes"><li>Overdo it</li><li>Detox</li><li>Monday reset</li><li>Repeat</li></ol><div class="ld-grid"><div class="ld-why"><span class="tier t-early">Review</span><h4>Why it keeps coming back</h4><p>The liver does the detoxing, every day. A review found no randomised trials showing that commercial detox diets work in humans.<a class="cite" href="#references">6</a></p></div><div><h4>What's often underneath</h4><ul><li>Alcohol</li><li>Fatty liver (often silent)</li><li>Late, heavy meals</li><li>Short sleep</li></ul></div><div><h4>What we'd check first</h4><ul class="ck"><li>Liver function tests</li><li>Lipid profile</li><li>FibroScan where indicated</li></ul></div></div><button class="btn ld-cta" type="button" data-open-form>Book these checks</button></div><div class="ld" id="ld-serum" data-loop="serum" hidden tabindex="-1"><p class="ld-k">Skin</p><h3>The serum loop</h3><ol class="ld-cyc" aria-label="How the loop goes"><li>Dull skin</li><li>New serum</li><li>No change</li><li>Next serum</li></ol><div class="ld-grid"><div class="ld-why"><span class="tier t-early">Small study</span><h4>Why it keeps coming back</h4><p>Skin often shows what's happening inside. In one study, good sleepers' skin barrier recovered 30% better than poor sleepers', with fewer signs of ageing.<a class="cite" href="#references">7</a></p></div><div><h4>What's often underneath</h4><ul><li>Sleep</li><li>Low iron, B12 or vitamin D</li><li>Thyroid</li><li>Hormones, including PMOS (formerly called PCOS)</li></ul></div><div><h4>What we'd check first</h4><ul class="ck"><li>Ferritin and B12</li><li>Thyroid panel</li><li>Hormone panel where indicated</li></ul></div></div><button class="btn ld-cta" type="button" data-open-form>Book these checks</button></div>
+  </section>
+
+  <!-- ============ 3. RISHI FILM ============ -->
+  <section class="dark" id="film">
+    <div class="film">
+      <!-- FILM: set FILM_SRC / FILM_POSTER in the script (Rishi brand film, Drive C9914.MP4, cut to about 45 s with captions) -->
+      <figure id="filmBox">
+        <button class="vid-frame" type="button" aria-label="Play Rishi's video">
+          <img data-src="img/clinic/film-poster.webp" alt="" width="800" height="450" decoding="async">
+          <span class="vid-play" aria-hidden="true"></span><span class="vid-soon">Video coming soon</span>
+        </button>
+      </figure>
+      <div>
+        <span class="eyebrow">Why ALIV exists</span>
+        <h2>Most of us treat the symptom and move on.</h2>
+        <p>Feel a symptom, take something, it goes away. A few months later it's back, and the cycle repeats. ALIV was built by super-specialised doctors who decided that managing the symptom isn't enough: find what's actually triggering it.</p>
+        <p class="who">Rishi Tandulwadkar, Founder &amp; CEO</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4. HOW WE BREAK IT ============ -->
+  <section id="how">
+    <span class="eyebrow">How we break it</span>
+    <h2>Fix the cause, not the feeling.</h2>
+    <div class="pillars4">
+      <div class="p4"><b>01</b><h3>Protect</h3><p>Sleep, nutrition and mobility first, for everyone.</p></div>
+      <div class="p4"><b>02</b><h3>Predict</h3><p>Measure before you add anything.</p></div>
+      <div class="p4"><b>03</b><h3>Prevent</h3><p>Correct only what's actually low.</p></div>
+      <div class="p4"><b>04</b><h3>Pilot</h3><p>Advanced therapy carefully, and last.</p></div>
+    </div>
+    <p class="lpr">Listen. Plan. Review. <small>A doctor listens, your results shape the plan, and repeat checks show whether the loop is broken.</small></p>
+  </section>
+
+  <!-- ============ 5. TRUST (reused from the weight page) ============ -->
+  <section class="wash" id="aliv">
+    <span class="eyebrow">Who can help</span>
+    <h2>ALIV Regenerative Wellness.</h2>
+    <p style="max-width:640px">A doctor-led regenerative medicine and longevity practice founded by Dr. Tandulwadkar, with clinics in Pune and Mumbai.</p>
+    <div class="creds rv" aria-label="About ALIV">
+    <div class="cred"><b>2016</b><span>Pioneering regenerative medicine and longevity since</span></div>
+    <div class="cred"><b><span class="cnt" data-count="10">10</span></b><span>Doctors and scientists on the ALIV panel</span></div>
+    <div class="cred"><b><span class="cnt" data-count="9">9</span><small>+</small></b><span>Markers checked before any plan</span></div>
+    <div class="cred"><b><span class="cnt" data-count="2">2</span></b><span>Clinics: Bund Garden Road, Pune and Linking Road, Mumbai</span></div>
+  </div>
+  
+    <div class="gx" id="gx" aria-roledescription="carousel" aria-label="ALIV clinic photos">
+      <div class="gx-top">
+        <div class="gal-tabs" role="tablist" aria-label="Choose a clinic">
+          <button type="button" role="tab" aria-selected="true" data-city="pune">Pune</button>
+          <button type="button" role="tab" aria-selected="false" data-city="mumbai">Mumbai</button>
+        </div>
+      </div>
+      <div class="gx-stage">
+        <img class="gx-img" id="gxImg" loading="lazy" src="img/gallery/pune-2.webp" alt="ALIV reception with the ALIV Regenerative Wellness panel" width="1400" height="933" decoding="async">
+        <div class="gx-cap"><b id="gxCap">Reception</b><span id="gxNum">1 / 8</span></div>
+        <button class="gx-nav gx-prev" type="button" aria-label="Previous photo"></button>
+        <button class="gx-nav gx-next" type="button" aria-label="Next photo"></button>
+        <div class="gx-empty" id="gxEmpty" hidden>Mumbai photos coming soon</div>
+        <div class="gx-strip" id="gxStrip"><button type="button" class="gx-th on" data-i="0" aria-label="Photo 1: Reception"><img src="img/gallery/pune-2-t.webp" alt="" width="240" height="160" loading="lazy" decoding="async"></button><button type="button" class="gx-th" data-i="1" aria-label="Photo 2: IV lounge"><img src="img/gallery/pune-3-t.webp" alt="" width="240" height="160" loading="lazy" decoding="async"></button><button type="button" class="gx-th" data-i="2" aria-label="Photo 3: Private lounge corner"><img src="img/gallery/pune-1-t.webp" alt="" width="240" height="160" loading="lazy" decoding="async"></button><button type="button" class="gx-th" data-i="3" aria-label="Photo 4: IV lounge"><img src="img/gallery/pune-4-t.webp" alt="" width="240" height="160" loading="lazy" decoding="async"></button><button type="button" class="gx-th" data-i="4" aria-label="Photo 5: Consultation room"><img src="img/gallery/pune-5-t.webp" alt="" width="240" height="160" loading="lazy" decoding="async"></button><button type="button" class="gx-th" data-i="5" aria-label="Photo 6: Waiting area"><img src="img/gallery/pune-6-t.webp" alt="" width="240" height="160" loading="lazy" decoding="async"></button><button type="button" class="gx-th" data-i="6" aria-label="Photo 7: Checks before every session"><img src="img/gallery/pune-7-t.webp" alt="" width="240" height="160" loading="lazy" decoding="async"></button><button type="button" class="gx-th" data-i="7" aria-label="Photo 8: ALIV, Pune"><img src="img/gallery/pune-8-t.webp" alt="" width="240" height="160" loading="lazy" decoding="async"></button></div>
+      </div>
+      <p class="gal-addr"><a href="https://www.google.com/maps/search/?api=1&query=ALIV+Regenerative+Wellness,+Kumar+Business+Centre,+Bund+Garden+Road,+Pune+411001" target="_blank" rel="noopener">Pune on Maps</a> · <a href="https://www.google.com/maps/search/?api=1&query=ALIV+Regenerative+Wellness,+K+L+Regalia,+Linking+Road,+Khar+West,+Mumbai+400052" target="_blank" rel="noopener">Mumbai on Maps</a></p>
+    
+    <h3 style="margin-top:30px">Our doctors</h3>
+    <div class="team"><figure class="member"><div class="ph"><img src="img/team/Dr-Sunita.webp" alt="Dr. Sunita Tandulwadkar" width="480" height="360" loading="lazy" decoding="async"></div><b>Dr. Sunita Tandulwadkar</b><span>Medical Director &amp; Founder</span></figure><figure class="member"><div class="ph"><img src="img/team/Dr-Rajesh.webp" alt="Dr. Rajesh Tandulwadkar" width="480" height="360" loading="lazy" decoding="async"></div><b>Dr. Rajesh Tandulwadkar</b><span>Medical Director</span></figure><figure class="member"><div class="ph"><img src="img/team/rishi.webp" alt="Rishi Tandulwadkar" width="480" height="360" loading="lazy" decoding="async"></div><b>Rishi Tandulwadkar</b><span>Founder &amp; CEO</span></figure><figure class="member"><div class="ph"><img src="img/team/Dr-Samta.webp" alt="Dr. Samta Singhania" width="480" height="360" loading="lazy" decoding="async"></div><b>Dr. Samta Singhania</b><span>Obstetrician &amp; Gynecologist</span></figure><figure class="member"><div class="ph"><img src="img/team/Dr-Labdhy.webp" alt="Dr. Labhdy Nirmal" width="480" height="360" loading="lazy" decoding="async"></div><b>Dr. Labhdy Nirmal</b><span>Head &amp; Neck Cancer Surgeon</span></figure><figure class="member"><div class="ph"><img src="img/team/Dr-Sattyasheel-Naik.webp" alt="Dr. Sattyasheel Naik" width="480" height="360" loading="lazy" decoding="async"></div><b>Dr. Sattyasheel Naik</b><span>Orthopaedic Surgeon</span></figure></div>
+        
+    <div class="press">
+    <p>As featured in</p>
+    <div class="press-mask"><div class="marquee"><img src="img/press/femina.webp" alt="Femina" width="180" height="90" loading="lazy"><img src="img/press/midday.webp" alt="Mid-day" width="180" height="90" loading="lazy"><img src="img/press/pune-times.webp" alt="Pune Times" width="180" height="90" loading="lazy"><img src="img/press/pune-mirror.webp" alt="Pune Mirror" width="180" height="90" loading="lazy"><img src="img/press/biospectrum.webp" alt="BioSpectrum" width="180" height="90" loading="lazy"><img src="img/press/sakal.webp" alt="Sakal" width="180" height="90" loading="lazy"><img src="img/press/women-shine.webp" alt="Women Shine" width="180" height="90" loading="lazy"><img src="img/press/apn-news.webp" alt="APN News" width="180" height="90" loading="lazy"><img src="img/press/dainik-daitya.webp" alt="Dainik" width="180" height="90" loading="lazy"><img class="dup" src="img/press/femina.webp" alt="" aria-hidden="true" width="180" height="90" loading="lazy"><img class="dup" src="img/press/midday.webp" alt="" aria-hidden="true" width="180" height="90" loading="lazy"><img class="dup" src="img/press/pune-times.webp" alt="" aria-hidden="true" width="180" height="90" loading="lazy"><img class="dup" src="img/press/pune-mirror.webp" alt="" aria-hidden="true" width="180" height="90" loading="lazy"><img class="dup" src="img/press/biospectrum.webp" alt="" aria-hidden="true" width="180" height="90" loading="lazy"><img class="dup" src="img/press/sakal.webp" alt="" aria-hidden="true" width="180" height="90" loading="lazy"><img class="dup" src="img/press/women-shine.webp" alt="" aria-hidden="true" width="180" height="90" loading="lazy"><img class="dup" src="img/press/apn-news.webp" alt="" aria-hidden="true" width="180" height="90" loading="lazy"><img class="dup" src="img/press/dainik-daitya.webp" alt="" aria-hidden="true" width="180" height="90" loading="lazy"></div></div>
+  </div>
+  </section>
+
+  <!-- ============ 6. FORM + FAQ ============ -->
+  <section id="book">
+    <div class="book-grid">
+      <div class="book">
+        <span class="eyebrow" style="color:#8FBDB5">Break yours</span>
+        <h2>One conversation. Your bloodwork. A straight answer.</h2>
+        <p>A doctor reviews it first. A reply within one working day.</p>
+        <!-- BACKEND: wire to the same handler as the weight page. Hidden fields: loop, pillar, utm_*. -->
+        <form class="lead-form mini stack" method="post" novalidate>
+          <input type="hidden" name="source" value="lp-break-the-loop">
+        <input type="hidden" name="loop" value=""><input type="hidden" name="pillar" value="">
+        <input type="hidden" name="utm_source" value=""><input type="hidden" name="utm_campaign" value=""><input type="hidden" name="utm_content" value="">
+          <input type="hidden" name="form_position" value="main">
+          <label>Name<input name="name" type="text" autocomplete="name" required maxlength="80"></label>
+          <label>Phone<input name="phone" type="tel" autocomplete="tel" inputmode="numeric" required maxlength="10" placeholder="10-digit phone"></label>
+          <label>City<select name="city"><option>Pune</option><option>Mumbai</option><option>Other</option></select></label>
+          <div class="alert" hidden></div>
+          <button class="btn" type="submit">Book a consultation</button>
+        </form>
+        <a class="wa" id="waLink" href="https://wa.me/917719988811" target="_blank" rel="noopener">Or chat on WhatsApp</a>
+        <p class="fine-sm">An enquiry, not a commitment.</p>
+      </div>
+      <div>
+        <span class="eyebrow">Questions</span>
+        <h2>Before you book.</h2>
+        <details class="q"><summary>Is this just IV drips?</summary><div class="body"><p>No. It starts with a consultation and tests. Lifestyle comes first for everyone. IV or other support is added only if your results call for it.</p></div></details>
+        <details class="q"><summary>My reports say normal. Why test again?</summary><div class="body"><p>Routine panels often skip markers like ferritin, fasting insulin or vitamin D, and "normal" ranges are wide. The doctor reviews what you already have first, so nothing is repeated without a reason.</p></div></details>
+        <details class="q"><summary>Do I have to stop my current medicines?</summary><div class="body"><p>No. Never stop a prescribed medicine on your own. The doctor looks at what you take and works with your existing doctor where needed.</p></div></details>
+        <details class="q"><summary>What does it cost?</summary><div class="body"><p>It depends on the checks you need. You'll get a clear quote after the consultation, before anything starts.</p></div></details>
+        <div class="clinics">
+          <div class="clinic"><h3>ALIV Pune</h3><p>6th Floor, Kumar Business Centre, Bund Garden Road, Pune 411001</p><a href="https://www.google.com/maps/search/?api=1&query=ALIV+Regenerative+Wellness,+Kumar+Business+Centre,+Bund+Garden+Road,+Pune+411001" target="_blank" rel="noopener">Get directions &rarr;</a></div>
+          <div class="clinic"><h3>ALIV Mumbai</h3><p>7th Floor, K L Regalia, Linking Road, Khar West, Mumbai 400052</p><a href="https://www.google.com/maps/search/?api=1&query=ALIV+Regenerative+Wellness,+K+L+Regalia,+Linking+Road,+Khar+West,+Mumbai+400052" target="_blank" rel="noopener">Get directions &rarr;</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ REFERENCES (PubMed-verified) ============ -->
+  <section id="references" style="padding-top:10px">
+    <details class="refs-box"><summary>The studies behind this page</summary><ol class="refs"><li>Anderson JW, Konz EC, Frederich RC, Wood CL. Long-term weight-loss maintenance: a meta-analysis of US studies. <i>Am J Clin Nutr. 2001;74(5):579-84.</i> <a href="https://doi.org/10.1093/ajcn/74.5.579" target="_blank" rel="noopener">doi:10.1093/ajcn/74.5.579</a></li><li>Drake C, Roehrs T, Shambroom J, Roth T. Caffeine effects on sleep taken 0, 3, or 6 hours before going to bed. <i>J Clin Sleep Med. 2013;9(11):1195-200.</i> <a href="https://doi.org/10.5664/jcsm.3170" target="_blank" rel="noopener">doi:10.5664/jcsm.3170</a></li><li>Mantantzis K, Schlaghecken F, Sünram-Lea SI, Maylor EA. Sugar rush or sugar crash? A meta-analysis of carbohydrate effects on mood. <i>Neurosci Biobehav Rev. 2019;101:45-67.</i> <a href="https://doi.org/10.1016/j.neubiorev.2019.03.016" target="_blank" rel="noopener">doi:10.1016/j.neubiorev.2019.03.016</a></li><li>Prather AA, Janicki-Deverts D, Hall MH, Cohen S. Behaviorally assessed sleep and susceptibility to the common cold. <i>Sleep. 2015;38(9):1353-9.</i> <a href="https://doi.org/10.5665/sleep.4968" target="_blank" rel="noopener">doi:10.5665/sleep.4968</a></li><li>Reimer C, Søndergaard B, Hilsted L, Bytzer P. Proton-pump inhibitor therapy induces acid-related symptoms in healthy volunteers after withdrawal of therapy. <i>Gastroenterology. 2009;137(1):80-7.</i> <a href="https://doi.org/10.1053/j.gastro.2009.03.058" target="_blank" rel="noopener">doi:10.1053/j.gastro.2009.03.058</a></li><li>Klein AV, Kiat H. Detox diets for toxin elimination and weight management: a critical review of the evidence. <i>J Hum Nutr Diet. 2015;28(6):675-86.</i> <a href="https://doi.org/10.1111/jhn.12286" target="_blank" rel="noopener">doi:10.1111/jhn.12286</a></li><li>Oyetakin-White P, Suggs A, Koo B, et al. Does poor sleep quality affect skin ageing? <i>Clin Exp Dermatol. 2015;40(1):17-22.</i> <a href="https://doi.org/10.1111/ced.12455" target="_blank" rel="noopener">doi:10.1111/ced.12455</a></li></ol></details>
+  </section>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <img class="foot-logo" src="img/logo/aliv-green.webp" alt="ALIV Regenerative Wellness by Dr. Tandulwadkar" width="360" height="214" loading="lazy">
+        <div class="tag">Live better now, Age better later</div>
+        <h2>Begin with a single conversation.</h2>
+        <a class="btn" href="#book" style="margin-top:18px">Book a Consultation</a>
+      </div>
+      <div class="cols">
+        <div><h4>Explore</h4><a href="#loops">Pick a loop</a><a href="#how">How we break it</a><a href="#aliv">About ALIV</a><a href="#book">Book a consultation</a></div>
+        <div><h4>Contact</h4><a href="tel:+917719988811">+91 77199 88811</a><a href="https://wa.me/917719988811" target="_blank" rel="noopener">WhatsApp</a></div>
+        <div><h4>Clinics</h4><a href="https://www.google.com/maps/search/?api=1&query=ALIV+Regenerative+Wellness,+Kumar+Business+Centre,+Bund+Garden+Road,+Pune+411001" target="_blank" rel="noopener">Bund Garden Road, Pune</a><a href="https://www.google.com/maps/search/?api=1&query=ALIV+Regenerative+Wellness,+K+L+Regalia,+Linking+Road,+Khar+West,+Mumbai+400052" target="_blank" rel="noopener">Linking Road, Mumbai</a></div>
+      </div>
+    </div>
+    <p style="font-size:.84rem;color:var(--neutral-700);margin-top:30px">A doctor-led regenerative wellness and longevity practice with clinics at Bund Garden Road, Pune and Linking Road, Mumbai.</p>
+    <div class="legal"><strong>Disclaimer.</strong> The information on this page is for educational purposes only and is not a substitute for medical advice, diagnosis or treatment. Never stop a prescribed medicine without your doctor. Individual results vary and no outcome is guaranteed.</div>
+    <p class="ver">Break the Loop page · v0.1</p>
+  </div>
+</footer>
+
+<button class="fab-book" id="fabBook" type="button" data-open-form aria-haspopup="dialog">Book a consultation</button>
+<dialog class="lead-modal" id="leadModal" aria-labelledby="leadModalH">
+  <button class="lm-x" type="button" aria-label="Close" data-close-form>&times;</button>
+  <h2 id="leadModalH">Book a consultation</h2>
+  <p class="lead-sub" id="leadModalSub">A doctor reviews it first. A reply within one working day.</p>
+  <form class="lead-form mini stack" method="post" novalidate>
+    <input type="hidden" name="source" value="lp-break-the-loop">
+        <input type="hidden" name="loop" value=""><input type="hidden" name="pillar" value="">
+        <input type="hidden" name="utm_source" value=""><input type="hidden" name="utm_campaign" value=""><input type="hidden" name="utm_content" value="">
+    <input type="hidden" name="form_position" value="floating">
+    <label>Name<input name="name" type="text" autocomplete="name" required maxlength="80"></label>
+    <label>Phone<input name="phone" type="tel" autocomplete="tel" inputmode="numeric" required maxlength="10" placeholder="10-digit phone"></label>
+    <label>City<select name="city"><option>Pune</option><option>Mumbai</option><option>Other</option></select></label>
+    <div class="alert" hidden></div>
+    <button class="btn" type="submit">Book a consultation</button>
+  </form>
+</dialog>
+
+<script>
+/* --- clinic gallery: slideshow with thumbnails, Pune / Mumbai --- */
+(function(){
+  var GALLERY_DATA={"pune": [{"src": "img/gallery/pune-2.webp", "thumb": "img/gallery/pune-2-t.webp", "alt": "ALIV reception with the ALIV Regenerative Wellness panel", "cap": "Reception"}, {"src": "img/gallery/pune-3.webp", "thumb": "img/gallery/pune-3-t.webp", "alt": "Recliners by the window in the IV lounge", "cap": "IV lounge"}, {"src": "img/gallery/pune-1.webp", "thumb": "img/gallery/pune-1-t.webp", "alt": "A recliner and IV stand in a private lounge corner", "cap": "Private lounge corner"}, {"src": "img/gallery/pune-4.webp", "thumb": "img/gallery/pune-4-t.webp", "alt": "Two recliners in the IV lounge", "cap": "IV lounge"}, {"src": "img/gallery/pune-5.webp", "thumb": "img/gallery/pune-5-t.webp", "alt": "Consultation room with fluted glass walls", "cap": "Consultation room"}, {"src": "img/gallery/pune-6.webp", "thumb": "img/gallery/pune-6-t.webp", "alt": "Waiting area seating", "cap": "Waiting area"}, {"src": "img/gallery/pune-7.webp", "thumb": "img/gallery/pune-7-t.webp", "alt": "A nurse taking a blood pressure reading", "cap": "Checks before every session"}, {"src": "img/gallery/pune-8.webp", "thumb": "img/gallery/pune-8-t.webp", "alt": "ALIV Regenerative Wellness wall logo", "cap": "ALIV, Pune"}], "mumbai": [{"src": "img/gallery/mumbai-1.webp", "thumb": "img/gallery/mumbai-1-t.webp", "alt": "ALIV Mumbai reception with the ALIV logo wall", "cap": "Reception"}, {"src": "img/gallery/mumbai-2.webp", "thumb": "img/gallery/mumbai-2-t.webp", "alt": "A row of recliners in the Mumbai IV lounge", "cap": "IV lounge"}, {"src": "img/gallery/mumbai-3.webp", "thumb": "img/gallery/mumbai-3-t.webp", "alt": "Two recliners by the window with grass planters", "cap": "Private bay"}, {"src": "img/gallery/mumbai-4.webp", "thumb": "img/gallery/mumbai-4-t.webp", "alt": "Consultation room with a marble desk", "cap": "Consultation room"}, {"src": "img/gallery/mumbai-5.webp", "thumb": "img/gallery/mumbai-5-t.webp", "alt": "Waiting area under the regenerative wellness artwork", "cap": "Waiting area"}, {"src": "img/gallery/mumbai-6.webp", "thumb": "img/gallery/mumbai-6-t.webp", "alt": "A sunlit lounge bay with a city view", "cap": "Lounge bay"}, {"src": "img/gallery/mumbai-7.webp", "thumb": "img/gallery/mumbai-7-t.webp", "alt": "ALIV Regenerative Wellness by Dr. Tandulwadkar logo wall", "cap": "ALIV, Mumbai"}, {"src": "img/gallery/mumbai-8.webp", "thumb": "img/gallery/mumbai-8-t.webp", "alt": "Welcome to our new location sign at the ALIV Mumbai entrance", "cap": "Entrance"}]};
+  var gx=document.getElementById('gx'); if(!gx) return;
+  var img=document.getElementById('gxImg'),cap=document.getElementById('gxCap'),num=document.getElementById('gxNum'),
+      strip=document.getElementById('gxStrip'),empty=document.getElementById('gxEmpty'),city='pune',i=0;
+  function thumbs(){ var set=GALLERY_DATA[city];
+    strip.innerHTML=set.map(function(d,k){return '<button type="button" class="gx-th'+(k===i?' on':'')+'" data-i="'+k+'" aria-label="Photo '+(k+1)+': '+d.cap+'"><img src="'+d.thumb+'" alt="" width="240" height="160" loading="lazy" decoding="async"></button>'}).join(''); }
+  function show(k,noFade){ var set=GALLERY_DATA[city]; if(!set.length) return; i=(k+set.length)%set.length; var d=set[i];
+    var go=function(){ img.src=d.src; img.alt=d.alt; cap.textContent=d.cap; num.textContent=(i+1)+' / '+set.length; img.classList.remove('fade'); };
+    if(noFade) go(); else { img.classList.add('fade'); setTimeout(go,180); }
+    [].slice.call(strip.children).forEach(function(b,n){ b.classList.toggle('on',n===i); if(n===i) strip.scrollTo({left:b.offsetLeft-strip.clientWidth/2+b.offsetWidth/2,behavior:'smooth'}); });
+    var nx=set[(i+1)%set.length]; if(nx){ var pre=new Image(); pre.src=nx.src; } }
+  function setCity(c){ city=c; i=0; var set=GALLERY_DATA[c];
+    gx.querySelectorAll('.gal-tabs [role=tab]').forEach(function(t){t.setAttribute('aria-selected',t.dataset.city===c?'true':'false')});
+    gx.classList.toggle('empty',!set.length); empty.hidden=!!set.length; img.hidden=!set.length;
+    if(set.length){ thumbs(); show(0); } }
+  strip.addEventListener('click',function(e){ var b=e.target.closest('.gx-th'); if(b) show(+b.dataset.i); });
+  gx.querySelector('.gx-prev').addEventListener('click',function(){show(i-1)});
+  gx.querySelector('.gx-next').addEventListener('click',function(){show(i+1)});
+  gx.querySelectorAll('.gal-tabs [role=tab]').forEach(function(t){ t.addEventListener('click',function(){ setCity(t.dataset.city); }); });
+  gx.addEventListener('keydown',function(e){ if(e.key==='ArrowLeft') show(i-1); if(e.key==='ArrowRight') show(i+1); });
+  var x0=null; var st=gx.querySelector('.gx-stage');
+  st.addEventListener('touchstart',function(e){ x0=e.touches[0].clientX; },{passive:true});
+  st.addEventListener('touchend',function(e){ if(x0===null) return; var dx=e.changedTouches[0].clientX-x0; if(Math.abs(dx)>40) show(i+(dx<0?1:-1)); x0=null; });
+  if(!GALLERY_DATA.mumbai.length) gx.querySelector('[data-city=mumbai]').title='Photos coming soon';
+})();
+
+/* --- pause the logo marquee while it is off-screen --- */
+(function(){
+  var pr=document.querySelector('.press'); if(!pr||!('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function(es){ pr.classList.toggle('off',!es[0].isIntersecting); }).observe(pr);
+})();
+
+/* --- count-up for credential numbers --- */
+(function(){
+  var els=document.querySelectorAll('.cnt'); if(!els.length||!('IntersectionObserver' in window)) return;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if(document.documentElement.dataset.motion==='off') return;
+  var o=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(!e.isIntersecting) return; o.unobserve(e.target);
+    var el=e.target,end=+el.dataset.count,t0=null;
+    function f(t){ if(!t0) t0=t; var k=Math.min(1,(t-t0)/1200); el.textContent=Math.round(end*(1-Math.pow(1-k,3))); if(k<1) requestAnimationFrame(f); }
+    requestAnimationFrame(f);
+  })},{threshold:.6});
+  els.forEach(function(el){o.observe(el)});
+})();
+
+/* --- Break the Loop: pillars, loops, deep links, hidden fields, tracking --- */
+(function(){
+  var LOOPS={"crash-diet": {"p": "weight", "name": "The crash-diet loop", "cyc": ["Cut hard", "Weight drops", "Body pushes back", "Weight returns"]}, "caffeine": {"p": "energy", "name": "The caffeine loop", "cyc": ["Tired", "Coffee", "Poor sleep", "More tired"]}, "energy": {"p": "energy", "name": "The 3 PM slump loop", "cyc": ["Afternoon slump", "Something sweet", "Quick lift", "Bigger crash"]}, "immunity": {"p": "energy", "name": "The immunity loop", "cyc": ["Fall sick", "Quick meds", "Back to work", "Sick again"]}, "antacid": {"p": "gut", "name": "The antacid loop", "cyc": ["Acidity", "Antacid", "Relief", "Acidity again"]}, "bloating": {"p": "gut", "name": "The bloating loop", "cyc": ["Bloated", "Skip a meal", "Eat big later", "Bloated again"]}, "weekend-detox": {"p": "liver", "name": "The weekend detox loop", "cyc": ["Overdo it", "Detox", "Monday reset", "Repeat"]}, "serum": {"p": "skin", "name": "The serum loop", "cyc": ["Dull skin", "New serum", "No change", "Next serum"]}};
+  var WA='917719988811';
+  var q=new URLSearchParams(location.search), cur=null;
+  var tabs=[].slice.call(document.querySelectorAll('.pt')), cards=[].slice.call(document.querySelectorAll('.lc')),
+      panels=[].slice.call(document.querySelectorAll('.ld')), hint=document.getElementById('lcHint');
+  function setField(n,v){ [].slice.call(document.querySelectorAll('input[name='+n+']')).forEach(function(i){ i.value=v||''; }); }
+  ['utm_source','utm_campaign','utm_content'].forEach(function(k){ setField(k,q.get(k)); });
+  function hero(id){
+    var l=LOOPS[id]; if(!l) return;
+    document.getElementById('heroLine').textContent=l.cyc.join(' \u2192 ')+'.';
+    for(var i=0;i<4;i++) document.getElementById('n'+i).textContent=l.cyc[i];
+  }
+  function pillar(p){
+    tabs.forEach(function(t){ t.setAttribute('aria-selected', t.dataset.pillar===p?'true':'false'); });
+    cards.forEach(function(c){ c.hidden = !!p && c.dataset.pillar!==p; });
+    setField('pillar',p);
+  }
+  function open(id,scroll,src){
+    var l=LOOPS[id]; if(!l) return; cur=id;
+    pillar(l.p);
+    cards.forEach(function(c){ c.setAttribute('aria-expanded', c.dataset.loop===id?'true':'false'); });
+    panels.forEach(function(d){ d.hidden = d.dataset.loop!==id; });
+    hint.hidden=true; setField('loop',id);
+    var w=document.getElementById('waLink'); w.href='https://wa.me/'+WA+'?text='+encodeURIComponent('Hi ALIV, I would like to know more about breaking '+l.name.replace(/^The /,'the ')+'.');
+    document.getElementById('leadModalSub').textContent='About '+l.name.replace(/^The /,'the ')+'. A doctor reviews it first.';
+    if(scroll){ var d=document.getElementById('ld-'+id); d.scrollIntoView({behavior:'smooth',block:'start'}); d.focus({preventScroll:true}); }
+    try{ if(window.fbq) fbq('track','ViewContent',{content_name:id,content_category:l.p,source:src||'tap'}); if(window.gtag) gtag('event','loop_open',{loop:id,pillar:l.p,source:src||'tap'}); }catch(x){}
+  }
+  tabs.forEach(function(t){ t.addEventListener('click',function(){ pillar(t.dataset.pillar); var first=cards.filter(function(c){return !c.hidden})[0]; if(first) open(first.dataset.loop,false,'tab'); }); });
+  cards.forEach(function(c){ c.addEventListener('click',function(){ open(c.dataset.loop,true,'tap'); }); });
+  var ql=q.get('loop'), qp=q.get('pillar');
+  if(ql && LOOPS[ql]){ hero(ql); open(ql,false,'ad'); }
+  else if(qp && document.querySelector('.pt[data-pillar="'+qp+'"]')){ pillar(qp); var f=cards.filter(function(c){return !c.hidden})[0]; if(f){ hero(f.dataset.loop); open(f.dataset.loop,false,'ad'); } }
+  else { pillar(''); }
+  /* the floating button shows from the About ALIV section onwards */
+  var fab=document.getElementById('fabBook'), a=document.getElementById('aliv');
+  function chk(){ fab.classList.toggle('show', a.getBoundingClientRect().top < innerHeight*0.6); }
+  addEventListener('scroll',chk,{passive:true}); chk();
+})();
+
+/* --- Rishi film: plays once FILM_SRC is set --- */
+(function(){
+  var FILM_SRC='', FILM_POSTER='';   /* e.g. 'assets/rishi-break-the-loop.mp4', 'img/film-poster.webp' */
+  var fig=document.getElementById('filmBox'); var btn=fig.querySelector('.vid-frame');
+  var im=btn.querySelector('img'); if(FILM_POSTER) im.dataset.src=FILM_POSTER;
+  if('IntersectionObserver' in window){ var io=new IntersectionObserver(function(e){ if(e[0].isIntersecting){ im.src=im.dataset.src; io.disconnect(); } },{rootMargin:'300px'}); io.observe(fig); } else im.src=im.dataset.src;
+  if(!FILM_SRC){ btn.disabled=true; btn.style.cursor='default'; return; }
+  fig.querySelector('.vid-soon').remove();
+  btn.addEventListener('click',function(){
+    var v=document.createElement('video'); v.src=FILM_SRC; v.controls=true; v.autoplay=true; v.playsInline=true; if(FILM_POSTER) v.poster=FILM_POSTER;
+    btn.replaceWith(v); try{ if(window.fbq) fbq('trackCustom','film_play'); if(window.gtag) gtag('event','video_play'); }catch(x){}
+  });
+})();
+
+/* --- all lead forms: digits-only phone, validation, tracking --- */
+(function(){
+  [].slice.call(document.querySelectorAll('form.lead-form')).forEach(function(f){
+    var ph=f.querySelector('[name=phone]'), n=f.querySelector('[name=name]'), err=f.querySelector('.alert'),
+        pos=(f.querySelector('[name=form_position]')||{}).value||'form';
+    ['input','keyup','blur','paste','drop'].forEach(function(ev){
+      ph.addEventListener(ev,function(){ var c=this.value.replace(/\D/g,'').slice(0,10); if(this.value!==c) this.value=c; });
+    });
+    f.addEventListener('submit',function(e){
+      var msgs=[]; [n,ph].forEach(function(el){el.classList.remove('is-err')});
+      if(!n.value.trim()){msgs.push('Please enter your name.');n.classList.add('is-err');}
+      if(!/^[0-9]{10}$/.test(ph.value)){msgs.push('Please enter a 10-digit phone number.');ph.classList.add('is-err');}
+      if(msgs.length){ e.preventDefault(); err.innerHTML='<strong>Almost there.</strong> '+msgs.join(' '); err.hidden=false; err.scrollIntoView({block:'center'}); return; }
+      try{ if(window.fbq) fbq('track','Lead',{form_position:pos}); if(window.gtag) gtag('event','lead_submit',{form_position:pos}); }catch(x){}
+    });
+  });
+})();
+
+/* --- floating button opens the quick form --- */
+(function(){
+  var dlg=document.getElementById('leadModal'); if(!dlg) return;
+  function open(){ if(dlg.showModal) dlg.showModal(); else location.hash='#book'; try{ if(window.gtag) gtag('event','form_open',{form_position:'floating'}); }catch(x){} }
+  [].slice.call(document.querySelectorAll('[data-open-form]')).forEach(function(b){ b.addEventListener('click',open); });
+  dlg.querySelector('[data-close-form]').addEventListener('click',function(){ dlg.close(); });
+  dlg.addEventListener('click',function(e){ if(e.target===dlg) dlg.close(); });
+})();
+
+/* --- citation links open the reference list --- */
+(function(){ var box=document.querySelector('.refs-box'); [].slice.call(document.querySelectorAll('.cite')).forEach(function(a){ a.addEventListener('click',function(){ box.open=true; }); }); })();
+</script>
+</body>
+</html>

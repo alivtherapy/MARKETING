@@ -1,0 +1,110 @@
+[
+ {
+  "name": "c_overview",
+  "prompt": "confocal fluorescence microscopy image of a single human fibroblast cell, nucleus glowing soft cyan-blue, branching tubular mitochondria network glowing orange-red throughout the cytoplasm, faint green cytoskeleton fibres, dark background, circular microscope field of view with soft vignette, a larger flattened dim cell at the top-right edge, a small round immune cell at the bottom-left edge, scientific 3D medical visualisation, photoreal, cinematic macro, volumetric light, shallow depth of field, deep teal and midnight background, warm orange mitochondrial glow, cyan highlights, ultra detailed, no text, no labels, no watermark, no logos",
+  "w": 1536,
+  "h": 960,
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "name": "c_energy",
+  "prompt": "close-up inside a mitochondrion, folded inner membrane cristae, protein complexes embedded in the membrane, a turbine-like ATP synthase complex, glowing electrons travelling along the membrane, small bright energy particles released, scientific 3D medical visualisation, photoreal, cinematic macro, volumetric light, shallow depth of field, deep teal and midnight background, warm orange mitochondrial glow, cyan highlights, ultra detailed, no text, no labels, no watermark, no logos",
+  "w": 1536,
+  "h": 960,
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "name": "c_dna",
+  "prompt": "macro of a DNA double helix inside the nucleus with a visible break in one strand, a protein enzyme clamped at the break, branched glowing chains growing from the enzyme, repair proteins arriving, scientific 3D medical visualisation, photoreal, cinematic macro, volumetric light, shallow depth of field, deep teal and midnight background, warm orange mitochondrial glow, cyan highlights, ultra detailed, no text, no labels, no watermark, no logos",
+  "w": 1536,
+  "h": 960,
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "name": "c_sirtuins",
+  "prompt": "inside the nucleus, DNA wrapped around histone protein spools like beads on a string, small glowing tags on the histone tails, an enzyme removing a tag, scientific 3D medical visualisation, photoreal, cinematic macro, volumetric light, shallow depth of field, deep teal and midnight background, warm orange mitochondrial glow, cyan highlights, ultra detailed, no text, no labels, no watermark, no logos",
+  "w": 1536,
+  "h": 960,
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "name": "c_autophagy",
+  "prompt": "a damaged dim mitochondrion being enveloped by a curved double-membrane cup inside the cytoplasm, a lysosome nearby glowing amber, scientific 3D medical visualisation, photoreal, cinematic macro, volumetric light, shallow depth of field, deep teal and midnight background, warm orange mitochondrial glow, cyan highlights, ultra detailed, no text, no labels, no watermark, no logos",
+  "w": 1536,
+  "h": 960,
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "name": "c_senescence",
+  "prompt": "a large flattened grey senescent cell with a dull enlarged nucleus beside healthy glowing cells, faint orange inflammatory particles drifting out of the grey cell, scientific 3D medical visualisation, photoreal, cinematic macro, volumetric light, shallow depth of field, deep teal and midnight background, warm orange mitochondrial glow, cyan highlights, ultra detailed, no text, no labels, no watermark, no logos",
+  "w": 1536,
+  "h": 960,
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "name": "c_redox",
+  "prompt": "two kinds of glowing molecules shuttling between the cytoplasm and a mitochondrion, one cyan and one orange, a sugar molecule breaking apart, scientific 3D medical visualisation, photoreal, cinematic macro, volumetric light, shallow depth of field, deep teal and midnight background, warm orange mitochondrial glow, cyan highlights, ultra detailed, no text, no labels, no watermark, no logos",
+  "w": 1536,
+  "h": 960,
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "name": "c_clock",
+  "prompt": "a cell nucleus with a soft circular day-night light gradient sweeping around the cell, warm sunrise light on one side and cool moonlight on the other, scientific 3D medical visualisation, photoreal, cinematic macro, volumetric light, shallow depth of field, deep teal and midnight background, warm orange mitochondrial glow, cyan highlights, ultra detailed, no text, no labels, no watermark, no logos",
+  "w": 1536,
+  "h": 960,
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "name": "c_inflammation",
+  "prompt": "a round immune cell (macrophage) with ruffled membrane covered in small enzyme proteins, glowing particles being pulled in and broken apart at its surface, scientific 3D medical visualisation, photoreal, cinematic macro, volumetric light, shallow depth of field, deep teal and midnight background, warm orange mitochondrial glow, cyan highlights, ultra detailed, no text, no labels, no watermark, no logos",
+  "w": 1536,
+  "h": 960,
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ]
+ }
+]
